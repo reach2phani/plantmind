@@ -38,6 +38,8 @@ Four of five operators asked for a **decision**. PlantMind answered each one wit
 
 The one full match was the **"why?"** question (jams). There, the report's first section, the root cause, *is* the answer, on line 4.
 
+> **Correction (2026-11-19):** these line numbers were counted from 0. Counted from 1, each is one higher: the decisions first appear at **lines 16–24**, and the jam answer's root cause on **line 5**. The finding does not change. Details in [review.md](review.md).
+
 **Like asking a mechanic "Is my car safe to drive home?" and getting a two-page inspection report with "no" on page 2.** It's correct, but it isn't the first thing you read.
 
 **Idea for later (recorded, not built):** when the operator asks a yes/no or this-or-that question, answer it in the first line, then give the report. Under the held-out rule this is tested on the tuned questions first, never tuned to H1–H5.

@@ -58,6 +58,7 @@
       "noncommittal": "no flags; person agrees none of the answers dodges",
       "totals": {"Y": 1, "PARTLY": 4, "N": 0}
     },
-    "finding": "Decision questions (H1, H3, H4, H5) are answered in report order: the decision first appears at line 15-23 of ~40. The 'why?' question (H2) is answered on line 4. Recorded only (held-out rule)."
+    "finding": "Decision questions (H1, H3, H4, H5) are answered in report order: the decision first appears at line 15-23 of ~40. The 'why?' question (H2) is answered on line 4. Recorded only (held-out rule).",
+    "line_correction": {"date": "2026-11-19", "note": "The line numbers in 'finding' (and in the relevancy review) were counted from 0. Counted from 1: decisions at lines 16-24 (H1 16, H3 16, H4 16, H5 24), H2 root cause on line 5. Finding unchanged. Found while making the output-quality marking sheet."}
   }
 }

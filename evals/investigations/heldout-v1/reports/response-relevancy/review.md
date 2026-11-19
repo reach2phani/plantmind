@@ -76,6 +76,8 @@ The decision **is** in each answer (goal accuracy found it), but it comes after 
 | H5 | "notify the shift lead immediately" | line 23 of 40 |
 | H2 | "Root cause: Guide rails were not reset to position B…" (the answer to "what am I missing?") | **line 4** of 38 |
 
+> **Correction (2026-11-19):** the line numbers in this table were counted from 0. Counted from 1 (the first divider line is line 1), every one is one higher: H1 16, H3 16, H4 16, H5 24, H2 **5**. Found while making the output-quality marking sheet. The finding does not change. The table above is left as it was confirmed; see `output_quality.json` → `decision_line`.
+
 H2 is the one case where the template's first section *is* the answer to the operator's question.
 
 ## Cost
