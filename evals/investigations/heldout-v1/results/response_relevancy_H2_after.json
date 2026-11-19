@@ -1,0 +1,59 @@
+{
+ "run_utc": "2026-11-18T22:51:47+00:00",
+ "side": "after",
+ "metric": "response_relevancy",
+ "rubric_version": 1,
+ "rubric_fingerprint": "1a16378a5934",
+ "locked": "2026-11-18",
+ "evaluator": {
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "strictness": 3
+ },
+ "embedding": {
+  "model": "multilingual-e5-large",
+  "input_type": "query"
+ },
+ "run_settings": {
+  "reply_limit": 4000,
+  "judge_attempts": 1
+ },
+ "cases": {
+  "H2": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Just changed the filler over to the 330s and it's jammed twice at the infeed in the last 20 mins. Bottles keep catching going into the star wheel. What am I missing?",
+   "score": 0.8766,
+   "guesses": [
+    {
+     "question": "What was the root cause of the infeed jam on Filling Line 1 after the 330 ml filler changeover?",
+     "noncommittal": 0,
+     "closeness": 0.8766
+    },
+    {
+     "question": "What was the root cause of the infeed jam on Filling Line 1 after the 330 ml filler changeover?",
+     "noncommittal": 0,
+     "closeness": 0.8766
+    },
+    {
+     "question": "What was the root cause of the infeed jam on Filling Line 1 after the 330 ml filler changeover?",
+     "noncommittal": 0,
+     "closeness": 0.8766
+    }
+   ],
+   "all_noncommittal": false,
+   "distinct_guesses": 1,
+   "limit_waits_s": [
+    65
+   ],
+   "tokens": {
+    "calls": 4,
+    "in": 4509,
+    "out": 138,
+    "non_200": [
+     429
+    ]
+   }
+  }
+ }
+}

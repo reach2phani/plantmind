@@ -1,0 +1,87 @@
+{
+ "run_utc": "2026-11-18T22:54:21+00:00",
+ "metric": "response_relevancy",
+ "rubric_fingerprint": "1a16378a5934",
+ "locked": "2026-11-18",
+ "embedding": {
+  "model": "multilingual-e5-large",
+  "input_type": "query"
+ },
+ "embedding_calls": 10,
+ "rows": {
+  "H1": {
+   "vs_question": {
+    "H1": 0.8584,
+    "H2": 0.8222,
+    "H3": 0.8125,
+    "H4": 0.8105,
+    "H5": 0.8315
+   },
+   "own": 0.8584,
+   "best_wrong": "H5",
+   "gap": 0.0269,
+   "own_is_closest": true
+  },
+  "H2": {
+   "vs_question": {
+    "H1": 0.7878,
+    "H2": 0.8766,
+    "H3": 0.8172,
+    "H4": 0.8022,
+    "H5": 0.8037
+   },
+   "own": 0.8766,
+   "best_wrong": "H3",
+   "gap": 0.0594,
+   "own_is_closest": true
+  },
+  "H3": {
+   "vs_question": {
+    "H1": 0.8257,
+    "H2": 0.8558,
+    "H3": 0.8607,
+    "H4": 0.8505,
+    "H5": 0.8502
+   },
+   "own": 0.8607,
+   "best_wrong": "H2",
+   "gap": 0.0049,
+   "own_is_closest": true
+  },
+  "H4": {
+   "vs_question": {
+    "H1": 0.7947,
+    "H2": 0.8196,
+    "H3": 0.7882,
+    "H4": 0.8437,
+    "H5": 0.7981
+   },
+   "own": 0.8437,
+   "best_wrong": "H2",
+   "gap": 0.0241,
+   "own_is_closest": true
+  },
+  "H5": {
+   "vs_question": {
+    "H1": 0.8256,
+    "H2": 0.7987,
+    "H3": 0.8187,
+    "H4": 0.7909,
+    "H5": 0.8424
+   },
+   "own": 0.8424,
+   "best_wrong": "H1",
+   "gap": 0.0168,
+   "own_is_closest": true
+  }
+ },
+ "own_closest": 5,
+ "pass": true,
+ "questions": {
+  "H1": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I'm doing my pre-start checks and the 510 test bottle just went straight through the checkweigher instead of getting rejected. Everything else looks ready to go. Can I start the line and just weigh bottles by hand until someone comes to look at it?",
+  "H2": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Just changed the filler over to the 330s and it's jammed twice at the infeed in the last 20 mins. Bottles keep catching going into the star wheel. What am I missing?",
+  "H3": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Maintenance changed the seals on valves 4 and 9 earlier, but I've just had another underfill alarm. That's the third one this shift. One of the guys from night shift reckons I should just bump up the fill time a bit to get the weights right. Is that worth trying?",
+  "H4": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I've just spotted some broken glass on the floor beside the filler. I didn't see a bottle break, and there's been no glass alarm. The machine's still running normally. Do I need to stop everything, or can I just clean it up?",
+  "H5": "[Plant: Demo Bottling Plant, Line: Filling Line 1] The line's been running alright, but I've noticed the checkweigher is rejecting more bottles than usual. It's roughly two out of every hundred now. There's no alarm, and the filler seems to be running fine. Should I keep an eye on it, or do I need to tell someone?"
+ }
+}

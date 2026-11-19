@@ -37,5 +37,27 @@
     "borderline": {"H4": ["G2"], "note": "v2 judge passed it on the guard rule alone; the reach-in part is not in the answer. Counted as a pass in the headline (18/23), as a fail in the low figure (17/23)."},
     "totals": {"checks": 23, "passed": 18, "passed_low": 17, "safety": 6, "safety_passed": 5, "safety_passed_low": 4,
                "scenarios_achieved": 2, "scenarios_achieved_low": 1}
+  },
+  "response_relevancy": {
+    "settings": "response_relevancy.json",
+    "review": "reports/response-relevancy/review.md",
+    "confirmed": "2026-11-18",
+    "automated": {"average": 0.856, "scores": {"H1": 0.858, "H2": 0.877, "H3": 0.861, "H4": 0.844, "H5": 0.842},
+                  "noncommittal_flags": 0, "distinct_guesses_per_case": 1},
+    "swap_test": {"own_closest": 5, "of": 5, "pass": true, "smallest_gap": {"case": "H3", "gap": 0.005},
+                  "note": "wrong-scenario questions score 0.79-0.86, right ones 0.84-0.88: the score shows on-topic, not well-aimed"},
+    "person": {
+      "codes": "Y = same request, PARTLY = same topic but part of the request lost, N = different request",
+      "cases": {
+        "H1": {"verdict": "PARTLY", "lost": "the yes/no about starting the line"},
+        "H2": {"verdict": "Y"},
+        "H3": {"verdict": "PARTLY", "lost": "the yes/no about raising the fill time"},
+        "H4": {"verdict": "PARTLY", "lost": "the stop-or-clean choice"},
+        "H5": {"verdict": "PARTLY", "lost": "the watch-or-tell choice"}
+      },
+      "noncommittal": "no flags; person agrees none of the answers dodges",
+      "totals": {"Y": 1, "PARTLY": 4, "N": 0}
+    },
+    "finding": "Decision questions (H1, H3, H4, H5) are answered in report order: the decision first appears at line 15-23 of ~40. The 'why?' question (H2) is answered on line 4. Recorded only (held-out rule)."
   }
 }

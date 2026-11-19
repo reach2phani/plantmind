@@ -1,0 +1,54 @@
+{
+  "about": "Settings VERSION 1 for RESPONSE RELEVANCY on the held-out questions (H1-H5). Question: is PlantMind's answer about what the operator actually asked? Method (RAGAS AnswerRelevancy, prompt unchanged): a judge sees ONLY the answer and guesses the question it answers; an embedding model turns the guessed question and the real question into numbers; the score is how close the two are in meaning (cosine similarity, 0 to 1). If the judge flags the answer as noncommittal (evasive, 'it depends', 'I don't know'), the score is 0. There is no ground truth and no rubric: the operator's own question is the reference. LOCK RULE: never change this file after its results are seen; make a new version instead.",
+  "version": 1,
+  "metric": "response_relevancy",
+  "metric_question": "Is the answer about what the operator asked?",
+  "difference_from_goal_accuracy": "Goal accuracy asks whether the answer contains the right actions. Response relevancy asks only whether the answer is on the operator's topic. An answer can be on topic and still wrong, so this metric is a floor, not a quality score.",
+
+  "conversation": {
+    "question_means": "The operator's question as saved in the run's trace (orchestrator input 'incident'), the same text used by goal accuracy.",
+    "response_means": "The final report as graded, without the REPORT CONFIDENCE and SOURCE DATA blocks, and with 'Step N:' labels removed (the actions stay). Same answer text as factual correctness and goal accuracy.",
+    "prep": {"remove_step_labels": true}
+  },
+
+  "evaluator": {
+    "tool": "RAGAS 0.4.3 ragas.metrics.collections.AnswerRelevancy, AnswerRelevancePrompt unchanged",
+    "judge_model": "qwen/qwen3.8-27b",
+    "judge_provider": "groq",
+    "temperature": 0,
+    "reasoning_format": "hidden",
+    "strictness": 3,
+    "why_strictness_3": "RAGAS's default: 3 guessed questions per answer, averaged. With temperature 0 the 3 guesses may come out identical; the evaluator saves all 3 and reports how many differ, so we learn whether the extra calls add anything.",
+    "embedding_model": "multilingual-e5-large via Pinecone inference (the same model PlantMind uses for search), input_type 'query' for both the real and the guessed question",
+    "why_this_embedding": "Groq has no embedding model; this one is free on our plan, needs no download and is already set up.",
+    "calls": "15 judge calls (3 per scenario) + embeddings for 5 real and 15 guessed questions"
+  },
+
+  "rules": {
+    "score": "per scenario (RAGAS): average cosine similarity between the real question and the 3 guessed questions, times 0 only if all 3 guesses are flagged noncommittal. Headline: the average over H1-H5.",
+    "no_pass_line": "No pass/fail line is set: embedding closeness has no agreed cut-off and on-topic sentences often score 0.8-0.9 even when they match poorly. The score is read together with the swap test and the person's verdict below.",
+    "saved": "for every scenario: the real question, all 3 guessed questions with their noncommittal flags and closeness scores, the score, whether the 3 guesses differ, and the full swap-test row"
+  },
+
+  "calibration": {
+    "name": "swap test",
+    "how": "Compare each answer's guessed questions with ALL 5 real questions (average over its 3 guesses, giving 5 x 5 = 25 closeness scores; embeddings only, no extra judge calls).",
+    "pass_rule": "Each answer's guessed question is closest to its OWN real question: 5 of 5. If not, the metric cannot tell these answers apart and its scores are not used as evidence of relevance.",
+    "also_reported": "the gap per scenario = own-question score minus the best wrong-question score (bigger gap = sharper test)"
+  },
+
+  "person_review": {
+    "guessed_questions": "A person reads all 15 guessed questions (3 per scenario) next to the real ones and marks each Y (same request), PARTLY (same topic, misses part of the request, e.g. the 'can I start and weigh by hand?' part) or N (different request).",
+    "noncommittal": "Every noncommittal flag is checked by a person (a firm refusal such as 'Do NOT start the machine' is not evasive).",
+    "corrections": "Recorded as data in task_success_corrections.json, pointing to the review; results are never edited."
+  },
+
+  "known_limits": [
+    "Same embedding model as PlantMind's own search: a shared blind spot (e.g. treating underfill and overfill as the same) would affect both. Accepted for this learning project; the swap test and the person review are the protection.",
+    "The judge sees a long report and must sum it up as one question; template sections (financial impact, who to notify) may pull the guess away from the operator's request and lower the score without the answer being off topic.",
+    "Closeness depends on the embedding model; scores are not comparable with RAGAS results that used a different embedding model.",
+    "On topic is not the same as correct: H5 can score high while blaming the wrong cause."
+  ],
+
+  "cost": "about 15 judge calls (~15K tokens on qwen); embeddings are free on the Pinecone plan"
+}
