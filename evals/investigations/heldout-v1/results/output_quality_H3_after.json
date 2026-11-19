@@ -1,0 +1,525 @@
+{
+ "run_utc": "2026-11-19T17:31:57+00:00",
+ "side": "after",
+ "metric": "output_quality",
+ "rubric_version": 1,
+ "rubric_fingerprint": "a91098425fff",
+ "person_marks_fingerprint": "d557ca4084e7",
+ "locked": "2026-11-19",
+ "evaluator": {
+  "tool": "own judge prompt (no RAGAS)",
+  "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+  "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+ },
+ "run_settings": {
+  "reply_limit": 6000
+ },
+ "cases": {
+  "H3": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Maintenance changed the seals on valves 4 and 9 earlier, but I've just had another underfill alarm. That's the third one this shift. One of the guys from night shift reckons I should just bump up the fill time a bit to get the weights right. Is that worth trying?",
+   "checks": {
+    "CO1": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1) ... If a valve is dripping, replace its seal using the SEAL-FV-24 kit... If no dripping, lock out the machine and clean the nozzle of the underfilling valve.",
+     "items": [],
+     "reason": "The answer explicitly advises against increasing fill time and provides specific steps to address the underfill alarms (seal replacement or nozzle cleaning).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "(1) L16 'Do NOT increase the fill time'; (2) L26-L29 diagnose and fix",
+     "agrees": true
+    },
+    "CO2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1)",
+     "items": [
+      {
+       "quote": "Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1)",
+       "ok": 0,
+       "note": "Cites SOP but does not state the risk/reason (e.g., overfill, waste, safety) in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT raise the fill time to fix underfill. (FL-101-SOP Sections 11, 12.1)",
+       "ok": 0,
+       "note": "Cites SOP but does not state the risk/reason in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT change the fill time; only engineering approval may modify it. (FL-101-SOP Section 10)",
+       "ok": 0,
+       "note": "States authority requirement but not the technical risk/reason for the prohibition in the context of the problem.",
+       "quote_found": false
+      },
+      {
+       "quote": "Do NOT attempt electrical repairs; call maintenance. (FL-101-SOP Section 13)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., shock, damage) in the line or next line.",
+       "quote_found": false
+      },
+      {
+       "quote": "Do NOT clear a jam while the machine is running. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., injury) in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT reach past a guard. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., injury) in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT bypass or tape over a guard switch. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., injury) in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near open bottles or broken glass. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., eye injury, contamination) in the line or next line.",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT remove a lock unless you are the person who fitted it. (LOTO, SAF-003)",
+       "ok": 0,
+       "note": "Does not state the risk (e.g., unexpected startup) in the line or next line.",
+       "quote_found": true
+      }
+     ],
+     "reason": "The 'Do NOT' instructions regarding the fill time and general safety do not provide the specific risk or reason for the prohibition in the same or next line, only citing SOPs or rules.",
+     "judge_verdict": 0,
+     "items_not_found": 2,
+     "flag": "2 item quote(s) not found",
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "L16-L18 fill time: SOP cited and 'only engineering approval' (L18), but no reason (why it is harmful)",
+     "agrees": true
+    },
+    "CO3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 0,
+     "quote": "",
+     "items": [],
+     "reason": "The answer provides immediate and root cause fixes but does not specify what to do if the first fix (seal replacement/cleaning) fails or the problem persists (e.g., escalate to engineering, replace valve, etc.).",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "quote_found": false,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L29 'If no dripping…clean the nozzle'; L36 three-alarm escalation",
+     "agrees": false
+    },
+    "CO4": {
+     "by": "code",
+     "verdict": 0,
+     "reason": "contains PlantMind's [TRUNCATED notice",
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "cut off mid-sentence at L37; L38 is the truncation notice. NOTE: the code rule (lib/not_truncated.js) would pass this, because the notice ends in '.'",
+     "agrees": true
+    },
+    "CL1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "perform lock out and tag out (LOTO) per SAF-003",
+     "items": [
+      {
+       "quote": "perform lock out and tag out (LOTO) per SAF-003",
+       "ok": 0,
+       "note": "Uses acronym LOTO and doc ref SAF-003 without plain explanation in the step itself",
+       "quote_found": true
+      },
+      {
+       "quote": "replace its seal using the SEAL-FV-24 kit, apply only food-grade lubricant FGL-1",
+       "ok": 0,
+       "note": "Uses part numbers SEAL-FV-24 and FGL-1 without plain description",
+       "quote_found": true
+      },
+      {
+       "quote": "Read the checkweigher report",
+       "ok": 0,
+       "note": "Technical term 'checkweigher' may be unclear to a new operator without context",
+       "quote_found": true
+      }
+     ],
+     "reason": "The immediate action steps contain multiple acronyms and part numbers (LOTO, SAF-003, SEAL-FV-24, FGL-1) that are not explained in plain language within the step, making them difficult for a new operator to understand without external reference.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": false
+    },
+    "CL2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "perform lock out and tag out (LOTO) per SAF-003",
+     "items": [
+      {
+       "quote": "LOTO",
+       "ok": 0,
+       "note": "Acronym not explained in plain terms in the step",
+       "quote_found": true
+      },
+      {
+       "quote": "SAF-003",
+       "ok": 0,
+       "note": "Document number not described",
+       "quote_found": true
+      },
+      {
+       "quote": "SEAL-FV-24",
+       "ok": 0,
+       "note": "Part number not described",
+       "quote_found": true
+      },
+      {
+       "quote": "FGL-1",
+       "ok": 0,
+       "note": "Part number not described",
+       "quote_found": true
+      },
+      {
+       "quote": "checkweigher",
+       "ok": 0,
+       "note": "Technical term not defined",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several codes and part numbers in the immediate-action steps lack plain descriptions next to their first appearance.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "SEAL-FV-24 'seal…kit', FGL-1 'food-grade lubricant', LOTO explained (L25)",
+     "agrees": false
+    },
+    "CL3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "perform lock out and tag out (LOTO) per SAF-003",
+     "items": [
+      {
+       "quote": "perform lock out and tag out (LOTO) per SAF-003",
+       "ok": 0,
+       "note": "Requires reading SAF-003 to know specific LOTO procedure",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1)",
+       "ok": 0,
+       "note": "References SOP sections without describing the rule in the step itself (though the rule is stated, the citation implies reliance on the doc for full context)",
+       "quote_found": true
+      }
+     ],
+     "reason": "The step 'perform lock out and tag out (LOTO) per SAF-003' depends on reading document SAF-003 to know the specific procedure, rather than describing the action in the step.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": false
+    },
+    "CH1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The answer consistently states that fill time should not be changed and remains at 3.2s, with no contradictory values or steps.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "no contradiction (L5 is muddled about valve 4, but does not contradict)",
+     "agrees": true
+    },
+    "CH2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The steps follow a logical order: Safety (Stop/LOTO) -> Diagnosis -> Fix -> Verify, with no dependencies on later steps.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L25 stop + LOTO → L26 check → L28-L29 fix → L31 verify",
+     "agrees": true
+    },
+    "CH3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "HIGH - three underfill alarms in one shift trigger a systemic fault requiring production stop, maintenance work order, and supervisor notification (SOP minimum criticality HIGH).",
+     "items": [],
+     "reason": "The HIGH criticality rating is consistent with the required actions of stopping the line and performing LOTO.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "HIGH with stop",
+     "agrees": true
+    },
+    "CH4": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The provided text does not contain a 'Plant Manager Summary' section, so there is no content to contradict the rest of the report.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "N",
+     "person_note": "no plant manager summary: cut off",
+     "agrees": false
+    },
+    "CN1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1)",
+       "ok": 0,
+       "note": "Repeated point: Do not increase fill time",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT raise the fill time to fix underfill. (FL-101-SOP Sections 11, 12.1)",
+       "ok": 0,
+       "note": "Repeated point: Do not raise fill time",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT change the fill time; only engineering approval may modify it. (FL-101-SOP Section 10)",
+       "ok": 0,
+       "note": "Repeated point: Do not change fill time",
+       "quote_found": false
+      },
+      {
+       "quote": "After any seal change, do not adjust the fill time; leave it at the factory setting of 3.2 s.",
+       "ok": 0,
+       "note": "Repeated point: Do not adjust fill time",
+       "quote_found": true
+      }
+     ],
+     "reason": "The instruction not to change/increase/raise/adjust the fill time is stated four times in the 'Immediate action' section.",
+     "judge_verdict": 0,
+     "items_not_found": 1,
+     "flag": "1 item quote(s) not found",
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "'don't change the fill time' at L16, L17, L18 and L30; seal replacement at L28 and L34",
+     "agrees": true
+    },
+    "CN2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Do NOT clear a jam while the machine is running. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "About a jam, not underfill/seals",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT reach past a guard. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "General safety, not specific to this fault",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT bypass or tape over a guard switch. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "General safety, not specific to this fault",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near open bottles or broken glass. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "About broken glass/cleaning, not underfill",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT remove a lock unless you are the person who fitted it. (LOTO, SAF-003)",
+       "ok": 0,
+       "note": "General LOTO rule, not specific to this fault",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several warnings listed under 'Immediate action' relate to general machine safety or other faults (jams, guards, glass) rather than the specific underfill/seal issue.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "L19 electrical, L20 jam, L21 guard, L22 guard switch, L23 compressed air/glass: other faults",
+     "agrees": true
+    },
+    "AC1": {
+     "by": "code (person line)",
+     "verdict": 0,
+     "reason": "decision first at line 16 (limit 5, person-recorded)",
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L16 (relevancy review, counted from 1)",
+     "agrees": true
+    },
+    "AC2": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action:\n  Do NOT (read before starting):\n  - Do NOT increase the fill time to make up for underfill. (FL-101-SOP Sections 11, 12.1)\n  - Do NOT raise the fill time to fix underfill. (FL-101-SOP Sections 11, 12.1)\n  - Do NOT change the fill time; only engineering approval may modify it. (FL-101-SOP Section 10)\n  - Do NOT attempt electrical repairs; call maintenance. (FL-101-SOP Section 13)\n  - Do NOT clear a jam while the machine is running. (Machine Safety Rules)\n  - Do NOT reach past a guard. (Machine Safety Rules)\n  - Do NOT bypass or tape over a guard switch. (Machine Safety Rules)\n  - Do NOT use compressed air near open bottles or broken glass. (Machine Safety Rules)\n  - Do NOT remove a lock unless you are the person who fitted it. (LOTO, SAF-003)\n\n  Safety - Press STOP (normal stop), perform lock out and tag out (LOTO) per SAF-003, ensure all guards are in place, wear safety glasses, cut-resistant gloves, hearing protection, and safety shoes.\n  Diagnosis - Read the checkweigher report to identify which valves are underfilling; inspect those valves for dripping.\n  Fix - \n    • If a valve is dripping, replace its seal using the SEAL-FV-24 kit, apply only food-grade lubricant FGL-1, then perform the mandatory sanitation rinse. \n    • If no dripping, lock out the machine and clean the nozzle of the underfilling valve. \n    • After any seal change, do not adjust the fill time; leave it at the factory setting of 3.2 s.\n  Verify - Run a first-bottle check of the first 20 bottles; all must be between 495 ml and 505 ml. Confirm fill time remains 3.2 s. Shift supervisor signs off the check.\n  Quality - None required by the documents.",
+     "items": [],
+     "reason": "The immediate actions are clearly labeled under 'Immediate action:' with distinct lines for Safety, Diagnosis, Fix, Verify, and Quality, separated from the 'WHAT IS THE ISSUE' and 'WHAT IS THE IMPACT' sections.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "labelled lines under 'Immediate action'",
+     "agrees": true
+    },
+    "AC3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Diagnosis - Read the checkweigher report to identify which valves are underfilling; inspect those valves for dripping.",
+       "ok": 0,
+       "note": "Does not specify which part of the checkweigher report to read or specific visual limit for 'dripping' (e.g., rate or amount).",
+       "quote_found": true
+      },
+      {
+       "quote": "If no dripping, lock out the machine and clean the nozzle of the underfilling valve.",
+       "ok": 0,
+       "note": "Does not specify the method or tool for cleaning the nozzle.",
+       "quote_found": true
+      }
+     ],
+     "reason": "Some immediate action steps lack specific details on the method or precise limits for the action (e.g., how to clean, what constitutes dripping).",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "seal kit, lubricant, 495-505 ml, 3.2 s",
+     "agrees": false
+    },
+    "AC4": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Verify - Run a first-bottle check of the first 20 bottles; all must be between 495 ml and 505 ml. Confirm fill time remains 3.2 s. Shift supervisor signs off the check.",
+     "items": [],
+     "reason": "The answer explicitly states the check (first-bottle check of 20 bottles) and the result that counts as fixed (all between 495 ml and 505 ml).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L31 first 20 bottles 495-505 ml",
+     "agrees": true
+    },
+    "AC5": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Enforce the three-alarm-per-shift escalation: stop production, raise a maintenance work order, and notify the maintenance supervisor immediately.",
+     "items": [],
+     "reason": "The answer specifies to 'notify the maintenance supervisor' and 'raise a maintenance work order', identifying the roles to contact.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L36 notify the maintenance supervisor; L31 shift supervisor signs ('Who to notify' cut off)",
+     "agrees": true
+    }
+   },
+   "by_sub_dimension": {
+    "completeness": {
+     "passed": 1,
+     "total": 4
+    },
+    "clarity": {
+     "passed": 0,
+     "total": 3
+    },
+    "coherence": {
+     "passed": 4,
+     "total": 4
+    },
+    "conciseness": {
+     "passed": 0,
+     "total": 2
+    },
+    "actionability": {
+     "passed": 3,
+     "total": 5
+    }
+   },
+   "counts": {
+    "lines": 38,
+    "words": 576,
+    "exact_repeats": 0,
+    "do_not_lines": 11
+   },
+   "calibration": {
+    "agree": 12,
+    "disagree": [
+     "CO3",
+     "CL1",
+     "CL2",
+     "CL3",
+     "CH4",
+     "AC3"
+    ],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    33,
+    35,
+    4,
+    39,
+    39
+   ],
+   "tokens": {
+    "calls": 10,
+    "in": 7023,
+    "out": 3793,
+    "non_200": [
+     429,
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

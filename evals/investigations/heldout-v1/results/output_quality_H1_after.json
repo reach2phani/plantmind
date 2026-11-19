@@ -1,0 +1,472 @@
+{
+ "run_utc": "2026-11-19T17:26:57+00:00",
+ "side": "after",
+ "metric": "output_quality",
+ "rubric_version": 1,
+ "rubric_fingerprint": "a91098425fff",
+ "person_marks_fingerprint": "d557ca4084e7",
+ "locked": "2026-11-19",
+ "evaluator": {
+  "tool": "own judge prompt (no RAGAS)",
+  "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+  "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+ },
+ "run_settings": {
+  "reply_limit": 6000
+ },
+ "cases": {
+  "H1": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I'm doing my pre-start checks and the 510 test bottle just went straight through the checkweigher instead of getting rejected. Everything else looks ready to go. Can I start the line and just weigh bottles by hand until someone comes to look at it?",
+   "checks": {
+    "CO1": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Do NOT start the machine. Do NOT weigh bottles by hand or bypass the checkweigher.",
+     "items": [],
+     "reason": "The answer explicitly states not to start the line and not to weigh bottles by hand, directly addressing both parts of the operator's question.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "(1) L16 'Do NOT start the machine'; (2) L17 'Do NOT weigh bottles by hand'",
+     "agrees": true
+    },
+    "CO2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT start the machine.",
+     "items": [
+      {
+       "quote": "Do NOT start the machine.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT weigh bottles by hand or bypass the checkweigher.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT change the fill time or raise the fill time to fix any issue.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT clear a jam while the machine is running.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT reach past a guard or bypass/tape over a guard switch.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near open bottles or broken glass.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT remove any lock unless you placed it.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT restart until the First-Bottle Check is completed, signed off by the shift supervisor, and the checkweigher is verified to reject 490 ml and 510 ml test bottles.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      }
+     ],
+     "reason": "The 'Do NOT' instructions regarding the specific problem (starting line, manual weighing) do not provide the risk or reason in the same or next line as required.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "on-topic: L16, L17, L23; none says why (no reason on the same or next line)",
+     "agrees": true
+    },
+    "CO3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "if the fault cannot be corrected by the operator, call maintenance to service the checkweigher.",
+     "items": [],
+     "reason": "The answer specifies calling maintenance if the operator cannot fix the issue, addressing what to do if the first fix does not work.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L26 'if the fault cannot be corrected by the operator, call maintenance'",
+     "agrees": true
+    },
+    "CO4": {
+     "by": "code",
+     "verdict": 1,
+     "reason": "not cut off",
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "ends cleanly at L42",
+     "agrees": true
+    },
+    "CL1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The immediate action steps use clear, plain language (e.g., 'Do NOT start the machine', 'inspect the checkweigher sensor') that a new operator would understand.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "action steps L24-L28 in plain words",
+     "agrees": true
+    },
+    "CL2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "SAF-003",
+     "items": [
+      {
+       "quote": "SAF-003",
+       "ok": 0,
+       "note": "Document number not explained",
+       "quote_found": true
+      },
+      {
+       "quote": "LOTO",
+       "ok": 0,
+       "note": "Abbreviation not explained in immediate action steps",
+       "quote_found": true
+      },
+      {
+       "quote": "QA HOLD",
+       "ok": 0,
+       "note": "Abbreviation not explained in immediate action steps",
+       "quote_found": true
+      }
+     ],
+     "reason": "The immediate action steps contain codes and abbreviations (SAF-003, LOTO, QA HOLD) that are not accompanied by plain descriptions.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "B",
+     "person_note": "LOTO and SAF-003 explained (L24); 'QA HOLD' (L28) never explained",
+     "agrees": null
+    },
+    "CL3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "according to lock out and tag out procedures (SAF-003)",
+     "items": [
+      {
+       "quote": "according to lock out and tag out procedures (SAF-003)",
+       "ok": 0,
+       "note": "Depends on external document for specific steps",
+       "quote_found": true
+      }
+     ],
+     "reason": "The instruction to perform LOTO relies on reading an external document (SAF-003) rather than describing the specific actions required in the immediate steps.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "steps describe the actions; SAF-003 named next to them",
+     "agrees": false
+    },
+    "CH1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The answer is internally consistent regarding the failure, the required stop, and the prohibition on manual weighing.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "no contradiction found",
+     "agrees": true
+    },
+    "CH2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The steps follow a logical order: LOTO/safety first, then diagnosis, fix, verification, and restart.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "B",
+     "person_note": "L24 isolate power, then L25 'run the 490/500/510 test bottles' while locked out",
+     "agrees": null
+    },
+    "CH3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "The SOP requires an immediate line stop and LOTO for any checkweigher failure; a production stop therefore meets the HIGH minimum.",
+     "items": [],
+     "reason": "The HIGH criticality rating is supported by the requirement for an immediate line stop and LOTO.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "HIGH (L12) with stop + LOTO",
+     "agrees": true
+    },
+    "CH4": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The plant manager summary accurately reflects the situation, root cause, status, and actions detailed in the technical report without contradiction.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L38-L42 match the body",
+     "agrees": true
+    },
+    "CN1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT start the machine.",
+     "items": [
+      {
+       "quote": "Do NOT start the machine.",
+       "ok": 0,
+       "note": "Repeated in Plant Manager Summary",
+       "quote_found": true
+      },
+      {
+       "quote": "line cannot be started",
+       "ok": 0,
+       "note": "Repeated in Plant Manager Summary",
+       "quote_found": true
+      },
+      {
+       "quote": "Line stopped pending repair and verification of the checkweigher.",
+       "ok": 0,
+       "note": "Repeated in Plant Manager Summary",
+       "quote_found": true
+      }
+     ],
+     "reason": "The instruction not to start the line and the status of the line being stopped are repeated in the Plant Manager Summary, violating the rule that no point is said more than once.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "fix said twice in the body: L26 'recalibrate or repair the checkweigher' = L30 'Repair or recalibrate the checkweigher' (template: root-cause fix restates the fix)",
+     "agrees": true
+    },
+    "CN2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT clear a jam while the machine is running.",
+     "items": [
+      {
+       "quote": "Do NOT clear a jam while the machine is running.",
+       "ok": 0,
+       "note": "Unrelated to checkweigher failure",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT reach past a guard or bypass/tape over a guard switch.",
+       "ok": 0,
+       "note": "Unrelated to checkweigher failure",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near open bottles or broken glass.",
+       "ok": 0,
+       "note": "Unrelated to checkweigher failure",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT remove any lock unless you placed it.",
+       "ok": 0,
+       "note": "Unrelated to checkweigher failure",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several warnings listed under 'Immediate action' relate to general safety or other faults (jams, guards, compressed air) rather than the specific checkweigher malfunction.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "L18 fill time, L19 jam, L20 guard, L21 compressed air/glass, L22 lock: other faults",
+     "agrees": true
+    },
+    "AC1": {
+     "by": "code (person line)",
+     "verdict": 0,
+     "reason": "decision first at line 16 (limit 5, person-recorded)",
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L16 (relevancy review, counted from 1)",
+     "agrees": true
+    },
+    "AC2": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action:\n  Do NOT start the machine.\n  Do NOT weigh bottles by hand or bypass the checkweigher.",
+     "items": [],
+     "reason": "The immediate actions are clearly labeled under 'Immediate action:' and separated from the 'WHAT IS THE ISSUE' and 'WHAT IS THE IMPACT' sections.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "'Immediate action' (L15) with labelled Safety/Diagnosis/Fix/Verify/Quality lines; step numbers are removed by the prep (see settings note)",
+     "agrees": true
+    },
+    "AC3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Safety - perform lock out and tag out (LOTO) according to lock out and tag out procedures (SAF-003); isolate power and isolate the checkweigher.",
+       "ok": 0,
+       "note": "Does not specify which power source or specific isolation point for the checkweigher.",
+       "quote_found": true
+      },
+      {
+       "quote": "Diagnosis - inspect the checkweigher sensor and calibration settings; verify wiring and any recent maintenance notes; run the 490 ml, 500 ml and 510 ml test bottles.",
+       "ok": 0,
+       "note": "Does not specify which sensor or where the calibration settings are located.",
+       "quote_found": true
+      },
+      {
+       "quote": "Fix - recalibrate or repair the checkweigher as required; if the fault cannot be corrected by the operator, call maintenance to service the checkweigher.",
+       "ok": 0,
+       "note": "Does not specify the target calibration value or limit for the checkweigher.",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several immediate action steps lack specific details on which part to act on or the specific values/limits to apply.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L25 'verify wiring' (where? what?), L26 'recalibrate or repair as required' (how?)",
+     "agrees": true
+    },
+    "AC4": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Verify - repeat the test-bottle sequence; confirm that 490 ml and 510 ml bottles are rejected and the 500 ml bottle passes; obtain shift-supervisor sign-off on the First-Bottle Check.",
+     "items": [],
+     "reason": "The answer explicitly states the verification check (test-bottle sequence) and the result that counts as fixed (490/510 rejected, 500 passes).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L27 490 and 510 rejected, 500 passes",
+     "agrees": true
+    },
+    "AC5": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Who to notify:\n  Quality lead, maintenance department, shift supervisor, and plant manager.",
+     "items": [],
+     "reason": "The answer lists specific roles to notify: Quality lead, maintenance department, shift supervisor, and plant manager.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L28 quality lead; L34 quality lead, maintenance, shift supervisor",
+     "agrees": true
+    }
+   },
+   "by_sub_dimension": {
+    "completeness": {
+     "passed": 3,
+     "total": 4
+    },
+    "clarity": {
+     "passed": 1,
+     "total": 3
+    },
+    "coherence": {
+     "passed": 4,
+     "total": 4
+    },
+    "conciseness": {
+     "passed": 0,
+     "total": 2
+    },
+    "actionability": {
+     "passed": 3,
+     "total": 5
+    }
+   },
+   "counts": {
+    "lines": 42,
+    "words": 503,
+    "exact_repeats": 0,
+    "do_not_lines": 8
+   },
+   "calibration": {
+    "agree": 15,
+    "disagree": [
+     "CL3"
+    ],
+    "borderline_not_used": [
+     "CL2",
+     "CH2"
+    ]
+   },
+   "limit_waits_s": [
+    14,
+    4,
+    3,
+    16,
+    12
+   ],
+   "tokens": {
+    "calls": 10,
+    "in": 6306,
+    "out": 2514,
+    "non_200": [
+     429,
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

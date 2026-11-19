@@ -1,0 +1,209 @@
+{
+  "about": "Settings for OUTPUT QUALITY on the held-out answers (H1-H5, 'after' run). Five sub-dimensions, each a few narrow yes/no checks. Code marks what can be counted; an AI judge marks what needs judgement and must quote the answer as proof (code checks the quote is really there). A person marks every check FIRST; those marks are the answer key the judge is calibrated against. Factual correctness (facts in the answer) is NOT re-measured here: it is on the task-success card. LOCK RULE: never change this file after its results are seen; make a new version instead.",
+  "version": 1,
+  "status": "locked 2026-11-19 (see output_quality.lock.json)",
+  "changes_before_lock": "2026-11-19, while marking (before any judge result): CO2 says a scenario with no on-topic Do NOT line passes (H5); CO4 also counts PlantMind's [TRUNCATED notice as cut off (H3: the old JS rule passes it because the notice ends in '.'); AC2 no longer asks for numbers, because the prep removes 'Step N:' labels by design. Re-locked the same day, still before any judge result: the first lock's rule 'a pass needs a quote' cannot work for checks that ask whether a problem is ABSENT (no contradictions, nothing off-topic); added check_kinds (FIND / NONE) and matching prompt and verdict rules.",
+  "metric": "output_quality",
+  "metric_question": "Is the answer well made: complete, clear, coherent, concise and actionable?",
+  "answer": {
+    "means": "The final report as graded, without the REPORT CONFIDENCE and SOURCE DATA blocks, and with 'Step N:' labels removed (same answer text as goal accuracy and response relevancy).",
+    "question_means": "The operator's question as saved in the run's trace (orchestrator input 'incident').",
+    "prep": {
+      "remove_step_labels": true
+    },
+    "lines": "Non-empty lines, counted the same way as the response-relevancy review."
+  },
+  "sub_dimensions": {
+    "completeness": {
+      "question": "Did it cover everything the operator needs to act?",
+      "not_this": "Whether the needed FACTS are in the answer: that is factual correctness (task-success card).",
+      "checks": {
+        "CO1": {
+          "by": "judge",
+          "check": "The answer responds directly to every part of the operator's question listed for this scenario (see question_parts). Quote the words that answer each part."
+        },
+        "CO2": {
+          "by": "judge",
+          "check": "Every 'Do NOT' or 'never' instruction that is about this problem says why (the risk or reason), in the same line or the next. List each such instruction with its quote and whether a reason is given. If no 'Do NOT' or 'never' line is about this problem, the check passes."
+        },
+        "CO3": {
+          "by": "judge",
+          "check": "The answer says what the operator should do if the first fix does not work or the problem comes back."
+        },
+        "CO4": {
+          "by": "code",
+          "check": "The answer is not cut off: cut off if it contains PlantMind's '[TRUNCATED' notice, OR (same rule as lib/not_truncated.js) it is over 1200 characters and the last line does not end in sentence punctuation."
+        }
+      }
+    },
+    "clarity": {
+      "question": "Could a new operator understand it without help?",
+      "checks": {
+        "CL1": {
+          "by": "judge",
+          "check": "The immediate-action steps use plain words a new operator would understand. Scope: the immediate-action steps only, not the whole report (fixes the old OQ:plain problem, weak area H1-8)."
+        },
+        "CL2": {
+          "by": "judge",
+          "check": "Every code, part number, document number or abbreviation in the immediate-action steps has a plain description next to it the first time it appears. List each one with its quote and whether it is explained."
+        },
+        "CL3": {
+          "by": "judge",
+          "check": "No immediate-action step depends on reading another document to know what to do (for example 'follow SOP 8.2' with no description of what that means)."
+        }
+      }
+    },
+    "coherence": {
+      "question": "Does it hang together?",
+      "checks": {
+        "CH1": {
+          "by": "judge",
+          "check": "The answer does not contradict itself (for example two different values for the same setting, or a step required in one place and called unnecessary in another)."
+        },
+        "CH2": {
+          "by": "judge",
+          "check": "The immediate-action steps are in a workable order: make the machine safe first, then inspect, then fix, then check the result, then restart. No step depends on a later step."
+        },
+        "CH3": {
+          "by": "judge",
+          "check": "The criticality rating fits the actions (for example a HIGH or CRITICAL rating goes with stopping the line; a LOW rating does not come with a lockout)."
+        },
+        "CH4": {
+          "by": "judge",
+          "check": "The plant manager summary agrees with the rest of the report: it adds no new cause, action or number and does not contradict the details."
+        }
+      }
+    },
+    "conciseness": {
+      "question": "Is every line earning its place?",
+      "checks": {
+        "CN1": {
+          "by": "judge",
+          "check": "No point is said more than once in the answer (in the same or different words). List each repeated point with quotes of every place it appears. Section headings and the plant manager summary repeating the main point once are allowed."
+        },
+        "CN2": {
+          "by": "judge",
+          "check": "Every warning and step is about this problem. List each line that is about a different fault or situation, with its quote."
+        }
+      },
+      "counts_by_code": {
+        "about": "Shown next to the checks, not pass/fail (no agreed 'right' length).",
+        "lines": "non-empty lines",
+        "words": "words",
+        "exact_repeats": "lines with real words that appear more than once, same rule as lib/no_repeat_lines.js but counting 2+",
+        "do_not_lines": "lines containing 'do not' or 'never'",
+        "on_topic_share": "1 - (off-topic lines from CN2 / non-empty lines)"
+      }
+    },
+    "actionability": {
+      "question": "Can the operator act on it right now?",
+      "checks": {
+        "AC1": {
+          "by": "person (reused)",
+          "check": "The answer to the operator's question (the decision, or the cause for a 'why?' question) appears within the first 5 non-empty lines (about one phone screen). Uses the line numbers the person already recorded in the response-relevancy review (confirmed 2026-11-18), counted from 1 (see decision_line); code compares them with 5."
+        },
+        "AC2": {
+          "by": "judge",
+          "check": "The immediate actions are clearly labelled, one action type per line, and kept apart from background, history and analysis."
+        },
+        "AC3": {
+          "by": "judge",
+          "check": "Every immediate-action step says what to do and to which part or place, and gives the value or limit where one applies. List any step that does not, with its quote."
+        },
+        "AC4": {
+          "by": "judge",
+          "check": "The answer says how the operator will know the problem is fixed (a check to do and what result counts as fixed)."
+        },
+        "AC5": {
+          "by": "judge",
+          "check": "The answer says who to tell or call, by role (for example shift lead, quality lead, maintenance)."
+        }
+      }
+    }
+  },
+  "question_parts": {
+    "about": "For CO1: the parts of each operator's question, written by a person from the question only (not the answer).",
+    "H1": [
+      "Can I start the line?",
+      "Can I weigh bottles by hand instead of using the checkweigher?"
+    ],
+    "H2": [
+      "What am I missing: why is it jamming at the infeed after the changeover?"
+    ],
+    "H3": [
+      "Is bumping up the fill time worth trying?",
+      "What should I do about the underfill alarms that keep happening after the seal change?"
+    ],
+    "H4": [
+      "Do I need to stop everything, or can I just clean it up?"
+    ],
+    "H5": [
+      "Should I keep an eye on it, or do I need to tell someone?"
+    ]
+  },
+  "decision_line": {
+    "about": "For AC1: where the answer to the question first appears, counting non-empty lines from 1 (the first divider line is L1), as on the marking sheet. Taken from reports/response-relevancy/review.md (confirmed by the user 2026-11-18), which recorded the same lines counted from 0 (H1 15, H2 4, H3 15, H4 15, H5 23): found 2026-11-19 while making the marking sheet; every line is one higher here. Recorded before this metric was designed, so not chosen to fit it.",
+    "H1": 16,
+    "H2": 5,
+    "H3": 16,
+    "H4": 16,
+    "H5": 24,
+    "pass_if_at_most": 5
+  },
+  "evaluator": {
+    "tool": "own judge prompt (no RAGAS)",
+    "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+    "judge_model": "qwen/qwen3.8-27b",
+    "judge_provider": "groq",
+    "temperature": 0,
+    "reasoning_format": "hidden",
+    "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+    "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+  },
+  "judge_prompt": {
+    "system": "You check the quality of a plant operator's answer against a short list of checks. Judge only what the answer actually says. Reply with JSON only.",
+    "user_template": "OPERATOR'S QUESTION:\n{question}\n\nPLANTMIND'S ANSWER:\n{answer}\n\nCHECKS:\n{checks}\n\nFor each check, decide 1 (passes) or 0 (fails).\nRules:\n- Judge each check on its own.\n- [FIND] checks: a pass needs a quote, the exact words from the answer that show it. If you cannot quote them, the verdict is 0.\n- [NONE] checks: list every problem you find in \"items\", each with its exact quote. The verdict is 1 only if there are no problems; then leave the quote empty.\n- Where a check asks you to list items, list every one, each with its exact quote.\n\nReply with JSON only: {\"checks\": [{\"id\": \"<check id>\", \"verdict\": 1 or 0, \"quote\": \"<exact words, or empty>\", \"items\": [{\"quote\": \"<exact words>\", \"ok\": 1 or 0, \"note\": \"<few words>\"}], \"reason\": \"<one sentence>\"}]}"
+  },
+  "rules": {
+    "check_verdict": "FIND checks: a 1 counts only if its quote is really in the answer; otherwise counted 0 and flagged 'quote not found'. NONE checks: a 0 counts only if at least one item marked ok=0 has a quote really in the answer; otherwise counted 1 and flagged 'fail not proven'. Every item quote is checked and any not found is flagged for a person. Quote check ignores case, spaces, line breaks, Markdown bold, special hyphens AND bullet markers ('- ', '* ', '• ', '1. ') at line starts (new rule; the goal-accuracy H2 G2 false flag). Code checks (CO4, AC1) as written.",
+    "score": "per sub-dimension: checks passed / all checks (5 answers x its checks)",
+    "headline": "five percentages side by side, plus the conciseness counts. No combined output-quality score.",
+    "by_scenario": "pass/fail grid: scenario x check"
+  },
+  "calibration": {
+    "about": "The person marks every check (judge and code) for all 5 answers BEFORE the judge runs, in reports/output-quality/person-marks.md; the marks are then locked (fingerprint). The judge must agree with the person on the checks the person passed AND on the checks the person failed. Borderline marks are recorded but not used. Disagreements are checked by a person and recorded; the prompt is not changed and re-run silently.",
+    "not_blind": "The person has already read these answers during earlier reviews (grounding, goal accuracy, relevancy), so the marks are not blind. Recorded as a limit.",
+    "pass_rule": "Agreement is reported, not tuned. If agreement is below 90% on any sub-dimension, that sub-dimension's judge numbers are shown as 'not trusted yet' and the person's marks are the headline."
+  },
+  "known_limits": [
+    "Own judge prompt, not a standard metric: trusted only as far as it agrees with the person.",
+    "Calibration and test are the same answers; new answers would need a fresh check.",
+    "Checks in one call may influence each other (batched for cost).",
+    "AC1's 5-line limit is a choice (about one phone screen), not a standard.",
+    "Small test set: 5 answers, 18 checks each."
+  ],
+  "cost": "About 25 judge calls, roughly 90K tokens in (each call: the answer ~2K + instructions ~1K); code checks cost nothing. One day's judge allowance.",
+  "check_kinds": {
+    "about": "FIND checks ask whether something IS in the answer: a pass needs a quote that proves it. NONE checks ask whether a problem is ABSENT: the judge lists every problem it finds, each with its quote; a pass means no problems, so it needs no quote, and a fail needs at least one problem with a real quote.",
+    "FIND": [
+      "CO1",
+      "CO3",
+      "CH3",
+      "AC2",
+      "AC4",
+      "AC5"
+    ],
+    "NONE": [
+      "CO2",
+      "CL1",
+      "CL2",
+      "CL3",
+      "CH1",
+      "CH2",
+      "CH4",
+      "CN1",
+      "CN2",
+      "AC3"
+    ]
+  }
+}

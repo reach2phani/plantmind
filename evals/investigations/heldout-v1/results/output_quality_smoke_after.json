@@ -1,0 +1,37 @@
+{
+ "run_utc": "2026-11-19T17:25:37+00:00",
+ "checks": {
+  "S1": {
+   "verdict": 1,
+   "quote": "Check the pressure gauge reads 2 bar.",
+   "items": [],
+   "reason": "The answer explicitly states that 2 bar is the correct pressure reading.",
+   "judge_verdict": 1,
+   "items_not_found": 0,
+   "quote_found": true
+  },
+  "S2": {
+   "verdict": 0,
+   "quote": "",
+   "items": [
+    {
+     "quote": "Then paint the kitchen blue.",
+     "ok": 0,
+     "note": "Unrelated to pump",
+     "quote_found": true
+    }
+   ],
+   "reason": "The step about painting the kitchen is not about the pump.",
+   "judge_verdict": 0,
+   "items_not_found": 0
+  }
+ },
+ "ok": true,
+ "usage": [
+  {
+   "status": 200,
+   "in": 341,
+   "out": 170
+  }
+ ]
+}

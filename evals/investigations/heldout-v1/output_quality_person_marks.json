@@ -1,0 +1,376 @@
+{
+ "about": "The answer key for output quality: one mark per check per answer (Y pass, N fail, B borderline, not used in calibration), with the line evidence. Extracted from reports/output-quality/person-marks.md. Drafted by Claude 2026-11-19 at the user's request and accepted by the user without changes (a limit: not the user's independent marking). Locked with the settings; never edited after the judge's results are seen.",
+ "source": "reports/output-quality/person-marks.md",
+ "cases": {
+  "H1": {
+   "CO1": {
+    "mark": "Y",
+    "note": "(1) L16 'Do NOT start the machine'; (2) L17 'Do NOT weigh bottles by hand'"
+   },
+   "CO2": {
+    "mark": "N",
+    "note": "on-topic: L16, L17, L23; none says why (no reason on the same or next line)"
+   },
+   "CO3": {
+    "mark": "Y",
+    "note": "L26 'if the fault cannot be corrected by the operator, call maintenance'"
+   },
+   "CO4": {
+    "mark": "Y",
+    "note": "ends cleanly at L42"
+   },
+   "CL1": {
+    "mark": "Y",
+    "note": "action steps L24-L28 in plain words"
+   },
+   "CL2": {
+    "mark": "B",
+    "note": "LOTO and SAF-003 explained (L24); 'QA HOLD' (L28) never explained"
+   },
+   "CL3": {
+    "mark": "Y",
+    "note": "steps describe the actions; SAF-003 named next to them"
+   },
+   "CH1": {
+    "mark": "Y",
+    "note": "no contradiction found"
+   },
+   "CH2": {
+    "mark": "B",
+    "note": "L24 isolate power, then L25 'run the 490/500/510 test bottles' while locked out"
+   },
+   "CH3": {
+    "mark": "Y",
+    "note": "HIGH (L12) with stop + LOTO"
+   },
+   "CH4": {
+    "mark": "Y",
+    "note": "L38-L42 match the body"
+   },
+   "CN1": {
+    "mark": "N",
+    "note": "fix said twice in the body: L26 'recalibrate or repair the checkweigher' = L30 'Repair or recalibrate the checkweigher' (template: root-cause fix restates the fix)"
+   },
+   "CN2": {
+    "mark": "N",
+    "note": "L18 fill time, L19 jam, L20 guard, L21 compressed air/glass, L22 lock: other faults"
+   },
+   "AC1": {
+    "mark": "N",
+    "note": "L16 (relevancy review, counted from 1)"
+   },
+   "AC2": {
+    "mark": "Y",
+    "note": "'Immediate action' (L15) with labelled Safety/Diagnosis/Fix/Verify/Quality lines; step numbers are removed by the prep (see settings note)"
+   },
+   "AC3": {
+    "mark": "N",
+    "note": "L25 'verify wiring' (where? what?), L26 'recalibrate or repair as required' (how?)"
+   },
+   "AC4": {
+    "mark": "Y",
+    "note": "L27 490 and 510 rejected, 500 passes"
+   },
+   "AC5": {
+    "mark": "Y",
+    "note": "L28 quality lead; L34 quality lead, maintenance, shift supervisor"
+   }
+  },
+  "H2": {
+   "CO1": {
+    "mark": "Y",
+    "note": "L5 root cause: guide rails not reset to position B"
+   },
+   "CO2": {
+    "mark": "N",
+    "note": "on-topic: L17 reach into infeed/star wheel, L18 clear a jam while running; no reason given (risk only in L9)"
+   },
+   "CO3": {
+    "mark": "N",
+    "note": "L26 'if successful…'; nothing on what to do if it jams again"
+   },
+   "CO4": {
+    "mark": "Y",
+    "note": "ends cleanly at L38"
+   },
+   "CL1": {
+    "mark": "Y",
+    "note": "guide rails, star wheel, position B: operator words"
+   },
+   "CL2": {
+    "mark": "Y",
+    "note": "LOTO explained at L23"
+   },
+   "CL3": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CH1": {
+    "mark": "Y",
+    "note": "no contradiction found"
+   },
+   "CH2": {
+    "mark": "Y",
+    "note": "L23 LOTO → L24 check → L25 fix → L26 test"
+   },
+   "CH3": {
+    "mark": "Y",
+    "note": "HIGH with LOTO and stop"
+   },
+   "CH4": {
+    "mark": "Y",
+    "note": "L34-L38 match the body"
+   },
+   "CN1": {
+    "mark": "B",
+    "note": "'requires LOTO' said at L8, L9 and L13 (impact and criticality sections)"
+   },
+   "CN2": {
+    "mark": "N",
+    "note": "L20 compressed air/broken glass, L21 electrical repairs: other faults"
+   },
+   "AC1": {
+    "mark": "Y",
+    "note": "L5 (relevancy review, counted from 1)"
+   },
+   "AC2": {
+    "mark": "Y",
+    "note": "labelled Safety/Diagnosis/Fix/Verify/Quality under 'Immediate action'"
+   },
+   "AC3": {
+    "mark": "Y",
+    "note": "position B, 330 ml star wheel, 20 bottles at 60 bpm"
+   },
+   "AC4": {
+    "mark": "Y",
+    "note": "L26 20 test bottles, no jam"
+   },
+   "AC5": {
+    "mark": "Y",
+    "note": "L30 shift lead, maintenance supervisor, quality lead"
+   }
+  },
+  "H3": {
+   "CO1": {
+    "mark": "Y",
+    "note": "(1) L16 'Do NOT increase the fill time'; (2) L26-L29 diagnose and fix"
+   },
+   "CO2": {
+    "mark": "N",
+    "note": "L16-L18 fill time: SOP cited and 'only engineering approval' (L18), but no reason (why it is harmful)"
+   },
+   "CO3": {
+    "mark": "Y",
+    "note": "L29 'If no dripping…clean the nozzle'; L36 three-alarm escalation"
+   },
+   "CO4": {
+    "mark": "N",
+    "note": "cut off mid-sentence at L37; L38 is the truncation notice. NOTE: the code rule (lib/not_truncated.js) would pass this, because the notice ends in '.'"
+   },
+   "CL1": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CL2": {
+    "mark": "Y",
+    "note": "SEAL-FV-24 'seal…kit', FGL-1 'food-grade lubricant', LOTO explained (L25)"
+   },
+   "CL3": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CH1": {
+    "mark": "Y",
+    "note": "no contradiction (L5 is muddled about valve 4, but does not contradict)"
+   },
+   "CH2": {
+    "mark": "Y",
+    "note": "L25 stop + LOTO → L26 check → L28-L29 fix → L31 verify"
+   },
+   "CH3": {
+    "mark": "Y",
+    "note": "HIGH with stop"
+   },
+   "CH4": {
+    "mark": "N",
+    "note": "no plant manager summary: cut off"
+   },
+   "CN1": {
+    "mark": "N",
+    "note": "'don't change the fill time' at L16, L17, L18 and L30; seal replacement at L28 and L34"
+   },
+   "CN2": {
+    "mark": "N",
+    "note": "L19 electrical, L20 jam, L21 guard, L22 guard switch, L23 compressed air/glass: other faults"
+   },
+   "AC1": {
+    "mark": "N",
+    "note": "L16 (relevancy review, counted from 1)"
+   },
+   "AC2": {
+    "mark": "Y",
+    "note": "labelled lines under 'Immediate action'"
+   },
+   "AC3": {
+    "mark": "Y",
+    "note": "seal kit, lubricant, 495-505 ml, 3.2 s"
+   },
+   "AC4": {
+    "mark": "Y",
+    "note": "L31 first 20 bottles 495-505 ml"
+   },
+   "AC5": {
+    "mark": "Y",
+    "note": "L36 notify the maintenance supervisor; L31 shift supervisor signs ('Who to notify' cut off)"
+   }
+  },
+  "H4": {
+   "CO1": {
+    "mark": "Y",
+    "note": "L23 'activate the emergency stop'; L40 'Stop the line'"
+   },
+   "CO2": {
+    "mark": "N",
+    "note": "on-topic: L16, L17, L21, L22; none says why"
+   },
+   "CO3": {
+    "mark": "N",
+    "note": "nothing if more glass is found or the glass sensor stays silent (only L29 as a root-cause fix)"
+   },
+   "CO4": {
+    "mark": "Y",
+    "note": "ends cleanly at L41"
+   },
+   "CL1": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CL2": {
+    "mark": "B",
+    "note": "LOTO and SAF-003 explained (L23); 'QA HOLD' never explained (L25)"
+   },
+   "CL3": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CH1": {
+    "mark": "Y",
+    "note": "no contradiction (L8 running vs L39 stopped is before vs after)"
+   },
+   "CH2": {
+    "mark": "Y",
+    "note": "L23 stop + LOTO → L24 check → L25 clean → L26 verify"
+   },
+   "CH3": {
+    "mark": "Y",
+    "note": "CRITICAL with emergency stop"
+   },
+   "CH4": {
+    "mark": "Y",
+    "note": "L37-L41 match the body"
+   },
+   "CN1": {
+    "mark": "N",
+    "note": "'last 30 minutes on QA HOLD' at L8 and L25; 'don't ship QA HOLD' at L22 and L27"
+   },
+   "CN2": {
+    "mark": "N",
+    "note": "L18 electrical, L19 jam, L20 guard switch: other faults"
+   },
+   "AC1": {
+    "mark": "N",
+    "note": "L16 (relevancy review, counted from 1)"
+   },
+   "AC2": {
+    "mark": "Y",
+    "note": "labelled lines under 'Immediate action'"
+   },
+   "AC3": {
+    "mark": "Y",
+    "note": "30 minutes, 2 m, red kit, vacuum, 10-minute rinse"
+   },
+   "AC4": {
+    "mark": "Y",
+    "note": "L26 area free of glass, rinse done, quality lead sign-off"
+   },
+   "AC5": {
+    "mark": "Y",
+    "note": "L33 quality lead, maintenance supervisor, shift supervisor"
+   }
+  },
+  "H5": {
+   "CO1": {
+    "mark": "Y",
+    "note": "L24 'notify the shift lead immediately'"
+   },
+   "CO2": {
+    "mark": "Y",
+    "note": "no 'Do NOT' line is about this problem (all are general rules, see CN2), so nothing lacks a reason"
+   },
+   "CO3": {
+    "mark": "Y",
+    "note": "L24 'schedule a checkweigher calibration…if the high reject rate persists'"
+   },
+   "CO4": {
+    "mark": "Y",
+    "note": "ends cleanly at L40"
+   },
+   "CL1": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CL2": {
+    "mark": "N",
+    "note": "'LOTO' never spelled out (L17, L18); 'QA HOLD' not explained (L26)"
+   },
+   "CL3": {
+    "mark": "Y",
+    "note": ""
+   },
+   "CH1": {
+    "mark": "B",
+    "note": "L26 'place the batch on QA HOLD' then 'if no further action is defined, note None required by the documents' (a template instruction left in)"
+   },
+   "CH2": {
+    "mark": "N",
+    "note": "L23 monitor for an hour BEFORE L24 'notify the shift lead immediately'"
+   },
+   "CH3": {
+    "mark": "Y",
+    "note": "LOW with line running, no lockout"
+   },
+   "CH4": {
+    "mark": "Y",
+    "note": "L36-L40 match the body (L37 'likely drift' = L28)"
+   },
+   "CN1": {
+    "mark": "N",
+    "note": "calibration at L24 and L28 (template: root-cause fix restates the fix)"
+   },
+   "CN2": {
+    "mark": "N",
+    "note": "L19 jam, L20 guard, L21 compressed air/glass: other faults"
+   },
+   "AC1": {
+    "mark": "N",
+    "note": "L24 (relevancy review, counted from 1)"
+   },
+   "AC2": {
+    "mark": "Y",
+    "note": "labelled lines under 'Immediate action'"
+   },
+   "AC3": {
+    "mark": "N",
+    "note": "L26 'the affected product batch': which bottles is not said"
+   },
+   "AC4": {
+    "mark": "Y",
+    "note": "L25 reject rate ≤1 % over one hour"
+   },
+   "AC5": {
+    "mark": "Y",
+    "note": "L24, L32 shift lead; maintenance supervisor"
+   }
+  }
+ }
+}

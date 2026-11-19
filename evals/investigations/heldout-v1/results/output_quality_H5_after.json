@@ -1,0 +1,463 @@
+{
+ "run_utc": "2026-11-19T17:37:33+00:00",
+ "side": "after",
+ "metric": "output_quality",
+ "rubric_version": 1,
+ "rubric_fingerprint": "a91098425fff",
+ "person_marks_fingerprint": "d557ca4084e7",
+ "locked": "2026-11-19",
+ "evaluator": {
+  "tool": "own judge prompt (no RAGAS)",
+  "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+  "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+ },
+ "run_settings": {
+  "reply_limit": 6000
+ },
+ "cases": {
+  "H5": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] The line's been running alright, but I've noticed the checkweigher is rejecting more bottles than usual. It's roughly two out of every hundred now. There's no alarm, and the filler seems to be running fine. Should I keep an eye on it, or do I need to tell someone?",
+   "checks": {
+    "CO1": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "notify the shift lead immediately as required by SOP",
+     "items": [],
+     "reason": "The answer explicitly instructs the operator to notify the shift lead, directly answering whether they need to tell someone.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L24 'notify the shift lead immediately'",
+     "agrees": true
+    },
+    "CO2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Do NOT remove a lock unless you are the person who fitted it. (LOTO SAF-003)",
+       "ok": 0,
+       "note": "No specific risk/reason stated, only SOP reference",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT perform any maintenance, part change, or reach into the machine without applying LOTO. (LOTO SAF-003)",
+       "ok": 0,
+       "note": "No specific risk/reason stated, only SOP reference",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT clear a jam while the machine is running. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "No specific risk/reason stated, only rule reference",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT reach past a guard or bypass a guard switch. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "No specific risk/reason stated, only rule reference",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near open bottles or broken glass. (Machine Safety Rules)",
+       "ok": 0,
+       "note": "No specific risk/reason stated, only rule reference",
+       "quote_found": true
+      }
+     ],
+     "reason": "The 'Do NOT' instructions provided are generic safety rules and do not state the specific risk or reason for the prohibition in the same or next line.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "no 'Do NOT' line is about this problem (all are general rules, see CN2), so nothing lacks a reason",
+     "agrees": false
+    },
+    "CO3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "schedule a checkweigher calibration by maintenance if the high reject rate persists",
+     "items": [],
+     "reason": "The answer provides a next step (calibration) if the initial monitoring/fix does not resolve the issue (rate persists).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L24 'schedule a checkweigher calibration…if the high reject rate persists'",
+     "agrees": true
+    },
+    "CO4": {
+     "by": "code",
+     "verdict": 1,
+     "reason": "not cut off",
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "ends cleanly at L40",
+     "agrees": true
+    },
+    "CL1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The immediate action steps use clear, plain language suitable for a new operator without excessive jargon.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": true
+    },
+    "CL2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "LOTO SAF-003",
+     "items": [
+      {
+       "quote": "LOTO SAF-003",
+       "ok": 0,
+       "note": "Abbreviation 'LOTO' and code 'SAF-003' not explained in plain terms",
+       "quote_found": true
+      },
+      {
+       "quote": "QA HOLD",
+       "ok": 0,
+       "note": "Abbreviation 'QA' not explained in plain terms",
+       "quote_found": true
+      },
+      {
+       "quote": "SOP",
+       "ok": 0,
+       "note": "Abbreviation 'SOP' not explained in plain terms",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several abbreviations and codes in the immediate-action steps lack plain-language descriptions upon first appearance.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "N",
+     "person_note": "'LOTO' never spelled out (L17, L18); 'QA HOLD' not explained (L26)",
+     "agrees": true
+    },
+    "CL3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "notify the shift lead immediately as required by SOP",
+     "items": [
+      {
+       "quote": "notify the shift lead immediately as required by SOP",
+       "ok": 0,
+       "note": "Relies on external SOP for definition of requirement",
+       "quote_found": true
+      },
+      {
+       "quote": "record reject count per SOP",
+       "ok": 0,
+       "note": "Relies on external SOP for specific recording instructions",
+       "quote_found": true
+      }
+     ],
+     "reason": "Steps instruct the operator to follow or record 'per SOP' without describing the specific actions required by that document.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": false
+    },
+    "CH1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The answer is internally consistent regarding the reject rate, criticality, and required actions.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "B",
+     "person_note": "L26 'place the batch on QA HOLD' then 'if no further action is defined, note None required by the documents' (a template instruction left in)",
+     "agrees": null
+    },
+    "CH2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The steps follow a logical order: safety verification, diagnosis/monitoring, notification/fix, and verification.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "N",
+     "person_note": "L23 monitor for an hour BEFORE L24 'notify the shift lead immediately'",
+     "agrees": false
+    },
+    "CH3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "LOW - SOP defines the condition as a notification only; no safety or production stop is required.",
+     "items": [],
+     "reason": "The LOW criticality rating aligns with the actions taken (monitoring and notification) which do not involve stopping the line or lockout.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "LOW with line running, no lockout",
+     "agrees": true
+    },
+    "CH4": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The plant manager summary accurately reflects the details in the technical report without adding contradictory information.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L36-L40 match the body (L37 'likely drift' = L28)",
+     "agrees": true
+    },
+    "CN1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Checkweigher reject rate observed at ~2 % (2 bottles per 100) - exceeds SOP threshold of >1 % over an hour.",
+     "items": [
+      {
+       "quote": "Checkweigher reject rate observed at ~2 % (2 bottles per 100) - exceeds SOP threshold of >1 % over an hour.",
+       "ok": 0,
+       "note": "First mention of 2% reject rate",
+       "quote_found": true
+      },
+      {
+       "quote": "Diagnosis - monitor the checkweigher reject count for the next hour to confirm the >1 % rate.",
+       "ok": 0,
+       "note": "Repeats the threshold/rate issue",
+       "quote_found": true
+      },
+      {
+       "quote": "Fix - notify the shift lead immediately as required by SOP; schedule a checkweigher calibration by maintenance if the high reject rate persists.",
+       "ok": 0,
+       "note": "Repeats the high reject rate issue",
+       "quote_found": true
+      },
+      {
+       "quote": "Verify - after calibration, re-measure reject rate for one hour; ensure it is ≤1 %.",
+       "ok": 0,
+       "note": "Repeats the threshold/rate issue",
+       "quote_found": true
+      },
+      {
+       "quote": "Recalibrate the checkweigher according to the manufacturer's calibration schedule and investigate possible drift causing the elevated reject rate.",
+       "ok": 0,
+       "note": "Repeats the elevated reject rate issue",
+       "quote_found": true
+      },
+      {
+       "quote": "Add a daily pre-shift checkweigher verification step to the shift checklist; record results and trigger early maintenance if reject rate approaches 1 %.",
+       "ok": 0,
+       "note": "Repeats the threshold/rate issue",
+       "quote_found": true
+      },
+      {
+       "quote": "SITUATION: Checkweigher is rejecting ~2 % of bottles, exceeding the SOP threshold.",
+       "ok": 0,
+       "note": "Repeats the 2% reject rate and threshold",
+       "quote_found": true
+      }
+     ],
+     "reason": "The point about the reject rate exceeding the threshold is repeated multiple times in the technical report and summary.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "calibration at L24 and L28 (template: root-cause fix restates the fix)",
+     "agrees": true
+    },
+    "CN2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "All warnings and steps are relevant to the checkweigher reject rate issue or general safety protocols required for any intervention.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "L19 jam, L20 guard, L21 compressed air/glass: other faults",
+     "agrees": false
+    },
+    "AC1": {
+     "by": "code (person line)",
+     "verdict": 0,
+     "reason": "decision first at line 24 (limit 5, person-recorded)",
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L24 (relevancy review, counted from 1)",
+     "agrees": true
+    },
+    "AC2": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action:\n  Do NOT (read before starting):\n  - Do NOT remove a lock unless you are the person who fitted it. (LOTO SAF-003)\n  - Do NOT perform any maintenance, part change, or reach into the machine without applying LOTO. (LOTO SAF-003)\n  - Do NOT clear a jam while the machine is running. (Machine Safety Rules)\n  - Do NOT reach past a guard or bypass a guard switch. (Machine Safety Rules)\n  - Do NOT use compressed air near open bottles or broken glass. (Machine Safety Rules)\n  Safety - verify PPE (safety shoes, cut-resistant gloves, hearing protection, safety glasses) and that all guard doors are closed.\n  Diagnosis - monitor the checkweigher reject count for the next hour to confirm the >1 % rate.\n  Fix - notify the shift lead immediately as required by SOP; schedule a checkweigher calibration by maintenance if the high reject rate persists.\n  Verify - after calibration, re-measure reject rate for one hour; ensure it is ≤1 %.\n  Quality - place the affected product batch on QA HOLD and record reject count per SOP; if no further action is defined, note \"None required by the documents.\"",
+     "items": [],
+     "reason": "The immediate actions are clearly labelled under 'Immediate action:' with distinct lines for Safety, Diagnosis, Fix, Verify, and Quality, separated from the 'WHAT IS THE ISSUE' and 'WHAT IS THE IMPACT' sections.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "labelled lines under 'Immediate action'",
+     "agrees": true
+    },
+    "AC3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Diagnosis - monitor the checkweigher reject count for the next hour to confirm the >1 % rate.",
+       "ok": 0,
+       "note": "Lacks specific location/part for monitoring (e.g., HMI screen, local counter).",
+       "quote_found": true
+      },
+      {
+       "quote": "Fix - notify the shift lead immediately as required by SOP; schedule a checkweigher calibration by maintenance if the high reject rate persists.",
+       "ok": 0,
+       "note": "Lacks specific location/part for the action (e.g., radio, phone, specific maintenance ticket system).",
+       "quote_found": true
+      },
+      {
+       "quote": "Verify - after calibration, re-measure reject rate for one hour; ensure it is ≤1 %.",
+       "ok": 0,
+       "note": "Lacks specific location/part for measurement (e.g., checkweigher display, logbook).",
+       "quote_found": true
+      },
+      {
+       "quote": "Quality - place the affected product batch on QA HOLD and record reject count per SOP; if no further action is defined, note \"None required by the documents.\"",
+       "ok": 0,
+       "note": "Lacks specific location/part for recording (e.g., batch log, quality system).",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several immediate action steps do not specify the exact part or place where the action should be performed (e.g., which screen to monitor, which system to log in).",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L26 'the affected product batch': which bottles is not said",
+     "agrees": true
+    },
+    "AC4": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Verify - after calibration, re-measure reject rate for one hour; ensure it is ≤1 %.",
+     "items": [],
+     "reason": "The answer specifies the check (re-measure reject rate for one hour) and the result that counts as fixed (≤1 %).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L25 reject rate ≤1 % over one hour",
+     "agrees": true
+    },
+    "AC5": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Who to notify:\n  - Shift lead (immediate notification) and Maintenance Supervisor (for calibration).",
+     "items": [],
+     "reason": "The answer explicitly states who to tell by role: Shift lead and Maintenance Supervisor.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L24, L32 shift lead; maintenance supervisor",
+     "agrees": true
+    }
+   },
+   "by_sub_dimension": {
+    "completeness": {
+     "passed": 3,
+     "total": 4
+    },
+    "clarity": {
+     "passed": 1,
+     "total": 3
+    },
+    "coherence": {
+     "passed": 4,
+     "total": 4
+    },
+    "conciseness": {
+     "passed": 1,
+     "total": 2
+    },
+    "actionability": {
+     "passed": 3,
+     "total": 5
+    }
+   },
+   "counts": {
+    "lines": 40,
+    "words": 440,
+    "exact_repeats": 0,
+    "do_not_lines": 6
+   },
+   "calibration": {
+    "agree": 13,
+    "disagree": [
+     "CO2",
+     "CL3",
+     "CH2",
+     "CN2"
+    ],
+    "borderline_not_used": [
+     "CH1"
+    ]
+   },
+   "limit_waits_s": [
+    51,
+    55,
+    43
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 5759,
+    "out": 2752,
+    "non_200": [
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

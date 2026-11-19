@@ -1,0 +1,8 @@
+{
+  "about": "Fingerprints of output_quality.json and output_quality_person_marks.json when they were locked. The output-quality evaluator refuses to score if either changed.",
+  "locked": "2026-11-19",
+  "rubric_version": 1,
+  "rubric_fingerprint": "a91098425fff",
+  "person_marks_fingerprint": "d557ca4084e7",
+  "relocked": "2026-11-19, before any judge result: added FIND/NONE check kinds (first fingerprint 61c588a17e70)"
+}

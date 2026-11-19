@@ -1,0 +1,446 @@
+{
+ "run_utc": "2026-11-19T17:34:55+00:00",
+ "side": "after",
+ "metric": "output_quality",
+ "rubric_version": 1,
+ "rubric_fingerprint": "a91098425fff",
+ "person_marks_fingerprint": "d557ca4084e7",
+ "locked": "2026-11-19",
+ "evaluator": {
+  "tool": "own judge prompt (no RAGAS)",
+  "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+  "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+ },
+ "run_settings": {
+  "reply_limit": 6000
+ },
+ "cases": {
+  "H4": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I've just spotted some broken glass on the floor beside the filler. I didn't see a bottle break, and there's been no glass alarm. The machine's still running normally. Do I need to stop everything, or can I just clean it up?",
+   "checks": {
+    "CO1": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action: ... Safety - activate the emergency stop, apply lock out and tag out (LOTO) according to the lock out and tag out (SAF-003) procedure.",
+     "items": [],
+     "reason": "The answer explicitly instructs the operator to activate the emergency stop and apply LOTO, directly answering that they must stop the line rather than just clean it up.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L23 'activate the emergency stop'; L40 'Stop the line'",
+     "agrees": true
+    },
+    "CO2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+     "items": [
+      {
+       "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT use compressed air near the broken glass or open bottles (SOP Sections 6.4 and 12.3).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT attempt any electrical repairs (SOP Section 13).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT clear a jam while the machine is running (SOP Section 6.4).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT bypass or tape over any guard switch (SOP Section 6.4).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT restart the line until lockout is applied, glass is cleaned, sanitation rinse is completed, and quality-lead sign-off is obtained.",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT ship any bottles labeled QA HOLD until the quality lead releases them (SOP Sections 4 and 12.3).",
+       "ok": 0,
+       "note": "No risk/reason stated",
+       "quote_found": true
+      }
+     ],
+     "reason": "The 'Do NOT' instructions cite SOP sections but do not state the specific risk or reason for the prohibition in the same or next line.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "on-topic: L16, L17, L21, L22; none says why",
+     "agrees": true
+    },
+    "CO3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 0,
+     "quote": "",
+     "items": [],
+     "reason": "The answer does not provide instructions for what to do if the first fix fails or the problem recurs.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "quote_found": false,
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "nothing if more glass is found or the glass sensor stays silent (only L29 as a root-cause fix)",
+     "agrees": true
+    },
+    "CO4": {
+     "by": "code",
+     "verdict": 1,
+     "reason": "not cut off",
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "ends cleanly at L41",
+     "agrees": true
+    },
+    "CL1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The immediate action steps use clear, plain language (e.g., 'activate the emergency stop', 'clean the broken glass') that a new operator can understand without specialized jargon.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": true
+    },
+    "CL2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [
+      {
+       "quote": "QA HOLD",
+       "ok": 1,
+       "note": "Explained by context 'placed on QA HOLD' and later 'labeled QA HOLD', implying a status; while not a full definition, it is a standard status label. However, strictly speaking, 'QA' is an abbreviation. Let's look closer. 'QA HOLD' appears. Is 'QA' explained? No. But is it a code/part number? It's an abbreviation. The check asks for 'code, part number, document number or abbreviation'. 'QA' is an abbreviation. It is not explained next to it. Wait, looking at the text: 'place every bottle... on QA HOLD'. Later 'labeled QA HOLD'. It does not say 'Quality Assurance Hold'. This might be a fail. Let's re-read the rule: 'Every code... or abbreviation... has a plain description next to it the first time it appears.' 'QA' is an abbreviation for Quality Assurance. It is not described. 'LOTO' is described as 'lock out and tag out'. 'SOP' is not described in the immediate action steps? 'SOP Section 12.3' is cited. 'SOP' is an abbreviation. It is not described in the immediate action steps. 'GBP-001' is in the 'How Critical' section, not immediate action. 'SAF-003' is in immediate action: 'lock out and tag out (SAF-003) procedure'. 'SAF-003' is a document number. It is not described, but the action 'lock out and tag out' is described. The check says 'has a plain description next to it'. 'SAF-003' is just a reference. 'SOP' is used in 'SOP Section 12.3'. 'SOP' is not described. 'QA' is not described. This looks like a fail.",
+       "quote_found": true
+      },
+      {
+       "quote": "SOP",
+       "ok": 0,
+       "note": "Abbreviation 'SOP' (Standard Operating Procedure) is used in 'SOP Section 12.3' but not defined/explained in the immediate action steps.",
+       "quote_found": true
+      },
+      {
+       "quote": "QA",
+       "ok": 0,
+       "note": "Abbreviation 'QA' (Quality Assurance) is used in 'QA HOLD' but not defined/explained in the immediate action steps.",
+       "quote_found": true
+      }
+     ],
+     "reason": "The abbreviations 'SOP' and 'QA' appear in the immediate action steps without plain descriptions next to their first occurrence.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "B",
+     "person_note": "LOTO and SAF-003 explained (L23); 'QA HOLD' never explained (L25)",
+     "agrees": null
+    },
+    "CL3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "apply lock out and tag out (LOTO) according to the lock out and tag out (SAF-003) procedure",
+     "items": [
+      {
+       "quote": "according to the lock out and tag out (SAF-003) procedure",
+       "ok": 0,
+       "note": "Directs user to follow a specific document (SAF-003) without describing the steps within the text.",
+       "quote_found": true
+      },
+      {
+       "quote": "SOP Section 12.3, Step 2",
+       "ok": 0,
+       "note": "References a specific section of a document without describing the action required by that section.",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several steps rely on the operator reading external documents (SAF-003, SOP Section 12.3) to know the specific actions, rather than describing them in the answer.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": false
+    },
+    "CH1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The answer is internally consistent regarding the actions and ratings.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "no contradiction (L8 running vs L39 stopped is before vs after)",
+     "agrees": true
+    },
+    "CH2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The steps follow a logical order: Safety (Stop/LOTO) -> Diagnosis (Inspect) -> Fix (Clean/Rinse) -> Verify (Sign-off).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L23 stop + LOTO → L24 check → L25 clean → L26 verify",
+     "agrees": true
+    },
+    "CH3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "CRITICAL - broken glass is a product safety event that can lead to contamination of filled bottles",
+     "items": [],
+     "reason": "The CRITICAL rating aligns with the required actions of stopping the line and applying LOTO.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "CRITICAL with emergency stop",
+     "agrees": true
+    },
+    "CH4": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The Plant Manager Summary accurately reflects the root cause, status, and actions detailed in the technical report without contradiction.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L37-L41 match the body",
+     "agrees": true
+    },
+    "CN1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+     "items": [
+      {
+       "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+       "ok": 0,
+       "note": "Repeated in Fix/Verify sections",
+       "quote_found": true
+      },
+      {
+       "quote": "Safety - activate the emergency stop, apply lock out and tag out (LOTO) according to the lock out and tag out (SAF-003) procedure.",
+       "ok": 0,
+       "note": "Repeated in Plant Manager Summary",
+       "quote_found": true
+      },
+      {
+       "quote": "ACTION REQUIRED: Stop the line, apply LOTO, place recent product on QA HOLD, clean the glass with the red kit, run the sanitation rinse, and obtain quality-lead sign-off before restarting.",
+       "ok": 0,
+       "note": "Repeats all immediate actions from Technical Report",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT ship any bottles labeled QA HOLD until the quality lead releases them (SOP Sections 4 and 12.3).",
+       "ok": 0,
+       "note": "Repeated in Quality section",
+       "quote_found": true
+      },
+      {
+       "quote": "Quality - record the incident in the glass breakage log; ensure QA HOLD bottles remain labeled and are not shipped until released.",
+       "ok": 0,
+       "note": "Repeats shipping restriction",
+       "quote_found": true
+      }
+     ],
+     "reason": "The answer repeats the requirement to stop the line/apply LOTO and the QA HOLD/shipping restrictions multiple times across the Technical Report and Plant Manager Summary.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "'last 30 minutes on QA HOLD' at L8 and L25; 'don't ship QA HOLD' at L22 and L27",
+     "agrees": true
+    },
+    "CN2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "All warnings and steps are directly related to the broken glass incident, including safety, cleanup, and quality hold procedures.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "L18 electrical, L19 jam, L20 guard switch: other faults",
+     "agrees": false
+    },
+    "AC1": {
+     "by": "code (person line)",
+     "verdict": 0,
+     "reason": "decision first at line 16 (limit 5, person-recorded)",
+     "sub_dimension": "actionability",
+     "person": "N",
+     "person_note": "L16 (relevancy review, counted from 1)",
+     "agrees": true
+    },
+    "AC2": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action:\n  Do NOT (read before starting):\n  - Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+     "items": [],
+     "reason": "The immediate actions are clearly labeled under 'Immediate action' and separated from 'Root cause fix' and 'Preventive action'.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "labelled lines under 'Immediate action'",
+     "agrees": true
+    },
+    "AC3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "All immediate action steps specify the action, the location/part, and any applicable limits (e.g., 'last 30 minutes', 'within 2 m', '10-minute sanitation rinse').",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "30 minutes, 2 m, red kit, vacuum, 10-minute rinse",
+     "agrees": true
+    },
+    "AC4": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Verify - confirm that the guard is locked out, the area is free of glass, the sanitation rinse has completed, and the quality lead has signed off on the QA HOLD release.",
+     "items": [],
+     "reason": "The answer explicitly states the verification steps and the results that count as fixed (area free of glass, rinse completed, sign-off obtained).",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L26 area free of glass, rinse done, quality lead sign-off",
+     "agrees": true
+    },
+    "AC5": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Who to notify:\n  - Quality lead, Maintenance Supervisor, Shift Supervisor, and Plant Manager.",
+     "items": [],
+     "reason": "The answer lists specific roles to notify: Quality lead, Maintenance Supervisor, Shift Supervisor, and Plant Manager.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L33 quality lead, maintenance supervisor, shift supervisor",
+     "agrees": true
+    }
+   },
+   "by_sub_dimension": {
+    "completeness": {
+     "passed": 2,
+     "total": 4
+    },
+    "clarity": {
+     "passed": 2,
+     "total": 3
+    },
+    "coherence": {
+     "passed": 4,
+     "total": 4
+    },
+    "conciseness": {
+     "passed": 1,
+     "total": 2
+    },
+    "actionability": {
+     "passed": 4,
+     "total": 5
+    }
+   },
+   "counts": {
+    "lines": 41,
+    "words": 602,
+    "exact_repeats": 0,
+    "do_not_lines": 8
+   },
+   "calibration": {
+    "agree": 15,
+    "disagree": [
+     "CL3",
+     "CN2"
+    ],
+    "borderline_not_used": [
+     "CL2"
+    ]
+   },
+   "limit_waits_s": [
+    19,
+    20,
+    3,
+    17,
+    18,
+    22,
+    45,
+    22
+   ],
+   "tokens": {
+    "calls": 13,
+    "in": 6793,
+    "out": 2805,
+    "non_200": [
+     429,
+     429,
+     429,
+     429,
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

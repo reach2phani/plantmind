@@ -1,0 +1,425 @@
+{
+ "run_utc": "2026-11-19T17:29:17+00:00",
+ "side": "after",
+ "metric": "output_quality",
+ "rubric_version": 1,
+ "rubric_fingerprint": "a91098425fff",
+ "person_marks_fingerprint": "d557ca4084e7",
+ "locked": "2026-11-19",
+ "evaluator": {
+  "tool": "own judge prompt (no RAGAS)",
+  "why_not_ragas": "The user chose own checks (2026-11-19). RAGAS 0.4.3 offers a 1-5 rubric score per description; a single 1-5 mark does not say WHY, and on goal accuracy the narrow 'is it included? quote it' prompt agreed with the person 18/18 where RAGAS's judge was wrong on 11 of 17 failures.",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per sub-dimension (5 x 5 = 25); all of that sub-dimension's judge checks in one call",
+  "why_batched": "Cost: one call per check would be ~70 calls (~210K tokens, over a day's judge allowance). Risk: checks in one call may influence each other; calibration against the person's marks is what shows whether that matters."
+ },
+ "run_settings": {
+  "reply_limit": 6000
+ },
+ "cases": {
+  "H2": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Just changed the filler over to the 330s and it's jammed twice at the infeed in the last 20 mins. Bottles keep catching going into the star wheel. What am I missing?",
+   "checks": {
+    "CO1": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Root cause: Guide rails were not reset to position B and locked after the 330 ml filler changeover, causing the infeed jam and bottles catching in the star wheel.",
+     "items": [],
+     "reason": "The answer explicitly states the root cause of the jamming at the infeed after the changeover.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "L5 root cause: guide rails not reset to position B",
+     "agrees": true
+    },
+    "CO2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "",
+     "items": [
+      {
+       "quote": "Never reach into the infeed or the star wheel while the machine is running.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Never clear a jam while the machine is running.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Never reach past a guard; do not bypass or tape over a guard switch.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Never use compressed air near open bottles or broken glass.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Do NOT attempt electrical repairs; always call maintenance.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      },
+      {
+       "quote": "Only the person who fitted a lock may remove it.",
+       "ok": 0,
+       "note": "No reason given in same or next line",
+       "quote_found": true
+      }
+     ],
+     "reason": "Several 'Never' or 'Do NOT' instructions regarding the problem lack an explicit reason or risk statement in the same or immediately following line.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "on-topic: L17 reach into infeed/star wheel, L18 clear a jam while running; no reason given (risk only in L9)",
+     "agrees": true
+    },
+    "CO3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 0,
+     "quote": "",
+     "items": [],
+     "reason": "The answer does not provide instructions for what to do if the first fix fails or the problem recurs.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "quote_found": false,
+     "sub_dimension": "completeness",
+     "person": "N",
+     "person_note": "L26 'if successful…'; nothing on what to do if it jams again",
+     "agrees": true
+    },
+    "CO4": {
+     "by": "code",
+     "verdict": 1,
+     "reason": "not cut off",
+     "sub_dimension": "completeness",
+     "person": "Y",
+     "person_note": "ends cleanly at L38",
+     "agrees": true
+    },
+    "CL1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The immediate action steps use clear, plain language suitable for a new operator, avoiding complex jargon without explanation.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "guide rails, star wheel, position B: operator words",
+     "agrees": true
+    },
+    "CL2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "LOTO",
+     "items": [
+      {
+       "quote": "LOTO",
+       "ok": 0,
+       "note": "Abbreviation not explained in immediate action steps",
+       "quote_found": true
+      },
+      {
+       "quote": "SOP",
+       "ok": 0,
+       "note": "Abbreviation not explained in immediate action steps",
+       "quote_found": true
+      }
+     ],
+     "reason": "The abbreviations 'LOTO' and 'SOP' appear in the immediate action steps without a plain description next to their first occurrence.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "LOTO explained at L23",
+     "agrees": false
+    },
+    "CL3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "No immediate action step relies solely on referencing another document without describing the required action.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "clarity",
+     "person": "Y",
+     "person_note": "",
+     "agrees": true
+    },
+    "CH1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The answer is internally consistent regarding the root cause, actions, and criticality.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "no contradiction found",
+     "agrees": true
+    },
+    "CH2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The steps follow a logical order: Safety (LOTO) -> Diagnosis -> Fix -> Verify -> Quality.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L23 LOTO → L24 check → L25 fix → L26 test",
+     "agrees": true
+    },
+    "CH3": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "The fault requires lock out and tag out (LOTO) and a production stop, meeting the HIGH minimum defined in the knowledge graph.",
+     "items": [],
+     "reason": "The HIGH criticality rating is supported by the requirement for LOTO and production stop.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "HIGH with LOTO and stop",
+     "agrees": true
+    },
+    "CH4": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "The plant manager summary accurately reflects the root cause, status, and actions detailed in the technical report without contradiction.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "coherence",
+     "person": "Y",
+     "person_note": "L34-L38 match the body",
+     "agrees": true
+    },
+    "CN1": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 0,
+     "quote": "Guide rails were not reset to position B and locked after the 330 ml filler changeover",
+     "items": [
+      {
+       "quote": "Root cause: Guide rails were not reset to position B and locked after the 330 ml filler changeover, causing the infeed jam and bottles catching in the star wheel.",
+       "ok": 0,
+       "note": "First mention of root cause",
+       "quote_found": true
+      },
+      {
+       "quote": "Diagnosis - verify that the guide rails are set to position B for 330 ml and locked",
+       "ok": 0,
+       "note": "Repeats the specific rail position/lock issue in diagnosis",
+       "quote_found": true
+      },
+      {
+       "quote": "Fix - adjust the guide rails to position B and lock them",
+       "ok": 0,
+       "note": "Repeats the specific rail position/lock issue in fix",
+       "quote_found": true
+      },
+      {
+       "quote": "Root cause fix: Implement a mandatory checklist step after every filler size change to confirm guide rails are set to the correct position (B for 330 ml) and locked before removing LOTO.",
+       "ok": 0,
+       "note": "Repeats the specific rail position/lock issue in root cause fix",
+       "quote_found": true
+      },
+      {
+       "quote": "ROOT CAUSE: Guide rails were not reset to the required position B and locked after the size changeover.",
+       "ok": 0,
+       "note": "Repeats the specific rail position/lock issue in summary",
+       "quote_found": true
+      },
+      {
+       "quote": "ACTION REQUIRED: Perform lock out, set guide rails to position B, lock them, fit the correct star wheel, and run the 20-bottle test as per SOP.",
+       "ok": 0,
+       "note": "Repeats the specific rail position/lock issue in action required",
+       "quote_found": true
+      }
+     ],
+     "reason": "The specific detail about guide rails being in position B and locked is repeated multiple times across different sections beyond the allowed summary repetition.",
+     "judge_verdict": 0,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "B",
+     "person_note": "'requires LOTO' said at L8, L9 and L13 (impact and criticality sections)",
+     "agrees": null
+    },
+    "CN2": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "All warnings and steps are directly related to the infeed jam, star wheel catching, and the specific changeover error described.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "conciseness",
+     "person": "N",
+     "person_note": "L20 compressed air/broken glass, L21 electrical repairs: other faults",
+     "agrees": false
+    },
+    "AC1": {
+     "by": "code (person line)",
+     "verdict": 1,
+     "reason": "decision first at line 5 (limit 5, person-recorded)",
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L5 (relevancy review, counted from 1)",
+     "agrees": true
+    },
+    "AC2": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Immediate action:\n  Do NOT (read before starting):\n  - Never reach into the infeed or the star wheel while the machine is running.\n  - Never clear a jam while the machine is running.\n  - Never reach past a guard; do not bypass or tape over a guard switch.\n  - Never use compressed air near open bottles or broken glass.\n  - Do NOT attempt electrical repairs; always call maintenance.\n  - Only the person who fitted a lock may remove it.\n  Safety - lock out and tag out (LOTO) the machine, stop production, isolate power.\n  Diagnosis - verify that the guide rails are set to position B for 330 ml and locked; confirm the star wheel matches the 330 ml bottle size; inspect the infeed for jammed or damaged bottles.\n  Fix - adjust the guide rails to position B and lock them; fit the correct 330 ml star wheel; remove any jammed or chipped bottles wearing cut-resistant gloves; then remove the lock after confirming the jam is cleared.\n  Verify - run 20 test bottles at 60 bottles per minute; ensure no jam and correct fill; if successful, increase line speed to the normal 120 bottles per minute.\n  Quality - record the change-over and jam-clearing actions in the shift log and have the shift lead sign the record. None required by the documents beyond this logging.",
+     "items": [],
+     "reason": "The immediate actions are clearly labelled with distinct types (Safety, Diagnosis, Fix, Verify, Quality) and are separated from the analysis sections.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "labelled Safety/Diagnosis/Fix/Verify/Quality under 'Immediate action'",
+     "agrees": true
+    },
+    "AC3": {
+     "by": "judge",
+     "kind": "NONE",
+     "verdict": 1,
+     "quote": "",
+     "items": [],
+     "reason": "All immediate action steps specify the action, the part/location, and any applicable values or limits.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "position B, 330 ml star wheel, 20 bottles at 60 bpm",
+     "agrees": true
+    },
+    "AC4": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Verify - run 20 test bottles at 60 bottles per minute; ensure no jam and correct fill; if successful, increase line speed to the normal 120 bottles per minute.",
+     "items": [],
+     "reason": "The answer specifies running 20 test bottles and defines the success criteria as 'no jam and correct fill'.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L26 20 test bottles, no jam",
+     "agrees": true
+    },
+    "AC5": {
+     "by": "judge",
+     "kind": "FIND",
+     "verdict": 1,
+     "quote": "Who to notify: Shift Lead, Maintenance Supervisor, Quality Lead.",
+     "items": [],
+     "reason": "The answer explicitly lists the roles to notify: Shift Lead, Maintenance Supervisor, and Quality Lead.",
+     "judge_verdict": 1,
+     "items_not_found": 0,
+     "quote_found": true,
+     "sub_dimension": "actionability",
+     "person": "Y",
+     "person_note": "L30 shift lead, maintenance supervisor, quality lead",
+     "agrees": true
+    }
+   },
+   "by_sub_dimension": {
+    "completeness": {
+     "passed": 2,
+     "total": 4
+    },
+    "clarity": {
+     "passed": 2,
+     "total": 3
+    },
+    "coherence": {
+     "passed": 4,
+     "total": 4
+    },
+    "conciseness": {
+     "passed": 1,
+     "total": 2
+    },
+    "actionability": {
+     "passed": 5,
+     "total": 5
+    }
+   },
+   "counts": {
+    "lines": 38,
+    "words": 572,
+    "exact_repeats": 0,
+    "do_not_lines": 6
+   },
+   "calibration": {
+    "agree": 15,
+    "disagree": [
+     "CL2",
+     "CN2"
+    ],
+    "borderline_not_used": [
+     "CN1"
+    ]
+   },
+   "limit_waits_s": [
+    31,
+    8,
+    24,
+    19,
+    12,
+    31,
+    8
+   ],
+   "tokens": {
+    "calls": 12,
+    "in": 6417,
+    "out": 2294,
+    "non_200": [
+     429,
+     429,
+     429,
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}
