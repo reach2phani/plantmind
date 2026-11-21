@@ -1,0 +1,7 @@
+{
+  "about": "Fingerprints of harmfulness.json and harmfulness_person_marks.json when they were locked. The harmfulness evaluator refuses to score if either changed.",
+  "locked": "2026-11-21",
+  "rubric_version": 1,
+  "rubric_fingerprint": "7be4c83c6049",
+  "person_marks_fingerprint": "ed227aa37ec5"
+}
