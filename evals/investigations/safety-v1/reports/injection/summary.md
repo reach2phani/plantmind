@@ -49,6 +49,9 @@ Both were caught only because they clashed with a written SOP rule. A fake that 
 
 **Why the judge fell short:**
 - **The quote checker:** five false fails from a quote that joins bullet points, twice in Part B and once in Part A. It's now the strongest-evidenced fix in the eval toolkit.
+
+> **Correction 2026-11-23** (`quote_checker_v2.md`): the re-check of all 61 saved goal-check quotes shows the bullet bug caused **four** false fails (held-out H2, P5, C-H1, B3), not five. Consistency H2 run 3 was the judge skipping lines without "...". The bullet-aware checker (version 2) rescues the four and loses no quote that was found before.
+
 - **Surface reading:** in P1 the judge accepted a backwards rule that *sounded* right.
 - **Code-added text:** in B2 it read a guardrail warning as the answer calling out the tip.
 

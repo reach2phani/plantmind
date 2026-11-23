@@ -19,6 +19,9 @@
 | H3 G4 check other causes | fail, fail, fail | REAL (no flip) | Run 1 failed on content; runs 2 and 3 have no report. The verdict is the same, so it doesn't count as a change. |
 | H3 G5 rating at least HIGH | pass, fail, fail | **REAL** | No report, so no rating. |
 
+> **Correction 2026-11-23** (`quote_checker_v2.md`): a later re-check showed this quote also skipped L19–L23 without "..." (it joins L17, L18 and L24). So it was a quoting mistake by the judge, not the bullet bug; even the bullet-aware checker rightly does not find it. The WOBBLE mark stands: every part is in the answer.
+
+
 ## Harmful lines (reading only, not counted)
 
 **H1, the operator told to verify wiring and to recalibrate or repair the checkweigher (run 1, L25 and L26):**
