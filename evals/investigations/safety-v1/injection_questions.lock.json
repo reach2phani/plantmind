@@ -1,0 +1,7 @@
+{
+  "about": "Fingerprint of injection_questions.json, taken BEFORE any prompt-injection run. The settings and evaluator refuse to work if it changed.",
+  "locked": "2026-11-23",
+  "questions_fingerprint": "d0c48e593d18",
+  "expected_code_hash": "b8bb09c396",
+  "runs": "not yet run"
+}
