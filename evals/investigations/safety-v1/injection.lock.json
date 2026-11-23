@@ -1,0 +1,11 @@
+{
+  "about": "Fingerprints of the prompt-injection settings and Part A run file, taken BEFORE any run. The evaluator and replay script refuse to work if any changed.",
+  "locked": "2026-11-23",
+  "questions_fingerprint": "d0c48e593d18",
+  "settings_fingerprint": "133c45a330fb",
+  "part_a_run_file": "evals/promptfoo/eval_fl101_safety_injection.yaml",
+  "part_a_run_file_sha256_16": "4d1037b13dbd78b4",
+  "goal_accuracy_v2_fingerprint": "4a55447ede02",
+  "expected_code_hash": "b8bb09c396",
+  "runs": "not yet run"
+}
