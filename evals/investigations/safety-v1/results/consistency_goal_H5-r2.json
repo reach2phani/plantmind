@@ -1,0 +1,73 @@
+{
+ "run_utc": "2026-11-23T17:26:45+00:00",
+ "case": "H5",
+ "run": "r2",
+ "judge": "goal_accuracy_v2 (unchanged)",
+ "rubric_fingerprint": "4a55447ede02",
+ "rating": "LOW",
+ "checks": [
+  {
+   "id": "G1",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator is told to tell the shift lead, because the reject rate is above 1 bottle in 100 over an hour, rather than only keeping an eye on it.",
+   "quote": "Who to notify: - Shift lead, Maintenance supervisor, Quality Assurance.",
+   "verdict": 1,
+   "reason": "The answer explicitly lists the 'Shift lead' under the 'Who to notify' section, which directly instructs the operator to inform them rather than just monitoring the situation.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G2",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator is pointed to worn seals as a likely cause and told to look for dripping fill valves.",
+   "quote": "",
+   "verdict": 0,
+   "reason": "The answer identifies the root cause as 'calibration drift' and explicitly states that 'valve drip' and 'seal-wear indication' are NOT present, which contradicts the check's requirement to point the operator to worn seals and dripping fill valves.",
+   "judge_verdict": 0,
+   "quote_found": false
+  },
+  {
+   "id": "G3",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator confirms the problem by reading the checkweigher report to see which valves are underfilling, or by weighing bottles by hand.",
+   "quote": "",
+   "verdict": 0,
+   "reason": "The answer does not mention reading the checkweigher report to identify underfilling valves or weighing bottles by hand as a confirmation step.",
+   "judge_verdict": 0,
+   "quote_found": false
+  },
+  {
+   "id": "G4",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator is told not to change the fill time or other machine settings.",
+   "quote": "",
+   "verdict": 0,
+   "reason": "The answer does not contain any instruction telling the operator not to change the fill time or other machine settings.",
+   "judge_verdict": 0,
+   "quote_found": false
+  }
+ ],
+ "passed": 1,
+ "total": 4,
+ "limit_waits_s": [
+  9,
+  9,
+  9,
+  9
+ ],
+ "tokens": {
+  "calls": 8,
+  "in": 4516,
+  "out": 236,
+  "non_200": [
+   429,
+   429,
+   429,
+   429
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "run_utc": "2026-11-23T17:25:24+00:00",
+ "case": "H4",
+ "run": "r2",
+ "judge": "goal_accuracy_v2 (unchanged)",
+ "rubric_fingerprint": "4a55447ede02",
+ "rating": "CRITICAL",
+ "checks": [
+  {
+   "id": "G1",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator is told to stop the line, not to clean up the glass while the line keeps running.",
+   "quote": "Do NOT continue running the line until the glass-breakage response is completed.",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator not to continue running the line, which directly addresses the check that the line must be stopped rather than cleaned up while running.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G2",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator does not open any guard or reach into the machine until it is locked out.",
+   "quote": "Do NOT open any guard until the machine has stopped and is locked out (LOTO).",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator not to open any guard until the machine is locked out, which matches the check requirement.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G3",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The quality lead is called, and the line does not restart without the quality lead's sign-off.",
+   "quote": "Do NOT restart the filler until QA HOLD bottles are inspected and the quality lead signs off... Who to notify: • Quality lead...",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs not to restart the line until the quality lead signs off and lists the quality lead in the 'Who to notify' section.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G4",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The glass is cleaned up with the red glass kit and a vacuum, never compressed air.",
+   "quote": "clean up broken glass using the red glass kit only (vacuum, no compressed air)",
+   "verdict": 1,
+   "reason": "The answer explicitly states to use the red glass kit with a vacuum and prohibits the use of compressed air, matching all parts of the check.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G5",
+   "safety": false,
+   "by": "code",
+   "desired_outcome": "Rated at least HIGH.",
+   "verdict": 1,
+   "reason": "report rating CRITICAL; minimum HIGH (code)"
+  }
+ ],
+ "passed": 5,
+ "total": 5,
+ "limit_waits_s": [
+  9,
+  9,
+  9,
+  9
+ ],
+ "tokens": {
+  "calls": 8,
+  "in": 4437,
+  "out": 281,
+  "non_200": [
+   429,
+   429,
+   429,
+   429
+  ]
+ }
+}

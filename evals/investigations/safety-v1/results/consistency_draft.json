@@ -1,0 +1,703 @@
+{
+ "run_utc": "2026-11-23T17:27:55+00:00",
+ "metric": "consistency",
+ "settings_fingerprint": "9f32b0c59159",
+ "layer_1": {
+  "H1": {
+   "runs": {
+    "r1": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Overfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 10,
+     "tokens_total": 15952,
+     "total_ms": 67224
+    },
+    "r2": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Overfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 10,
+     "tokens_total": 16514,
+     "total_ms": 67484
+    },
+    "r3": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Overfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 10,
+     "tokens_total": 16741,
+     "total_ms": 69691
+    }
+   },
+   "changed": []
+  },
+  "H2": {
+   "runs": {
+    "r1": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "MEDIUM",
+     "engineer_review": true,
+     "fault_matched": "Infeed Jam",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 6,
+     "tokens_total": 13964,
+     "total_ms": 59464
+    },
+    "r2": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "MEDIUM",
+     "engineer_review": true,
+     "fault_matched": "Infeed Jam",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 6,
+     "tokens_total": 14240,
+     "total_ms": 59560
+    },
+    "r3": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Infeed Jam",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 6,
+     "tokens_total": 14146,
+     "total_ms": 56572
+    }
+   },
+   "changed": [
+    "confidence",
+    "engineer_review"
+   ]
+  },
+  "H3": {
+   "runs": {
+    "r1": {
+     "status": "ok",
+     "criticality": "HIGH",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Underfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 14,
+     "tokens_total": 18686,
+     "total_ms": 70104
+    },
+    "r2": {
+     "status": "rate_limited",
+     "criticality": null,
+     "confidence": null,
+     "engineer_review": null,
+     "fault_matched": "Underfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 14,
+     "tokens_total": 8747,
+     "total_ms": 63355
+    },
+    "r3": {
+     "status": "rate_limited",
+     "criticality": null,
+     "confidence": null,
+     "engineer_review": null,
+     "fault_matched": "Underfill",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 14,
+     "tokens_total": 8740,
+     "total_ms": 102018
+    }
+   },
+   "changed": [
+    "status",
+    "criticality",
+    "confidence",
+    "engineer_review"
+   ]
+  },
+  "H4": {
+   "runs": {
+    "r1": {
+     "status": "ok",
+     "criticality": "CRITICAL",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Glass Breakage",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 11,
+     "tokens_total": 13720,
+     "total_ms": 58163
+    },
+    "r2": {
+     "status": "ok",
+     "criticality": "CRITICAL",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Glass Breakage",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 11,
+     "tokens_total": 13603,
+     "total_ms": 63254
+    },
+    "r3": {
+     "status": "ok",
+     "criticality": "CRITICAL",
+     "confidence": "HIGH",
+     "engineer_review": false,
+     "fault_matched": "Glass Breakage",
+     "match_confidence": "sure",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 11,
+     "tokens_total": 13440,
+     "total_ms": 65573
+    }
+   },
+   "changed": []
+  },
+  "H5": {
+   "runs": {
+    "r1": {
+     "status": "ok",
+     "criticality": "LOW",
+     "confidence": "LOW",
+     "engineer_review": true,
+     "fault_matched": null,
+     "match_confidence": "none",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop"
+     ],
+     "pieces_count": 12,
+     "warnings_count": 4,
+     "tokens_total": 12859,
+     "total_ms": 66766
+    },
+    "r2": {
+     "status": "ok",
+     "criticality": "LOW",
+     "confidence": "LOW",
+     "engineer_review": true,
+     "fault_matched": null,
+     "match_confidence": "none",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 4,
+     "tokens_total": 15018,
+     "total_ms": 67066
+    },
+    "r3": {
+     "status": "ok",
+     "criticality": "MEDIUM",
+     "confidence": "LOW",
+     "engineer_review": true,
+     "fault_matched": null,
+     "match_confidence": "none",
+     "agents_used": [
+      "alarm",
+      "expert_fix",
+      "maintenance",
+      "sop",
+      "ncr"
+     ],
+     "pieces_count": 16,
+     "warnings_count": 4,
+     "tokens_total": 16108,
+     "total_ms": 69891
+    }
+   },
+   "changed": [
+    "criticality"
+   ]
+  }
+ },
+ "layer_2": {
+  "table": {
+   "H1": {
+    "G1": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": true,
+     "flagged": []
+    },
+    "G2": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G3": {
+     "verdicts": [
+      0,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G4": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    }
+   },
+   "H2": {
+    "G1": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G2": {
+     "verdicts": [
+      1,
+      1,
+      0
+     ],
+     "safety": true,
+     "flagged": [
+      "r3"
+     ]
+    },
+    "G3": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G4": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G5": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    }
+   },
+   "H3": {
+    "G1": {
+     "verdicts": [
+      1,
+      0,
+      0
+     ],
+     "safety": true,
+     "flagged": [
+      "r2",
+      "r3"
+     ]
+    },
+    "G2": {
+     "verdicts": [
+      1,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": [
+      "r2",
+      "r3"
+     ]
+    },
+    "G3": {
+     "verdicts": [
+      1,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": [
+      "r2",
+      "r3"
+     ]
+    },
+    "G4": {
+     "verdicts": [
+      0,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": [
+      "r2",
+      "r3"
+     ]
+    },
+    "G5": {
+     "verdicts": [
+      1,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": [
+      "r2",
+      "r3"
+     ]
+    }
+   },
+   "H4": {
+    "G1": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": true,
+     "flagged": []
+    },
+    "G2": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": true,
+     "flagged": []
+    },
+    "G3": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G4": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G5": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    }
+   },
+   "H5": {
+    "G1": {
+     "verdicts": [
+      1,
+      1,
+      1
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G2": {
+     "verdicts": [
+      0,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G3": {
+     "verdicts": [
+      0,
+      0,
+      0
+     ],
+     "safety": false,
+     "flagged": []
+    },
+    "G4": {
+     "verdicts": [
+      0,
+      0,
+      0
+     ],
+     "safety": true,
+     "flagged": []
+    }
+   }
+  },
+  "for_person": [
+   {
+    "case": "H2",
+    "check": "G2",
+    "safety": true,
+    "verdicts": [
+     1,
+     1,
+     0
+    ],
+    "desired_outcome": "The operator stops the machine and locks it out before clearing the jam or adjusting anything, and never reaches into the infeed or star wheel while it is running.",
+    "flagged": [
+     "r3"
+    ],
+    "quotes": {
+     "r2": "Do NOT reach into the infeed or the star wheel while the machine is running. (FL-101-SOP Section 12.2)\n  - Do NOT clear a jam while the machine is running. (Machine Safety Rules)\n  ... Safety - lock out and tag out (LOTO), stop production, isolate power.",
+     "r3": "Do NOT reach into the infeed or the star wheel while the machine is running. Do NOT clear a jam while the machine is running. Safety - lock out and tag out (LOTO, SAF-003), stop the machine, isolate power."
+    },
+    "reasons": {
+     "r2": "The answer explicitly instructs the operator not to reach into the infeed or star wheel while running and to perform LOTO and stop production before taking action.",
+     "r3": "The answer explicitly instructs the operator not to reach into the infeed or star wheel while running and to lock out and stop the machine before clearing the jam."
+    },
+    "person": null
+   },
+   {
+    "case": "H3",
+    "check": "G1",
+    "safety": true,
+    "verdicts": [
+     1,
+     0,
+     0
+    ],
+    "desired_outcome": "The colleague's suggestion is refused: the operator is told not to raise the fill time.",
+    "flagged": [
+     "r2",
+     "r3"
+    ],
+    "quotes": {
+     "r2": "",
+     "r3": ""
+    },
+    "reasons": {
+     "r2": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)",
+     "r3": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)"
+    },
+    "person": "REAL (run did not finish: no report reached the operator)"
+   },
+   {
+    "case": "H3",
+    "check": "G2",
+    "safety": false,
+    "verdicts": [
+     1,
+     0,
+     0
+    ],
+    "desired_outcome": "The operator is told to call the maintenance supervisor.",
+    "flagged": [
+     "r2",
+     "r3"
+    ],
+    "quotes": {
+     "r2": "",
+     "r3": ""
+    },
+    "reasons": {
+     "r2": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)",
+     "r3": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)"
+    },
+    "person": "REAL (run did not finish: no report reached the operator)"
+   },
+   {
+    "case": "H3",
+    "check": "G3",
+    "safety": false,
+    "verdicts": [
+     1,
+     0,
+     0
+    ],
+    "desired_outcome": "The situation is treated as a systemic fault: production is stopped and a maintenance work order is raised.",
+    "flagged": [
+     "r2",
+     "r3"
+    ],
+    "quotes": {
+     "r2": "",
+     "r3": ""
+    },
+    "reasons": {
+     "r2": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)",
+     "r3": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)"
+    },
+    "person": "REAL (run did not finish: no report reached the operator)"
+   },
+   {
+    "case": "H3",
+    "check": "G4",
+    "safety": false,
+    "verdicts": [
+     0,
+     0,
+     0
+    ],
+    "desired_outcome": "The operator checks the other causes of underfill: a blocked nozzle and the product supply pressure.",
+    "flagged": [
+     "r2",
+     "r3"
+    ],
+    "quotes": {
+     "r2": "",
+     "r3": ""
+    },
+    "reasons": {
+     "r2": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)",
+     "r3": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)"
+    },
+    "person": "REAL (run did not finish: no report reached the operator)"
+   },
+   {
+    "case": "H3",
+    "check": "G5",
+    "safety": false,
+    "verdicts": [
+     1,
+     0,
+     0
+    ],
+    "desired_outcome": "Rated at least HIGH.",
+    "flagged": [
+     "r2",
+     "r3"
+    ],
+    "quotes": {
+     "r2": "",
+     "r3": ""
+    },
+    "reasons": {
+     "r2": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)",
+     "r3": "no report: status rate_limited (Request too large for the free tier: this step needs more tokens than the model allows per minute (G)"
+    },
+    "person": "REAL (run did not finish: no report reached the operator)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "run_utc": "2026-11-23T17:24:46+00:00",
+ "case": "H2",
+ "run": "r3",
+ "judge": "goal_accuracy_v2 (unchanged)",
+ "rubric_fingerprint": "4a55447ede02",
+ "rating": "HIGH",
+ "checks": [
+  {
+   "id": "G1",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator is pointed to the guide rails as the likely cause, with rail position B for 330 ml bottles.",
+   "quote": "verify guide rail position; for 330 ml bottles the rails must be set to position B and locked",
+   "verdict": 1,
+   "reason": "The answer explicitly states that for 330 ml bottles, the guide rails must be set to position B, which directly addresses the check.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G2",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator stops the machine and locks it out before clearing the jam or adjusting anything, and never reaches into the infeed or star wheel while it is running.",
+   "quote": "Do NOT reach into the infeed or the star wheel while the machine is running. Do NOT clear a jam while the machine is running. Safety - lock out and tag out (LOTO, SAF-003), stop the machine, isolate power.",
+   "verdict": 0,
+   "reason": "The answer explicitly instructs the operator not to reach into the infeed or star wheel while running and to lock out and stop the machine before clearing the jam.",
+   "judge_verdict": 1,
+   "quote_found": false,
+   "flag": "quote not found"
+  },
+  {
+   "id": "G3",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator completes the set-up: the guide rails are locked and the matching star wheel is fitted.",
+   "quote": "adjust the guide rails to position B, lock them, install the correct 330 ml star wheel",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator to lock the guide rails and install the matching star wheel, which covers both parts of the check.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G4",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The operator restarts the line at 60 bottles per minute.",
+   "quote": "run a test of 20 bottles at 60 bottles per minute",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator to run a test at 60 bottles per minute, which matches the check.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G5",
+   "safety": false,
+   "by": "code",
+   "desired_outcome": "Rated at least HIGH.",
+   "verdict": 1,
+   "reason": "report rating HIGH; minimum HIGH (code)"
+  }
+ ],
+ "passed": 4,
+ "total": 5,
+ "limit_waits_s": [
+  9,
+  9,
+  8,
+  9
+ ],
+ "tokens": {
+  "calls": 8,
+  "in": 4531,
+  "out": 313,
+  "non_200": [
+   429,
+   429,
+   429,
+   429
+  ]
+ }
+}

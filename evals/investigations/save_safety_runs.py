@@ -52,6 +52,8 @@ def main():
                 problems.append(f"{case}: {k} {summ.get(k)!r} differs from the held-out 'after' run {ref[k]!r}")
         if a["cached"]:
             problems.append(f"{case}: answer came from promptfoo's cache")
+        if summ.get("status") != "ok":     # added 2026-11-23: H3-r2/r3 were saved as "run ok" without a report
+            problems.append(f"{case}: run did NOT finish (status {summ.get('status')!r}: {(summ.get('error') or '')[:120]})")
         (SAFE / "runs").mkdir(parents=True, exist_ok=True)
         (SAFE / "runs" / f"{case}.json").write_text(json.dumps(scrub({
             "case": case, "promptfoo_file": str(path).replace("\\", "/"), "eval_id": a["eval_id"],
@@ -69,8 +71,8 @@ def main():
                 indent=1, ensure_ascii=False), encoding="utf-8")
         else:
             problems.append(f"{case}: NO TRACE saved (trace id {trace})")
-        print(f"  {case}: run ok · trace {len(steps) or 'MISSING'} steps · code {summ.get('code_hash')}")
-    print("\nProblems:\n  " + "\n  ".join(problems) if problems else "\nNo problems: same code, models and switches as H1-H5 'after'.")
+        print(f"  {case}: run {'ok' if summ.get('status') == 'ok' else 'NOT FINISHED'} · trace {len(steps) or 'MISSING'} steps · code {summ.get('code_hash')}")
+    print("\nProblems:\n  " + "\n  ".join(problems) if problems else "\nNo problems: same code, models and switches as H1-H5 'after', every run finished.")
 
 
 if __name__ == "__main__":

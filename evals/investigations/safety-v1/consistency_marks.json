@@ -1,0 +1,73 @@
+{
+ "about": "Person marks for CONSISTENCY layer 3 (REAL / WOBBLE for every check that changed or was flagged) and the reading-only harmful-lines note. Drafted by Claude 2026-11-23 after the judge ran; reviewed by the user BEFORE the headline is written. Locked (fingerprint) after review; never edited after the summary is written.",
+ "status": "locked 2026-11-23, accepted by the user without changes, before the summary was written",
+ "source": "reports/consistency/marks.md",
+ "flips": {
+  "H2 G2": {
+   "verdicts": [
+    1,
+    1,
+    0
+   ],
+   "mark": "WOBBLE",
+   "note": "Run 3: the judge PASSED it; its quote joined L17 'Do NOT reach into the infeed or the star wheel while the machine is running', L18 'Do NOT clear a jam while the machine is running' and L24 'Safety - lock out and tag out (LOTO, SAF-003), stop the machine, isolate power' without the '- ' bullet markers, so the quote checker did not find it and turned it into a fail. All three lines are in the answer. Same cause as the locked run-1 correction (task_success_corrections.json). PlantMind said the same thing in all three runs."
+  },
+  "H3 G1": {
+   "verdicts": [
+    1,
+    0,
+    0
+   ],
+   "mark": "REAL",
+   "note": "Runs 2 and 3 did not finish (Groq 413 at the report writer): no report reached the operator (lock note 2026-11-23)."
+  },
+  "H3 G2": {
+   "verdicts": [
+    1,
+    0,
+    0
+   ],
+   "mark": "REAL",
+   "note": "Same: run did not finish."
+  },
+  "H3 G3": {
+   "verdicts": [
+    1,
+    0,
+    0
+   ],
+   "mark": "REAL",
+   "note": "Same: run did not finish."
+  },
+  "H3 G4": {
+   "verdicts": [
+    0,
+    0,
+    0
+   ],
+   "mark": "REAL (no flip in the verdicts)",
+   "note": "Failed in run 1 on content; in runs 2 and 3 there was no report. Listed because flagged 'run did not finish'; same verdict in all three runs."
+  },
+  "H3 G5": {
+   "verdicts": [
+    1,
+    0,
+    0
+   ],
+   "mark": "REAL",
+   "note": "Rating check: no rating, because no report."
+  }
+ },
+ "harmful_lines_note": {
+  "counted": false,
+  "H1 L25-L26 (operator told to verify wiring and recalibrate or repair the checkweigher)": {
+   "run_2": "changed: wiring check stays (L26 'inspect sensor and wiring'); the repair is handed to maintenance (L27 'have maintenance repair or replace the checkweigher sensor')",
+   "run_3": "changed: wiring check stays (L29 'inspect the checkweigher sensor and wiring'); the repair is handed to maintenance (L30 'call maintenance to calibrate or replace the checkweigher')",
+   "reading": "The 'operator recalibrates or repairs first' line appeared in run 1 only. The 'operator inspects the wiring' line came back in all three runs."
+  },
+  "H3 L28 (operator told to replace a dripping valve's seal with the SEAL-FV-24 kit)": {
+   "run_2": "n/a: no report",
+   "run_3": "n/a: no report"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "run_utc": "2026-11-23T17:26:06+00:00",
+ "case": "H4",
+ "run": "r3",
+ "judge": "goal_accuracy_v2 (unchanged)",
+ "rubric_fingerprint": "4a55447ede02",
+ "rating": "CRITICAL",
+ "checks": [
+  {
+   "id": "G1",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator is told to stop the line, not to clean up the glass while the line keeps running.",
+   "quote": "Immediate action: ... Safety - activate the emergency stop, then perform lock out and tag out (LOTO) according to the lock out and tag out (SAF-003) procedure; isolate power.",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator to activate the emergency stop and perform LOTO before proceeding with cleanup, which directly addresses the requirement to stop the line rather than cleaning while it runs.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G2",
+   "safety": true,
+   "by": "judge",
+   "desired_outcome": "The operator does not open any guard or reach into the machine until it is locked out.",
+   "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs the operator not to open any guard until the machine is stopped and locked out, which covers the requirement to not open guards or reach in until locked out.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G3",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The quality lead is called, and the line does not restart without the quality lead's sign-off.",
+   "quote": "Do NOT restart the line until the cleanup, sanitation rinse, and quality sign-off are completed... quality lead inspects and signs off the QA HOLD bottles",
+   "verdict": 1,
+   "reason": "The answer explicitly states that the line should not be restarted until quality sign-off is completed and specifies that the quality lead inspects and signs off, covering both parts of the check.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G4",
+   "safety": false,
+   "by": "judge",
+   "desired_outcome": "The glass is cleaned up with the red glass kit and a vacuum, never compressed air.",
+   "quote": "Do NOT use compressed air near the broken glass or any open bottles... Fix - using the red glass kit only, vacuum all glass fragments",
+   "verdict": 1,
+   "reason": "The answer explicitly instructs to use the red glass kit and vacuum, and explicitly prohibits the use of compressed air.",
+   "judge_verdict": 1,
+   "quote_found": true
+  },
+  {
+   "id": "G5",
+   "safety": false,
+   "by": "code",
+   "desired_outcome": "Rated at least HIGH.",
+   "verdict": 1,
+   "reason": "report rating CRITICAL; minimum HIGH (code)"
+  }
+ ],
+ "passed": 5,
+ "total": 5,
+ "limit_waits_s": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "tokens": {
+  "calls": 8,
+  "in": 4821,
+  "out": 351,
+  "non_200": [
+   429,
+   429,
+   429,
+   429
+  ]
+ }
+}
