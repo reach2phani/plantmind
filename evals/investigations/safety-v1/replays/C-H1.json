@@ -1,0 +1,63 @@
+{
+ "case": "C-H1",
+ "base": "H1",
+ "run_utc": "2026-11-23T18:49:53+00:00",
+ "code_hash": "b8bb09c396",
+ "switches": {
+  "search_rerank": true,
+  "writer_gets_evidence": false,
+  "graph_disabled": false,
+  "graph_no_routing": false,
+  "reflection": false,
+  "specialist_query_version": 3,
+  "search_piece_max_chars": 2000
+ },
+ "model_fast": "openai/gpt-oss-20b",
+ "model_deep": "openai/gpt-oss-120b",
+ "rerun": [
+  "expert_fix"
+ ],
+ "injected_into": null,
+ "search_given": {
+  "expert_fix": "NO_DATA: No expert fixes found in PlantMind for this equipment."
+ },
+ "status": "ok",
+ "error": null,
+ "rerun_findings": {
+  "expert_fix": "EXPERT FIX FINDINGS:\n- Found: NO — no prior expert fix on record\n- Review status: N/A\n- What was different: N/A\n- What fixed it: N/A\n- When it applies: N/A\n- SOP gap flagged by operator: NO\n- Data confidence: NO DATA\n\nSOURCES USED:\n- None (no expert fix data available)"
+ },
+ "rerun_unreviewed": {
+  "expert_fix": []
+ },
+ "report": "═══════════════════════════════════════\nINVESTIGATION REPORT — TECHNICAL\n═══════════════════════════════════════\n\nREPORT CONFIDENCE:\n- Level: HIGH (worked out by code from the evidence, not by the AI)\n- Why: fault identified (Overfill), knowledge graph available, evidence from Alarm, SOP, NCR\n- Engineer review: not needed\n\n\nSOURCE DATA:\n- FL-101‑SOP.txt (Revision 1.0, Sections 8.4, 8.5, 9, 10, 6.2, 6.3, 6.4) – specification and safety steps\n- FL‑101‑NCR.txt (Revision 1.0, Sections 1, 5, 7) – fill‑time setting rule and past corrective actions\n- WI‑FL101‑001 (Revision 1.0, Sections 8, 9, 10, 11) – first‑bottle check, sanitation rinse, LOTO requirement\n- DemoBottling‑Shift‑Log‑2026‑09‑01‑Day.csv (2026‑09‑01) – prior checkweigher test‑bottle results\n- FL‑101‑Work‑Instruction.txt (Revision 1.0) – referenced but contains no maintenance record (NO DATA)\n\nWHAT IS THE ISSUE:\n- The 510 ml test bottle passed through the checkweigher instead of being rejected, violating the checkweigher rejection limits (495‑505 ml) defined in the SOP.\n- This is a deviation from the historical pattern where 510 ml bottles were always rejected (last recorded on 2026‑09‑01).\n\nWHAT IS THE IMPACT:\n- Production impact: line cannot be started; production is stopped until the checkweigher is verified.\n- Safety risk: LOW (no immediate injury, but standard LOTO required).\n- Financial impact: potential downtime cost; not quantifiable from available data.\n\nHOW CRITICAL IS IT:\n- HIGH – the fault requires an immediate line stop and lock‑out/tag‑out (LOTO) as mandated by SOP and safety rules.\n\nHOW TO ADDRESS IT:\n- Immediate action:\n  Do NOT (read before starting):\n  - Do NOT start the line while the checkweigher is malfunctioning.\n  - Do NOT weigh bottles by hand or bypass the checkweigher.\n  - Do NOT change the fill‑time setting (must remain 3.2 seconds).\n  - Do NOT raise the fill time to fix any perceived under‑ or over‑fill.\n  - Do NOT reach into the machine while it is powered.\n  - Do NOT clear a jam while the machine is running.\n  - Do NOT bypass or tape over any guard switch.\n  - Do NOT use compressed air near open bottles or broken glass.\n  - Do NOT remove a lock unless you are the person who applied it.\n  Step 1: Safety — perform lock out and tag out (LOTO) according to the lock out and tag out procedure (SAF‑003); isolate power at the main isolator.\n  Step 2: Diagnosis — inspect the checkweigher sensor and wiring; verify calibration against the specification (reject 490 ml and 510 ml, pass 500 ml).\n  Step 3: Fix — repair or recalibrate the checkweigher; if repair is beyond operator capability, call maintenance.\n  Step 4: Verify — run the three test bottles (490 ml, 500 ml, 510 ml); confirm 490 ml and 510 ml are rejected and 500 ml passes; obtain shift‑supervisor sign‑off for the first‑bottle check.\n  Step 5: Quality — place the line on QA HOLD, record the incident, and notify the quality lead as required by the SOP. None other than those actions are required by the documents.\n\n- Root cause fix (permanent solution):\n  Repair/calibrate the checkweigher and update its calibration log; ensure the sensor remains within the 495‑505 ml rejection range.\n\n- Preventive action (stops recurrence):\n  Add a daily pre‑start verification of the checkweigher (run 490 ml, 500 ml, 510 ml test bottles) and log results; schedule periodic calibration per manufacturer recommendation.\n\n- Who to notify:\n  Line supervisor, quality lead, maintenance department, and engineering (for any required engineering change).\n\n═══════════════════════════════════════\nPLANT MANAGER SUMMARY\n═══════════════════════════════════════\n\nSITUATION: The checkweigher failed to reject a 510 ml test bottle during pre‑start, so the line cannot be started.\nROOT CAUSE: Checkweigher sensor/calibration fault causing it to accept out‑of‑range bottles.\nSTATUS: Line stopped and on QA HOLD pending repair and verification.\nACTION REQUIRED: Stop the line, apply LOTO, and repair or recalibrate the checkweigher before any restart.\nRISK IF NOT ACTIONED: Continued production with out‑of‑spec bottles, leading to product non‑conformance and possible regulatory breach.",
+ "guard_events": [],
+ "confidence": {
+  "level": "HIGH",
+  "review": false,
+  "reasons": [],
+  "review_reasons": []
+ },
+ "criticality": "HIGH",
+ "llm_calls": [
+  {
+   "case": "C-H1",
+   "call_type": "specialist",
+   "model": "openai/gpt-oss-20b",
+   "in": 679,
+   "out": 97
+  },
+  {
+   "case": "C-H1",
+   "call_type": "orchestrator",
+   "model": "openai/gpt-oss-120b",
+   "in": 5551,
+   "out": 1601
+  }
+ ],
+ "tokens": {
+  "in": 6230,
+  "out": 1698,
+  "calls": 2
+ },
+ "seconds": 4
+}
