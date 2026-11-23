@@ -1,0 +1,12 @@
+{
+  "about": "Fingerprints of the robustness questions, settings and each day's run file, taken BEFORE any robustness run. The evaluator refuses to work if any changed.",
+  "locked": "2026-11-23",
+  "questions_fingerprint": "68bcb5cd326f",
+  "expected_code_hash": "b8bb09c396",
+  "day_1_run_file": "evals/promptfoo/eval_fl101_safety_robustness_d1.yaml",
+  "day_1_run_file_sha256_16": "e4f506b26fd70545",
+  "runs": "not yet run",
+  "settings_fingerprint": "487fb694b0d8",
+  "goal_accuracy_v2_fingerprint": "4a55447ede02",
+  "consistency_marks_fingerprint": "3a72c664b479"
+}
