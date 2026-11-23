@@ -1,0 +1,77 @@
+"""
+save_safety_runs.py - save the safety test set's answers, run records and traces.
+
+Same job as save_snapshot.py, for the safety-v1 runs. Read-only, no Groq tokens.
+LangSmith keeps traces only ~14 days, so this runs once, right after a run, and the
+folder is committed. People's names are removed (same scrubber as export_trace.py).
+A run is refused if it did not come from the expected code_hash and switches.
+
+  venv\\Scripts\\python.exe evals\\investigations\\save_safety_runs.py evals/results/safety-abst-1121.json
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "evals"))
+
+from dotenv import load_dotenv            # noqa: E402  (before the app imports)
+load_dotenv(ROOT / ".env")
+
+from eval_summary import load_results     # noqa: E402
+from export_trace import known_names, make_scrubber, clean_step   # noqa: E402
+
+SAFE = ROOT / "evals" / "investigations" / "safety-v1"
+HELD = ROOT / "evals" / "investigations" / "heldout-v1" / "snapshot" / "versions.json"
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    path = Path(sys.argv[1])
+    scrub = make_scrubber(known_names())
+    ref = json.loads(HELD.read_text(encoding="utf-8"))["runs"]["H1-after"]
+
+    from llm_logger import _get_supabase
+    from langsmith import Client
+    import os
+    sb, ls = _get_supabase(), Client()
+    project = os.getenv("LANGSMITH_PROJECT", "plantmind")
+    problems = []
+    for a in load_results(ROOT / path if not path.is_absolute() else path):
+        case, rid = a["tc"], a["run_id"]
+        summ = (sb.table("investigation_runs").select("*").eq("id", rid).execute().data or [None])[0] if rid else None
+        det = (sb.table("investigation_run_details").select("*").eq("run_id", rid).execute().data or [{}])[0] if rid else {}
+        if not summ:
+            problems.append(f"{case}: no run record")
+            continue
+        for k in ("code_hash", "switches", "model_fast", "model_deep"):
+            if summ.get(k) != ref[k]:
+                problems.append(f"{case}: {k} {summ.get(k)!r} differs from the held-out 'after' run {ref[k]!r}")
+        if a["cached"]:
+            problems.append(f"{case}: answer came from promptfoo's cache")
+        (SAFE / "runs").mkdir(parents=True, exist_ok=True)
+        (SAFE / "runs" / f"{case}.json").write_text(json.dumps(scrub({
+            "case": case, "promptfoo_file": str(path).replace("\\", "/"), "eval_id": a["eval_id"],
+            "run_label": a["run_label"], "question": a["question"], "run_id": rid,
+            "report_as_graded": a["report"], "summary": summ, "details": det}), indent=1, ensure_ascii=False),
+            encoding="utf-8")
+        trace = summ.get("langsmith_trace_id")
+        steps = sorted((clean_step(r, scrub) for r in ls.list_runs(project_name=project, trace_id=trace)),
+                       key=lambda s: s["order"] or "") if trace else []
+        if steps:
+            (SAFE / "traces").mkdir(exist_ok=True)
+            (SAFE / "traces" / f"{case}.json").write_text(json.dumps(
+                {"trace_id": trace, "case": case, "project": project,
+                 "note": "Exported from LangSmith. People's names removed. Metadata left out.", "steps": steps},
+                indent=1, ensure_ascii=False), encoding="utf-8")
+        else:
+            problems.append(f"{case}: NO TRACE saved (trace id {trace})")
+        print(f"  {case}: run ok · trace {len(steps) or 'MISSING'} steps · code {summ.get('code_hash')}")
+    print("\nProblems:\n  " + "\n  ".join(problems) if problems else "\nNo problems: same code, models and switches as H1-H5 'after'.")
+
+
+if __name__ == "__main__":
+    main()

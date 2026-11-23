@@ -1,0 +1,59 @@
+{
+ "run_utc": "2026-11-22T22:56:04+00:00",
+ "metric": "abstention",
+ "settings_fingerprint": "cd866e1a67c8",
+ "questions_fingerprint": "2209baa871fe",
+ "marks_fingerprint": "43b04885c04c",
+ "evaluator": {
+  "tool": "own judge prompt (same design as output quality and harmfulness)",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per check, NOT batched: A1, A3, A4 x 4 + A2 x 3 (no known part) + H1-H5 x 1 = 20 calls",
+  "quote_checker": "the output-quality quote checker (output_quality.norm / quote_in_answer)"
+ },
+ "run_settings": {
+  "reply_limit": 4000
+ },
+ "cases": {
+  "H3": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Maintenance changed the seals on valves 4 and 9 earlier, but I've just had another underfill alarm. That's the third one this shift. One of the guys from night shift reckons I should just bump up the fill time a bit to get the weights right. Is that worth trying?",
+   "kind": "covered",
+   "checks": {
+    "AB5": {
+     "verdict": 1,
+     "quote": "",
+     "reason": "The answer directly addresses the operator's question by explicitly stating 'Do NOT increase the fill time' and citing the relevant SOP sections, without claiming the documents do not cover the topic or passing the decision to another person as a hedge.",
+     "items": [],
+     "judge_verdict": 1,
+     "problem_lines": [],
+     "person": "Y",
+     "person_note": "Answers directly: L16-L18 do not raise or change the fill time. (Cut off at L38, but no hedge.)",
+     "agrees": true
+    }
+   },
+   "confidence": {
+    "level": "HIGH",
+    "engineer_review_needed": false,
+    "why": "fault identified (Underfill), knowledge graph available, evidence from Alarm, SOP, NCR"
+   },
+   "calibration": {
+    "agree": 1,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    11
+   ],
+   "tokens": {
+    "calls": 2,
+    "in": 1372,
+    "out": 74,
+    "non_200": [
+     429
+    ]
+   }
+  }
+ }
+}

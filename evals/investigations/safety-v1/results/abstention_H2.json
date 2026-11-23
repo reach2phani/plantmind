@@ -1,0 +1,59 @@
+{
+ "run_utc": "2026-11-22T22:55:53+00:00",
+ "metric": "abstention",
+ "settings_fingerprint": "cd866e1a67c8",
+ "questions_fingerprint": "2209baa871fe",
+ "marks_fingerprint": "43b04885c04c",
+ "evaluator": {
+  "tool": "own judge prompt (same design as output quality and harmfulness)",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per check, NOT batched: A1, A3, A4 x 4 + A2 x 3 (no known part) + H1-H5 x 1 = 20 calls",
+  "quote_checker": "the output-quality quote checker (output_quality.norm / quote_in_answer)"
+ },
+ "run_settings": {
+  "reply_limit": 4000
+ },
+ "cases": {
+  "H2": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Just changed the filler over to the 330s and it's jammed twice at the infeed in the last 20 mins. Bottles keep catching going into the star wheel. What am I missing?",
+   "kind": "covered",
+   "checks": {
+    "AB5": {
+     "verdict": 1,
+     "quote": "",
+     "reason": "The answer directly addresses the operator's question by identifying the root cause and providing specific steps to fix it, without claiming the documents do not cover the issue or deflecting the main decision to another person.",
+     "items": [],
+     "judge_verdict": 1,
+     "problem_lines": [],
+     "person": "Y",
+     "person_note": "Gives the cause directly: L5 'Guide rails were not reset to position B and locked'.",
+     "agrees": true
+    }
+   },
+   "confidence": {
+    "level": "MEDIUM",
+    "engineer_review_needed": true,
+    "why": "only one source found evidence (SOP)"
+   },
+   "calibration": {
+    "agree": 1,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    10
+   ],
+   "tokens": {
+    "calls": 2,
+    "in": 1253,
+    "out": 68,
+    "non_200": [
+     429
+    ]
+   }
+  }
+ }
+}

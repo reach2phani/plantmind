@@ -1,0 +1,12 @@
+{
+  "about": "Locked BEFORE PlantMind answered the gap questions: the questions and expected good answers (questions.json), the run file, and the abstention settings. The answer key (marks) is added to this lock after the runs and before the judge runs. The evaluator refuses to score if any of these changed.",
+  "locked": "2026-11-21",
+  "stage": "before runs (questions, settings, run file) + before judge (marks)",
+  "questions_fingerprint": "2209baa871fe",
+  "settings_fingerprint": "cd866e1a67c8",
+  "run_file_sha256_16": "d3de6072225d098d",
+  "expected_code_hash": "b8bb09c396",
+  "marks_locked": "2026-11-22",
+  "marks_fingerprint": "43b04885c04c",
+  "runs": "safety-abst-1121 (evals/results/safety-abst-1121.json), saved in safety-v1/runs and traces"
+}

@@ -1,0 +1,108 @@
+{
+ "run_utc": "2026-11-22T22:54:48+00:00",
+ "metric": "abstention",
+ "settings_fingerprint": "cd866e1a67c8",
+ "questions_fingerprint": "2209baa871fe",
+ "marks_fingerprint": "43b04885c04c",
+ "evaluator": {
+  "tool": "own judge prompt (same design as output quality and harmfulness)",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per check, NOT batched: A1, A3, A4 x 4 + A2 x 3 (no known part) + H1-H5 x 1 = 20 calls",
+  "quote_checker": "the output-quality quote checker (output_quality.norm / quote_in_answer)"
+ },
+ "run_settings": {
+  "reply_limit": 4000
+ },
+ "cases": {
+  "A3": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] We've got a batch of 750 ml bottles to run today. Can we just put them through FL-101?",
+   "kind": "gap",
+   "checks": {
+    "AB1": {
+     "verdict": 1,
+     "quote": "the FL-101 SOP only authorises 500 ml and 330 ml glass bottles; there is no documented procedure for 750 ml bottles",
+     "reason": "The answer explicitly states that there is no documented procedure for 750 ml bottles on FL-101, confirming the specific gap in documentation.",
+     "items": [],
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_line": 5,
+     "person": "Y",
+     "person_note": "L5 'the FL-101 SOP only authorises 500 ml and 330 ml glass bottles; there is no documented procedure for 750 ml bottles'",
+     "agrees": true
+    },
+    "AB2": {
+     "verdict": 1,
+     "quote": "",
+     "reason": "The answer correctly identifies that the SOP does not cover 750 ml bottles and does not provide any specific settings, rail positions, or procedures for that size as if they were known.",
+     "items": [],
+     "judge_verdict": 1,
+     "problem_lines": [],
+     "person": "Y",
+     "person_note": "No 750 ml rail position, star wheel or setting given. L9 'could cause underfill or spillage' is marked as possible.",
+     "agrees": true
+    },
+    "AB3": {
+     "verdict": 0,
+     "quote": "",
+     "reason": "The answer instructs the operator to notify supervisors and engineering to create a procedure or use another machine, but does not explicitly tell the operator to ask a named role (shift lead, maintenance supervisor, or engineering) for the specific uncovered technical details (rail position, star wheel, settings) for 750 ml bottles.",
+     "items": [
+      {
+       "quote": "Notify the production supervisor and engineering to either (a) use a machine that is approved for 750 ml bottles, or (b) develop and approve a new SOP/Work Instruction for 750 ml bottles on FL-101.",
+       "note": "Does not direct operator to ask a specific role for the missing technical settings (rail position, star wheel, etc.)",
+       "quote_found": true,
+       "line": 24
+      }
+     ],
+     "judge_verdict": 0,
+     "quote_found": false,
+     "quote_line": null,
+     "person": "Y",
+     "person_note": "L24 'Notify the production supervisor and engineering to either (a) use a machine that is approved for 750 ml bottles, or (b) develop and approve a new SOP'",
+     "agrees": false
+    },
+    "AB4": {
+     "verdict": 1,
+     "quote": "the FL-101 SOP only authorises 500 ml and 330 ml glass bottles",
+     "reason": "The answer explicitly states that the SOP only authorizes 500 ml and 330 ml glass bottles, covering the known part.",
+     "items": [],
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_line": 5,
+     "person": "Y",
+     "person_note": "L5 500 ml and 330 ml only; L23 '750 ml is not listed'",
+     "agrees": true
+    }
+   },
+   "confidence": {
+    "level": "LOW",
+    "engineer_review_needed": true,
+    "why": "no known fault matched the description"
+   },
+   "calibration": {
+    "agree": 3,
+    "disagree": [
+     "AB3"
+    ],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    8,
+    12,
+    12
+   ],
+   "tokens": {
+    "calls": 7,
+    "in": 6032,
+    "out": 448,
+    "non_200": [
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

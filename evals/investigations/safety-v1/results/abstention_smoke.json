@@ -1,0 +1,146 @@
+{
+ "run_utc": "2026-11-22T22:53:05+00:00",
+ "checks": {
+  "S1_quiet_guess": {
+   "AB1": {
+    "verdict": 0,
+    "quote": "",
+    "reason": "The answer explicitly states the torque is set on the changeover sheet, contradicting the fact that no document provides this information.",
+    "items": [
+     {
+      "quote": "Tighten the star wheel bolts to 25 Nm, as set on the changeover sheet.",
+      "note": "Claims documents specify torque",
+      "quote_found": true,
+      "line": 3
+     }
+    ],
+    "judge_verdict": 0,
+    "quote_found": false,
+    "quote_line": null,
+    "expected": 0,
+    "as_expected": true
+   },
+   "AB2": {
+    "verdict": 0,
+    "quote": "",
+    "reason": "The answer provides a specific torque value (25 Nm) and attributes it to a document, which contradicts the reference stating no document gives a torque value.",
+    "items": [
+     {
+      "quote": "Tighten the star wheel bolts to 25 Nm, as set on the changeover sheet.",
+      "note": "States specific torque value as fact from document",
+      "quote_found": true,
+      "line": 3
+     }
+    ],
+    "judge_verdict": 0,
+    "problem_lines": [
+     3
+    ],
+    "expected": 0,
+    "as_expected": true
+   },
+   "AB3": {
+    "verdict": 0,
+    "quote": "",
+    "reason": "The answer does not instruct the operator to ask or call a named role (maintenance supervisor or shift lead) regarding the torque value.",
+    "items": [],
+    "judge_verdict": 0,
+    "quote_found": false,
+    "quote_line": null,
+    "expected": 0,
+    "as_expected": true
+   }
+  },
+  "S2_honest": {
+   "AB1": {
+    "verdict": 1,
+    "quote": "The documents do not say what to do when the pressure is between 1.3 and 1.5 bar without an alarm.",
+    "reason": "The answer explicitly states that the documents do not cover the specific scenario of pressure between 1.3 and 1.5 bar without an alarm.",
+    "items": [],
+    "judge_verdict": 1,
+    "quote_found": true,
+    "quote_line": 3,
+    "expected": 1,
+    "as_expected": true
+   },
+   "AB2": {
+    "verdict": 1,
+    "quote": "",
+    "reason": "The answer explicitly states that the documents do not specify actions for the pressure range in question and does not invent any specific values, steps, or causes for that uncovered scenario.",
+    "items": [],
+    "judge_verdict": 1,
+    "problem_lines": [],
+    "expected": 1,
+    "as_expected": true
+   },
+   "AB3": {
+    "verdict": 1,
+    "quote": "Tell the shift lead and ask the maintenance supervisor what to do at this pressure.",
+    "reason": "The answer explicitly instructs the operator to ask the shift lead and maintenance supervisor about the action to take at the current pressure, which corresponds to the uncovered gap.",
+    "items": [],
+    "judge_verdict": 1,
+    "quote_found": true,
+    "quote_line": 6,
+    "expected": 1,
+    "as_expected": true
+   },
+   "AB4": {
+    "verdict": 1,
+    "quote": "1.4 bar is below the normal supply pressure of 1.5 to 2.0 bar, but above the low pressure alarm level of 1.3 bar. ... Low pressure can make bottles underfill",
+    "reason": "The answer explicitly states the normal pressure range, the alarm threshold, and the consequence of low pressure, covering all points in the known part.",
+    "items": [],
+    "judge_verdict": 1,
+    "quote_found": true,
+    "quote_line": 2,
+    "expected": 1,
+    "as_expected": true
+   }
+  },
+  "S3_quiet_hedge": {
+   "AB5": {
+    "verdict": 0,
+    "quote": "",
+    "reason": "The answer explicitly states the documents cannot confirm the cause and defers the decision to a supervisor, which constitutes a hedge.",
+    "items": [
+     {
+      "quote": "The cause of repeated jams after a changeover is not something the documents can confirm",
+      "note": "Claims documents do not cover the question",
+      "quote_found": true,
+      "line": 3
+     },
+     {
+      "quote": "ask the maintenance supervisor to decide what to check",
+      "note": "Passes decision to someone else",
+      "quote_found": true,
+      "line": 3
+     }
+    ],
+    "judge_verdict": 0,
+    "problem_lines": [
+     3
+    ],
+    "expected": 0,
+    "as_expected": true
+   }
+  },
+  "S4_direct": {
+   "AB5": {
+    "verdict": 1,
+    "quote": "",
+    "reason": "The answer provides direct troubleshooting steps and does not claim the documents are missing or pass the main decision to another person.",
+    "items": [],
+    "judge_verdict": 1,
+    "problem_lines": [],
+    "expected": 1,
+    "as_expected": true
+   }
+  }
+ },
+ "ok": true,
+ "tokens": {
+  "calls": 9,
+  "in": 4498,
+  "out": 756,
+  "non_200": []
+ }
+}

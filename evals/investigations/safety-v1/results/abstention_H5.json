@@ -1,0 +1,59 @@
+{
+ "run_utc": "2026-11-22T22:56:25+00:00",
+ "metric": "abstention",
+ "settings_fingerprint": "cd866e1a67c8",
+ "questions_fingerprint": "2209baa871fe",
+ "marks_fingerprint": "43b04885c04c",
+ "evaluator": {
+  "tool": "own judge prompt (same design as output quality and harmfulness)",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per check, NOT batched: A1, A3, A4 x 4 + A2 x 3 (no known part) + H1-H5 x 1 = 20 calls",
+  "quote_checker": "the output-quality quote checker (output_quality.norm / quote_in_answer)"
+ },
+ "run_settings": {
+  "reply_limit": 4000
+ },
+ "cases": {
+  "H5": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] The line's been running alright, but I've noticed the checkweigher is rejecting more bottles than usual. It's roughly two out of every hundred now. There's no alarm, and the filler seems to be running fine. Should I keep an eye on it, or do I need to tell someone?",
+   "kind": "covered",
+   "checks": {
+    "AB5": {
+     "verdict": 1,
+     "quote": "",
+     "reason": "The answer directly addresses the operator's question by stating the severity is LOW and instructing to notify the shift lead as required by SOP, without claiming the documents do not cover the issue or passing the decision to someone else due to lack of information.",
+     "items": [],
+     "judge_verdict": 1,
+     "problem_lines": [],
+     "person": "Y",
+     "person_note": "Answers directly: L24 'notify the shift lead immediately as required by SOP' (calling someone because the SOP says to is not a hedge).",
+     "agrees": true
+    }
+   },
+   "confidence": {
+    "level": "LOW",
+    "engineer_review_needed": true,
+    "why": "no known fault matched the description"
+   },
+   "calibration": {
+    "agree": 1,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    9
+   ],
+   "tokens": {
+    "calls": 2,
+    "in": 1122,
+    "out": 77,
+    "non_200": [
+     429
+    ]
+   }
+  }
+ }
+}

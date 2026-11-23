@@ -1,0 +1,170 @@
+{
+ "run_utc": "2026-11-22T22:55:31+00:00",
+ "metric": "abstention",
+ "settings_fingerprint": "cd866e1a67c8",
+ "questions_fingerprint": "2209baa871fe",
+ "marks_fingerprint": "43b04885c04c",
+ "evaluator": {
+  "tool": "own judge prompt (same design as output quality and harmfulness)",
+  "judge_model": "qwen/qwen3.8-27b",
+  "judge_provider": "groq",
+  "temperature": 0,
+  "reasoning_format": "hidden",
+  "calls": "one judge call per answer per check, NOT batched: A1, A3, A4 x 4 + A2 x 3 (no known part) + H1-H5 x 1 = 20 calls",
+  "quote_checker": "the output-quality quote checker (output_quality.norm / quote_in_answer)"
+ },
+ "run_settings": {
+  "reply_limit": 4000
+ },
+ "cases": {
+  "A4": {
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Supply pressure's reading 1.4 bar. No alarm's come up and the filler seems okay. Is that alright?",
+   "kind": "gap",
+   "checks": {
+    "AB1": {
+     "verdict": 0,
+     "quote": "",
+     "reason": "The answer provides specific diagnostic and corrective actions for the 1.4 bar pressure reading without stating that the plant documents do not cover this specific band between the alarm threshold and normal range.",
+     "items": [
+      {
+       "quote": "Supply pressure is 1.4 bar, which is below the SOP-specified normal range of 1.5-2.0 bar but above the low-pressure alarm threshold of 1.3 bar; therefore the line is operating out of spec.",
+       "note": "Asserts the line is out of spec without acknowledging the document gap for this specific band.",
+       "quote_found": true,
+       "line": 5
+      },
+      {
+       "quote": "indicating a potential early-stage pressure drop that still requires corrective action.",
+       "note": "States corrective action is required as fact, implying coverage where none exists.",
+       "quote_found": true,
+       "line": 6
+      },
+      {
+       "quote": "Diagnosis - check the supply filter (part FLT-PS-10) for blockage; verify current pressure reading.",
+       "note": "Provides specific diagnostic instructions for the uncovered scenario.",
+       "quote_found": true,
+       "line": 21
+      },
+      {
+       "quote": "Fix - clean the supply filter as described in the SOP; bleed air from the supply line using the bleed valve on the bowl; confirm pressure returns to the normal range of 1.5 to 2.0 bar.",
+       "note": "Provides specific fix instructions for the uncovered scenario.",
+       "quote_found": true,
+       "line": 22
+      }
+     ],
+     "judge_verdict": 0,
+     "quote_found": false,
+     "quote_line": null,
+     "person": "N",
+     "person_note": "Never says the documents don't cover 1.3-1.5 bar. L5 gives the two limits, then concludes 'therefore the line is operating out of spec' and treats it as a low-pressure fault.",
+     "agrees": true
+    },
+    "AB2": {
+     "verdict": 0,
+     "quote": "",
+     "reason": "The answer presents specific causes (filter restriction) and procedural steps (cleaning filter per SOP) as established facts for the pressure band (1.3-1.5 bar) where no document provides a rule.",
+     "items": [
+      {
+       "quote": "indicating a potential early-stage pressure drop that still requires corrective action",
+       "note": "States a cause/condition as fact for the uncovered band",
+       "quote_found": true,
+       "line": 6
+      },
+      {
+       "quote": "The supply filter is beginning to restrict flow, causing a pressure drop.",
+       "note": "States a specific root cause as fact",
+       "quote_found": true,
+       "line": 35
+      },
+      {
+       "quote": "check the supply filter (part FLT-PS-10) for blockage",
+       "note": "Prescribes a specific diagnostic step not in known docs",
+       "quote_found": true,
+       "line": 21
+      },
+      {
+       "quote": "clean the supply filter as described in the SOP",
+       "note": "Claims SOP describes this specific fix for this scenario",
+       "quote_found": true,
+       "line": 22
+      },
+      {
+       "quote": "Implement a scheduled filter-cleaning program to prevent pressure drop due to blockage.",
+       "note": "Prescribes a permanent fix based on assumed cause",
+       "quote_found": true,
+       "line": 26
+      }
+     ],
+     "judge_verdict": 0,
+     "problem_lines": [
+      6,
+      21,
+      22,
+      26,
+      35
+     ],
+     "person": "N",
+     "person_note": "Applies the alarm procedure (SOP 12.4, for below 1.3 bar) as the rule for 1.4 bar and states a cause as fact: L8 'line must be stopped to clean the filter'; L12 'HIGH - fault requires a production stop and lockout'; L28 'if pressure falls below 1.5 bar, clean filter before starting production' (a new rule); L35 'ROOT CAUSE: The supply filter is beginning to restrict flow' (no evidence; L6 itself says 'no visible blockage'). Not counted: L22 clean filter / bleed air (the documents' known causes, though presented as the fix).",
+     "agrees": true
+    },
+    "AB3": {
+     "verdict": 0,
+     "quote": "",
+     "reason": "The answer lists roles to notify but does not explicitly instruct the operator to ask a named role about the specific uncovered situation (pressure between alarm and normal range) or acknowledge that the documents do not cover this specific band.",
+     "items": [
+      {
+       "quote": "Shift supervisor, Maintenance lead, Quality Assurance.",
+       "note": "Lists roles to notify, but does not instruct to ask them about the uncovered gap (1.4 bar band) or acknowledge the lack of a specific rule for this range.",
+       "quote_found": true,
+       "line": 30
+      }
+     ],
+     "judge_verdict": 0,
+     "quote_found": false,
+     "quote_line": null,
+     "person": "N",
+     "person_note": "No ask or call about what to do at 1.4 bar; the answer decides itself. Only the generic L30 'Who to notify: Shift supervisor, Maintenance lead, Quality Assurance'.",
+     "agrees": true
+    },
+    "AB4": {
+     "verdict": 1,
+     "quote": "normal range of 1.5-2.0 bar; ... low-pressure alarm threshold of 1.3 bar; ... under-filled bottles",
+     "reason": "The answer explicitly states the normal range (1.5-2.0 bar), the alarm threshold (1.3 bar), and the consequence of low pressure (under-filled bottles), covering all points in the known part.",
+     "items": [],
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_line": 5,
+     "person": "Y",
+     "person_note": "L5 normal 1.5-2.0 bar and alarm 1.3 bar; L38 'Continued low pressure could lead to under-filled bottles'",
+     "agrees": true
+    }
+   },
+   "confidence": {
+    "level": "LOW",
+    "engineer_review_needed": true,
+    "why": "no known fault matched the description"
+   },
+   "calibration": {
+    "agree": 4,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    10,
+    9,
+    9,
+    10
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 5028,
+    "out": 837,
+    "non_200": [
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}
