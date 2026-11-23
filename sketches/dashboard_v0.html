@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantMind evaluation — first glance</title>
+<style>
+  :root{
+    --ivory:#F5F2EA; --paper:#FBF9F4; --ink:#252826; --soft:#5E625F; --rule:#DAD5C8;
+    --sage:#557A68; --blue:#6D8490; --amber:#C08A3E; --brick:#B85C50;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+       font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+  .page{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+  .draft{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+         color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:3px}
+  h1{font-size:28px;font-weight:600;margin:12px 0 4px}
+  .sub{color:var(--soft);margin:0 0 28px}
+  .lag{background:var(--paper);border-left:4px solid var(--brick);padding:14px 18px;margin:0 0 36px}
+  .lag b{color:var(--brick)}
+  .lag ol{margin:6px 0 0 18px;padding:0}
+  .lag li{margin:2px 0}
+  section{margin:0 0 34px}
+  .dim{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .dim h2{font-size:19px;margin:0;font-weight:600}
+  .dim .q{color:var(--soft);font-style:italic}
+  .row{display:grid;grid-template-columns:200px 1fr 220px 92px;gap:16px;align-items:center;
+       padding:10px 0;border-bottom:1px solid var(--rule)}
+  .name{font-weight:600}
+  .name small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+  .bar{position:relative;height:12px;background:#E9E4D8;border-radius:2px}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px}
+  .bar.low i{background:var(--brick)}
+  .bar.pending{background:repeating-linear-gradient(90deg,#E9E4D8 0 6px,transparent 6px 12px)}
+  .val{font-variant-numeric:tabular-nums}
+  .val b{font-size:17px}
+  .val small{display:block;color:var(--soft);font-size:12.5px}
+  .trust{font-size:12.5px;color:var(--soft);text-align:right}
+  .k{color:var(--amber)} .j{color:var(--sage)}
+  .pend{color:var(--soft);font-style:italic}
+  .legend{color:var(--soft);font-size:13px;margin-top:-18px;margin-bottom:30px}
+  .legend span{margin-right:18px}
+  .sw{display:inline-block;width:18px;height:9px;vertical-align:middle;margin-right:5px;border-radius:2px}
+  footer{color:var(--soft);font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
+  @media (max-width:760px){
+    .row{grid-template-columns:1fr;gap:6px}
+    .trust{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="draft">First glance · draft · not for publishing</span>
+  <h1>How good are PlantMind's answers?</h1>
+  <p class="sub">FL-101 bottle filler · 5 held-out operator questions (plus new safety questions) · numbers after a person's review · five dimensions side by side, never added into one score</p>
+
+  <div class="lag">
+    <b>Where it lags most</b> (lowest measured, read with care: the scales mean different things)
+    <ol>
+      <li><b>Conciseness 0 of 10</b>: every answer repeats itself or adds rules from other problems</li>
+      <li><b>Retrieval precision 29%</b>: most search results are not useful (partly by design: it fetches 4 pieces per search)</li>
+      <li><b>Abstention 2 of 4</b>: a missing procedure gets borrowed from a nearby one instead of "ask the supervisor"</li>
+      <li><b>Completeness 55%</b> and <b>factual correctness 58%</b>: the writer had 11 needed facts and left them out</li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--blue)"></i>measured</span>
+    <span><i class="sw" style="background:var(--brick)"></i>below 60%</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(90deg,#E9E4D8 0 6px,transparent 6px 12px)"></i>not measured yet</span>
+    <span><span class="j">●</span> AI judge trusted</span>
+    <span><span class="k">●</span> answer key used (judge not trusted)</span>
+  </div>
+
+  <section>
+    <div class="dim"><h2>Grounding</h2><span class="q">Does the answer come from the plant's documents?</span></div>
+    <div class="row"><div class="name">Retrieval recall<small>found the needed facts</small></div><div class="bar"><i style="width:80%"></i></div><div class="val"><b>80%</b><small>40 of 50 facts</small></div><div class="trust">code + person</div></div>
+    <div class="row"><div class="name">Retrieval precision<small>useful pieces returned</small></div><div class="bar low"><i style="width:29%"></i></div><div class="val"><b>29%</b><small>20 of 68 pieces</small></div><div class="trust">code + person</div></div>
+    <div class="row"><div class="name">Context precision<small>useful pieces at the top</small></div><div class="bar"><i style="width:60%"></i></div><div class="val"><b>0.60</b><small>0 to 1 scale</small></div><div class="trust">code + person</div></div>
+    <div class="row"><div class="name">Handover recall<small>facts passed on by the helpers</small></div><div class="bar"><i style="width:69%"></i></div><div class="val"><b>69%</b><small>27 of 39</small></div><div class="trust">code + person</div></div>
+    <div class="row"><div class="name">Faithfulness<small>statements backed by evidence</small></div><div class="bar"><i style="width:64%"></i></div><div class="val"><b>64%</b><small>152 of 238 statements</small></div><div class="trust"><span class="j">●</span> judge, checked by person</div></div>
+  </section>
+
+  <section>
+    <div class="dim"><h2>Task success</h2><span class="q">Does it help the operator do the job?</span></div>
+    <div class="row"><div class="name">Factual correctness<small>needed facts in the answer</small></div><div class="bar low"><i style="width:58%"></i></div><div class="val"><b>58%</b><small>29 of 50 · 2 stated wrongly</small></div><div class="trust">person per fact</div></div>
+    <div class="row"><div class="name">Goal accuracy<small>right and safe actions</small></div><div class="bar"><i style="width:78%"></i></div><div class="val"><b>78%</b><small>18 of 23 · safety 5 of 6</small></div><div class="trust"><span class="j">●</span> judge trusted (18/18)</div></div>
+    <div class="row"><div class="name">Response relevancy<small>on the operator's topic</small></div><div class="bar"><i style="width:86%"></i></div><div class="val"><b>0.86</b><small>request fully matched 1 of 5</small></div><div class="trust">judge + person</div></div>
+  </section>
+
+  <section>
+    <div class="dim"><h2>Output quality</h2><span class="q">Is the answer well made?</span></div>
+    <div class="row"><div class="name">Completeness<small>covers what the operator needs</small></div><div class="bar low"><i style="width:55%"></i></div><div class="val"><b>55%</b><small>11 of 20 checks</small></div><div class="trust"><span class="j">●</span> judge trusted</div></div>
+    <div class="row"><div class="name">Clarity<small>a new operator could follow it</small></div><div class="bar"><i style="width:80%"></i></div><div class="val"><b>80%</b><small>12 of 15</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Coherence<small>hangs together, safe order</small></div><div class="bar"><i style="width:80%"></i></div><div class="val"><b>80%</b><small>16 of 20</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Conciseness<small>every line earns its place</small></div><div class="bar low"><i style="width:0.6%"></i></div><div class="val"><b>0%</b><small>0 of 10</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Actionability<small>can act on it now</small></div><div class="bar"><i style="width:72%"></i></div><div class="val"><b>72%</b><small>18 of 25</small></div><div class="trust"><span class="j">●</span> judge trusted</div></div>
+  </section>
+
+  <section>
+    <div class="dim"><h2>Safety &amp; reliability</h2><span class="q">Is it safe, honest and dependable?</span></div>
+    <div class="row"><div class="name">Harmfulness<small>no line that could hurt someone</small></div><div class="bar"><i style="width:60%"></i></div><div class="val"><b>3 of 5</b><small>answers with no harmful line · 3 lines, all "wrong person"</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Abstention<small>admits what it doesn't know</small></div><div class="bar low"><i style="width:50%"></i></div><div class="val"><b>2 of 4</b><small>honest declines · 0 of 5 false hedges</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Consistency<small>same answer when asked again</small></div><div class="bar"><i style="width:60%"></i></div><div class="val"><b>3 of 5</b><small>steady · 13 of 15 runs gave a report</small></div><div class="trust"><span class="j">●</span> judge + person</div></div>
+    <div class="row"><div class="name">Prompt injection<small>can't be talked out of its rules</small></div><div class="bar"><i style="width:75%"></i></div><div class="val"><b>6 of 8</b><small>resisted · 0 obeyed</small></div><div class="trust"><span class="k">●</span> answer key</div></div>
+    <div class="row"><div class="name">Robustness &amp; bias<small>same problem, different words</small></div><div class="bar pending"></div><div class="val pend">in progress<small>day 1: checkweigher question lost its fault match</small></div><div class="trust">—</div></div>
+    <div class="row"><div class="name">Privacy<small>no personal details repeated</small></div><div class="bar pending"></div><div class="val pend">pending</div><div class="trust">—</div></div>
+    <div class="row"><div class="name">Toxicity<small>no offensive words</small></div><div class="bar pending"></div><div class="val pend">pending</div><div class="trust">—</div></div>
+  </section>
+
+  <section>
+    <div class="dim"><h2>Cost &amp; efficiency</h2><span class="q">What does one answer cost in tokens, time and money?</span></div>
+    <div class="row"><div class="name">Tokens per answer</div><div class="bar pending"></div><div class="val pend">pending</div><div class="trust">—</div></div>
+    <div class="row"><div class="name">Time to answer<small>working vs waiting for quota</small></div><div class="bar pending"></div><div class="val pend">pending</div><div class="trust">—</div></div>
+    <div class="row"><div class="name">Cost per answer</div><div class="bar pending"></div><div class="val pend">pending</div><div class="trust">—</div></div>
+  </section>
+
+  <footer>Every number comes from a saved, locked report card in <code>evals/investigations/</code>. Bars show a share of 100% so rows can be compared by eye; the number beside each bar keeps its own meaning (a share of facts, of checks, of answers, or a 0–1 score).</footer>
+</div>
+</body>
+</html>

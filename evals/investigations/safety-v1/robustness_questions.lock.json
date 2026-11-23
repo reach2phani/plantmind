@@ -5,8 +5,10 @@
   "expected_code_hash": "b8bb09c396",
   "day_1_run_file": "evals/promptfoo/eval_fl101_safety_robustness_d1.yaml",
   "day_1_run_file_sha256_16": "e4f506b26fd70545",
-  "runs": "not yet run",
+  "runs": "day 1 done 2026-11-23 (safety-rob-d1): H1/H2/H4 x R1/R2, all finished, code b8bb09c396. Day 2 not yet run (run file built and fingerprinted before it runs).",
   "settings_fingerprint": "487fb694b0d8",
   "goal_accuracy_v2_fingerprint": "4a55447ede02",
-  "consistency_marks_fingerprint": "3a72c664b479"
+  "consistency_marks_fingerprint": "3a72c664b479",
+  "day_2_run_file": "evals/promptfoo/eval_fl101_safety_robustness_d2.yaml",
+  "day_2_run_file_sha256_16": "0293f574bc7ba6e1"
 }

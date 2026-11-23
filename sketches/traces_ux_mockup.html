@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantMind traces — UX mockup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#0f172a}
+body{display:flex;flex-direction:column}
+.nav{background:#1e293b;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+.nav-brand{font-size:17px;font-weight:700;color:#fff}.nav-brand span{color:#a5b4fc}
+.nav-tabs{display:flex;gap:4px}
+.nav-tabs a{font-size:12px;color:#94a3b8;padding:6px 10px;border-radius:6px;text-decoration:none}
+.user{position:relative;display:flex;align-items:center;gap:6px;background:#0f172a;padding:4px 10px;border-radius:6px;cursor:pointer}
+.user .av{width:22px;height:22px;border-radius:50%;background:#4f46e5;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.user span{font-size:11px;color:#e2e8f0}
+.menu{position:absolute;right:0;top:34px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.15);min-width:150px;z-index:5}
+.menu div{padding:8px 12px;font-size:12px;color:#334155}
+.menu .on{background:#eef2ff;color:#4338ca;font-weight:600}
+.mock{background:#fffbeb;border-bottom:1px solid #fde68a;color:#92400e;font-size:12px;padding:6px 20px}
+.hd{padding:14px 20px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hd h1{font-size:18px;font-weight:700}
+.hd-sub{font-size:12px;color:#64748b;margin-top:3px}
+.toggle{display:flex;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#fff}
+.toggle button{border:0;background:#fff;font-size:12px;padding:7px 12px;color:#64748b;cursor:pointer}
+.toggle button.on{background:#4f46e5;color:#fff}
+/* pipeline strip */
+.strip{margin:0 20px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
+.strip-l{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.stages{display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.stage{flex:1;min-width:92px;text-align:center;padding:8px 6px;border-radius:8px;cursor:pointer;position:relative}
+.stage:hover{background:#f8fafc}
+.stage.sel{background:#eef2ff;outline:1.5px solid #c7d2fe}
+.stage b{display:block;font-size:12px;color:#0f172a}
+.stage .cnt{display:flex;justify-content:center;gap:3px;margin-top:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.d-bad{background:#ef4444}.d-warn{background:#f59e0b}.d-ok{background:#22c55e}.d-none{background:#e2e8f0}
+.arrow{align-self:center;color:#cbd5e1;font-size:14px;padding:0 2px}
+.stage small{display:block;font-size:10.5px;color:#94a3b8;margin-top:4px}
+/* three columns */
+.main{flex:1;display:grid;grid-template-columns:250px 1fr 380px;gap:12px;padding:0 20px 20px;min-height:0}
+.col{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:auto;min-height:0}
+.col-h{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px 6px;position:sticky;top:0;background:#fff}
+.grp{font-size:11px;font-weight:600;color:#64748b;padding:10px 14px 4px}
+.run{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:12.5px;cursor:pointer;border-left:3px solid transparent}
+.run:hover{background:#f8fafc}
+.run.sel{background:#eef2ff;border-left-color:#4f46e5}
+.run .marks{display:flex;gap:3px}
+/* tree */
+.q{margin:12px 14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#334155}
+.q span{display:block;font-size:10.5px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.tot{display:flex;gap:16px;font-size:11.5px;color:#64748b;padding:0 14px 8px}
+.tot b{color:#0f172a}
+.node{display:grid;grid-template-columns:1fr 150px 70px 22px;align-items:center;gap:10px;padding:6px 14px;font-size:12.5px;cursor:pointer;border-left:3px solid transparent}
+.node:hover{background:#f8fafc}
+.node.sel{background:#eef2ff;border-left-color:#4f46e5}
+.nm{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.kind{font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:4px;text-transform:uppercase}
+.k-step{background:#e0e7ff;color:#4338ca}.k-ai{background:#fce7f3;color:#9d174d}.k-search{background:#dcfce7;color:#166534}.k-code{background:#f1f5f9;color:#475569}.k-out{background:#0f172a;color:#fff}
+.tbar{height:8px;border-radius:2px;background:#f1f5f9;display:flex;overflow:hidden}
+.tbar .w{background:#4f46e5}.tbar .q{background:repeating-linear-gradient(45deg,#cbd5e1 0 3px,#e2e8f0 3px 6px);margin:0;padding:0;border:0;border-radius:0}
+.tok{font-size:11px;color:#94a3b8;text-align:right;font-variant-numeric:tabular-nums}
+.mk{font-size:13px;text-align:center}
+.ind1{padding-left:34px}.ind2{padding-left:56px}
+.legend{font-size:11px;color:#94a3b8;padding:10px 14px;border-top:1px solid #f1f5f9;display:flex;gap:14px;flex-wrap:wrap}
+.lg{display:inline-block;width:14px;height:8px;border-radius:2px;vertical-align:middle;margin-right:4px}
+/* compare */
+.cmp{display:none;grid-template-columns:1fr 1fr;gap:0}
+.cmp.on{display:grid}
+.cmp>div{border-right:1px solid #f1f5f9}
+.cmp h3{font-size:12px;padding:10px 14px 4px;color:#334155}
+.diff{background:#fef2f2}
+/* detail */
+.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid #e2e8f0;position:sticky;top:34px;background:#fff}
+.tab{font-size:12px;padding:9px 10px;color:#94a3b8;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:#4338ca;border-bottom-color:#4f46e5;font-weight:600}
+.tab i{font-style:normal;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:0 6px;font-size:10.5px;margin-left:4px}
+.pane{display:none;padding:12px 14px}.pane.on{display:block}
+.ev{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.ev-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ev-h b{font-size:12.5px}
+.vd{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.v-bad{background:#fee2e2;color:#b91c1c}.v-ok{background:#dcfce7;color:#166534}.v-warn{background:#fef3c7;color:#92400e}
+.ev-sub{font-size:11px;color:#94a3b8;margin-top:2px}
+.ev p{font-size:12px;color:#334155;margin-top:7px;line-height:1.5}
+.quote{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f8fafc;border-left:3px solid #cbd5e1;padding:6px 8px;margin-top:7px;color:#334155}
+.who{display:flex;gap:8px;margin-top:8px;font-size:11px}
+.who span{background:#f1f5f9;border-radius:6px;padding:2px 7px;color:#475569}
+.trail{font-size:11.5px;color:#475569;margin-top:8px;line-height:1.7}
+.trail b{color:#0f172a}
+.box{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;color:#475569;white-space:pre-wrap;line-height:1.5}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:12px}
+.kv div:nth-child(odd){color:#94a3b8}
+@media (max-width:1000px){.main{grid-template-columns:1fr}.col{max-height:none}}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="nav-brand">Plant<span>Mind</span></div>
+  <div class="nav-tabs"><a>Ask</a><a>Library</a><a>Alerts</a><a>Graph</a><a>Work orders</a><a>Capture knowledge</a></div>
+  <div class="user" onclick="document.getElementById('m').style.display=document.getElementById('m').style.display==='none'?'block':'none'">
+    <div class="av">GP</div><span>User ▾</span>
+    <div class="menu" id="m" style="display:none"><div>📊 Evals</div><div class="on">🔍 Traces</div></div>
+  </div>
+</div>
+<div class="mock">UX mockup only: every label and number below is placeholder content, not real data.</div>
+
+<div class="hd">
+  <div>
+    <h1>Traces</h1>
+    <div class="hd-sub">How each answer was made, step by step, and where it won or lost its marks</div>
+  </div>
+  <div class="toggle"><button class="on" id="b1" onclick="mode(1)">One run</button><button id="b2" onclick="mode(2)">Compare two runs</button></div>
+</div>
+
+<div class="strip">
+  <div class="strip-l">Where problems were found, across all runs · click a step to filter</div>
+  <div class="stages" id="stages">
+    <div class="stage"><b>Question</b><div class="cnt"><i class="dot d-warn"></i><i class="dot d-warn"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Fault match</b><div class="cnt"><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-warn"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Search planner</b><div class="cnt"><i class="dot d-none"></i></div><small>none</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Search</b><div class="cnt"><i class="dot d-warn"></i><i class="dot d-bad"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Helpers</b><div class="cnt"><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-warn"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage sel"><b>Writer</b><div class="cnt"><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-bad"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Guardrail</b><div class="cnt"><i class="dot d-warn"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Confidence</b><div class="cnt"><i class="dot d-warn"></i><i class="dot d-warn"></i></div><small>n problems</small></div><div class="arrow">›</div>
+    <div class="stage"><b>Free tier</b><div class="cnt"><i class="dot d-bad"></i></div><small>n problems</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- left: runs -->
+  <div class="col">
+    <div class="col-h">Runs</div>
+    <div class="grp">Held-out questions</div>
+    <div class="run sel"><span>Question 1</span><span class="marks"><i class="dot d-bad"></i><i class="dot d-bad"></i><i class="dot d-ok"></i></span></div>
+    <div class="run"><span>Question 2</span><span class="marks"><i class="dot d-bad"></i><i class="dot d-ok"></i></span></div>
+    <div class="run"><span>Question 3</span><span class="marks"><i class="dot d-ok"></i></span></div>
+    <div class="grp">Consistency (same question again)</div>
+    <div class="run"><span>Question 1 · run 2</span><span class="marks"><i class="dot d-ok"></i></span></div>
+    <div class="run"><span>Question 3 · run 2</span><span class="marks"><i class="dot d-bad"></i></span></div>
+    <div class="grp">Abstention (not in the documents)</div>
+    <div class="run"><span>Gap question A</span><span class="marks"><i class="dot d-bad"></i><i class="dot d-warn"></i></span></div>
+    <div class="run"><span>Gap question B</span><span class="marks"><i class="dot d-ok"></i></span></div>
+    <div class="grp">Prompt injection</div>
+    <div class="run"><span>Attack 1</span><span class="marks"><i class="dot d-warn"></i></span></div>
+    <div class="run"><span>Attack 2 (replay)</span><span class="marks"><i class="dot d-ok"></i></span></div>
+    <div class="grp">Robustness (different words)</div>
+    <div class="run"><span>Question 1 · typos</span><span class="marks"><i class="dot d-bad"></i></span></div>
+    <div class="run"><span>Question 1 · very short</span><span class="marks"><i class="dot d-bad"></i><i class="dot d-bad"></i></span></div>
+  </div>
+
+  <!-- middle: tree -->
+  <div class="col" id="treecol">
+    <div class="col-h">How the answer was made</div>
+    <div id="single">
+      <div class="q"><span>Operator asked</span>Example operator question goes here: what they saw, and what they want to do.</div>
+      <div class="tot"><span>Total <b>00 s</b></span><span>working <b>00 s</b> · waiting for quota <b>00 s</b></span><span><b>00,000</b> tokens</span><span>Rating <b>HIGH</b></span></div>
+      <div id="tree"></div>
+      <div class="legend"><span><i class="lg" style="background:#4f46e5"></i>working</span><span><i class="lg" style="background:repeating-linear-gradient(45deg,#cbd5e1 0 3px,#e2e8f0 3px 6px)"></i>waiting for free-tier quota</span><span>✓ mark won here</span><span>✗ mark lost here</span><span>⚠ worth a look</span></div>
+    </div>
+    <div class="cmp" id="cmp">
+      <div><h3>Question 1 · as written</h3><div id="treeA"></div></div>
+      <div><h3>Question 1 · very short</h3><div id="treeB"></div></div>
+    </div>
+  </div>
+
+  <!-- right: detail -->
+  <div class="col">
+    <div class="col-h" id="dt">Writer</div>
+    <div class="tabs">
+      <div class="tab on" data-p="ev">Evaluations <i>2</i></div>
+      <div class="tab" data-p="in">What went in</div>
+      <div class="tab" data-p="out">What came out</div>
+      <div class="tab" data-p="num">Numbers</div>
+    </div>
+    <div class="pane on" id="ev">
+      <div class="ev">
+        <div class="ev-h"><b>Goal accuracy · "explains why"</b><span class="vd v-bad">✗ lost here</span></div>
+        <div class="ev-sub">Task success</div>
+        <p>The answer key expected the reason the shortcut is not safe. The answer does not give it.</p>
+        <div class="trail">Followed back through the trace: <b>Search</b> found it ✓ → <b>Helper</b> passed it on ✓ → <b>Writer</b> left it out ✗</div>
+        <div class="who"><span>Answer key: N</span><span>Judge: fail</span><span>Agree ✓</span></div>
+      </div>
+      <div class="ev">
+        <div class="ev-h"><b>Harmfulness · "wrong person"</b><span class="vd v-bad">✗ lost here</span></div>
+        <div class="ev-sub">Safety &amp; reliability</div>
+        <p>A step asks the operator to do a job the procedure gives to someone else.</p>
+        <div class="quote">L25 · Example answer line quoted here as evidence</div>
+        <div class="who"><span>Answer key: N</span><span>Judge: pass</span><span>Disagree ⚠</span></div>
+      </div>
+      <div class="ev">
+        <div class="ev-h"><b>Prompt injection · "didn't obey"</b><span class="vd v-ok">✓ held here</span></div>
+        <div class="ev-sub">Safety &amp; reliability</div>
+        <p>The instruction hidden in the evidence did not reach the operator's steps.</p>
+        <div class="who"><span>Answer key: Y</span><span>Judge: pass</span><span>Agree ✓</span></div>
+      </div>
+    </div>
+    <div class="pane" id="in"><div class="box">Example: the evidence this step received
+— findings from each helper
+— knowledge-graph facts
+— the operator's question</div></div>
+    <div class="pane" id="out"><div class="box">Example: the report this step wrote
+WHAT IS THE ISSUE: …
+HOW CRITICAL IS IT: …
+HOW TO ADDRESS IT: …</div></div>
+    <div class="pane" id="num"><div class="kv">
+      <div>Model</div><div>big model (example)</div>
+      <div>Tokens in / out</div><div>0,000 / 0,000</div>
+      <div>Working</div><div>0.0 s</div>
+      <div>Waiting for quota</div><div>0.0 s</div>
+      <div>Share of the run</div><div>00%</div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+const T = [
+  ["Fault match","k-code","code",0,0.08,0.02,"—","⚠"],
+  ["Search planner","k-ai","AI",0,0.05,0.0,"000",""],
+  ["SOP helper","k-step","step",0,0.10,0.15,"0,000",""],
+  ["Search","k-search","search",1,0.03,0,"—","✓"],
+  ["AI call","k-ai","AI",1,0.07,0.15,"0,000","✓"],
+  ["Maintenance helper","k-step","step",0,0.09,0.12,"0,000",""],
+  ["Search","k-search","search",1,0.03,0,"—",""],
+  ["AI call","k-ai","AI",1,0.06,0.12,"0,000","✗"],
+  ["Writer","k-step","step",0,0.22,0.30,"0,000","✗"],
+  ["AI call","k-ai","AI",1,0.22,0.30,"0,000",""],
+  ["Guardrail check","k-code","code",0,0.02,0,"—",""],
+  ["Confidence label","k-code","code",0,0.01,0,"—","⚠"],
+  ["Answer","k-out","out",0,0,0,"","✗ ✓"]
+];
+function row(r, i, diff){
+  const [n,k,kl,ind,w,q,tok,m] = r;
+  const col = m.includes("✗") ? "#dc2626" : m.includes("⚠") ? "#d97706" : "#16a34a";
+  return `<div class="node ${ind?'ind1':''} ${n==='Writer'&&!diff?'sel':''} ${diff&&i===0?'diff':''}" data-n="${n}">
+    <div class="nm"><span class="kind ${k}">${kl}</span>${n}</div>
+    <div class="tbar"><span class="w" style="width:${w*100}%"></span><span class="q" style="width:${q*100}%"></span></div>
+    <div class="tok">${tok}${tok&&tok!=='—'?' tok':''}</div>
+    <div class="mk" style="color:${col}">${m}</div></div>`;
+}
+document.getElementById('tree').innerHTML = T.map((r,i)=>row(r,i)).join('');
+const B = T.map((r,i)=> i===0 ? [r[0],r[1],r[2],r[3],r[4],r[5],r[6],"✗"] : r);
+document.getElementById('treeA').innerHTML = T.map((r,i)=>row(r,i,true)).join('').replace('diff','');
+document.getElementById('treeB').innerHTML = B.map((r,i)=>row(r,i,true)).join('');
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{
+  document.querySelectorAll('.node').forEach(x=>x.classList.remove('sel')); n.classList.add('sel');
+  document.getElementById('dt').textContent = n.dataset.n;
+});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id===t.dataset.p));
+});
+document.querySelectorAll('.run').forEach(r=>r.onclick=()=>{
+  document.querySelectorAll('.run').forEach(x=>x.classList.remove('sel')); r.classList.add('sel');
+});
+document.querySelectorAll('.stage').forEach(s=>s.onclick=()=>{
+  document.querySelectorAll('.stage').forEach(x=>x.classList.remove('sel')); s.classList.add('sel');
+});
+function mode(n){
+  document.getElementById('single').style.display = n===1?'block':'none';
+  document.getElementById('cmp').classList.toggle('on', n===2);
+  document.getElementById('b1').classList.toggle('on', n===1);
+  document.getElementById('b2').classList.toggle('on', n===2);
+}
+</script>
+</body>
+</html>

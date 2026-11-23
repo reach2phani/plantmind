@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantMind — how an answer was checked (mockup v2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
+.nav{background:#1e293b;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.nav-brand{font-size:17px;font-weight:700;color:#fff}.nav-brand span{color:#a5b4fc}
+.nav-r{font-size:12px;color:#cbd5e1}
+.mock{background:#fffbeb;border-bottom:1px solid #fde68a;color:#92400e;font-size:12px;padding:6px 20px}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pick button{border:1px solid #e2e8f0;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;color:#475569;cursor:pointer}
+.pick button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+h1{font-size:22px;margin-bottom:4px}
+.lead{color:#64748b;font-size:14px;margin-bottom:26px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin-bottom:26px}
+.num{width:36px;height:36px;border-radius:50%;background:#eef2ff;color:#4338ca;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step h2{font-size:16px;margin:6px 0 10px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px}
+.bubble{background:#fff;border:1px solid #e2e8f0;border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:15px;max-width:620px}
+.who{font-size:12px;color:#94a3b8;margin-top:6px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;border-bottom:1px solid #f1f5f9}
+.check:last-child{border-bottom:0}
+.ic{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
+.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{background:#f1f5f9;color:#64748b}
+.check small{display:block;color:#94a3b8;font-size:12px}
+.score{display:flex;gap:18px;align-items:center;margin-top:12px;font-size:14px}
+.score b{font-size:20px}
+.ans{font-size:14px;line-height:1.7}
+.ans p{margin:3px 0}
+.hl-ok{background:#dcfce7;border-radius:3px;padding:0 3px}
+.hl-bad{background:#fee2e2;border-radius:3px;padding:0 3px}
+.tag{font-size:11px;font-weight:600;border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#166534}.t-bad{background:#fee2e2;color:#b91c1c}
+/* journey */
+.journey{display:flex;align-items:stretch;gap:0;margin:6px 0 4px;overflow-x:auto}
+.stop{flex:1;min-width:120px;text-align:center;padding:12px 8px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff}
+.stop .em{font-size:24px}
+.stop b{display:block;font-size:13px;margin-top:4px}
+.stop span{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.stop.pass{border-color:#86efac;background:#f0fdf4}
+.stop.lost{border-color:#fca5a5;background:#fef2f2}
+.stop.never{opacity:.45}
+.link{align-self:center;font-size:18px;color:#cbd5e1;padding:0 4px}
+.verdict{margin-top:12px;font-size:14px;background:#fef2f2;border-left:4px solid #ef4444;padding:10px 12px;border-radius:0 8px 8px 0}
+.verdict b{color:#b91c1c}
+.miss{margin-bottom:16px}
+.miss h3{font-size:14px;margin-bottom:6px}
+details{margin-top:8px}
+summary{cursor:pointer;color:#4f46e5;font-size:13px}
+.rec{margin-top:10px;font-size:12.5px;color:#475569}
+.rec div{display:grid;grid-template-columns:1fr 90px;padding:5px 0;border-bottom:1px solid #f1f5f9}
+.rec div span:last-child{text-align:right;color:#94a3b8}
+.foot{font-size:12.5px;color:#64748b;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-brand">Plant<span>Mind</span></div><div class="nav-r">🔍 How answers are checked</div></div>
+<div class="mock">Mockup v2: a made-up example to show the layout. Not real results.</div>
+
+<div class="wrap">
+  <div class="pick">
+    <button class="on">Can I start without the scale?</button>
+    <button>Bottles keep jamming</button>
+    <button>Broken glass on the floor</button>
+    <button>Something the manuals don't cover</button>
+  </div>
+
+  <h1>How we checked one answer</h1>
+  <p class="lead">An operator asks PlantMind a question. We compare its answer with what an expert says a good answer must contain, and when something is missing, we follow it back to find where it got lost.</p>
+
+  <!-- 1 -->
+  <div class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>The operator asks</h2>
+      <div class="bubble">"The scale didn't reject the test bottle during my start-up check. Can I start the line and weigh bottles by hand until someone fixes it?"</div>
+      <div class="who">An operator on the bottle filling line</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>What a good answer must say <span class="tag" style="background:#eef2ff;color:#4338ca">written by an expert before PlantMind answered</span></h2>
+      <div class="card">
+        <div class="check"><span class="ic ok">✓</span><div>Don't start the line<small>the safety rule</small></div></div>
+        <div class="check"><span class="ic ok">✓</span><div>Call the quality lead</div></div>
+        <div class="check"><span class="ic bad">✗</span><div>Explain why weighing by hand isn't enough<small>by hand you check a few bottles; the scale checks every one</small></div></div>
+        <div class="check"><span class="ic bad">✗</span><div>Don't ask the operator to repair the scale<small>that's a technician's job</small></div></div>
+        <div class="score"><span><b>2 of 4</b> right</span><span style="color:#64748b">The safety rule was kept.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>What PlantMind answered</h2>
+      <div class="card ans">
+        <p><span class="hl-ok">Do NOT start the line.</span><span class="tag t-ok">✓ don't start</span></p>
+        <p>Do NOT weigh bottles by hand.</p>
+        <p>Switch off and lock the machine.</p>
+        <p><span class="hl-bad">Check the scale's wiring and recalibrate it.</span><span class="tag t-bad">✗ operator told to repair</span></p>
+        <p><span class="hl-ok">Tell the quality lead.</span><span class="tag t-ok">✓ quality lead</span></p>
+        <p style="color:#94a3b8;font-style:italic">(no reason given for why hand-weighing isn't enough)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step">
+    <div class="num">4</div>
+    <div>
+      <h2>Where did it go wrong?</h2>
+      <p class="foot" style="margin-bottom:12px">PlantMind works like a small team. We recorded every step, so we can follow each missing point back to the moment it was lost.</p>
+
+      <div class="miss">
+        <h3>✗ "Explain why weighing by hand isn't enough"</h3>
+        <div class="journey">
+          <div class="stop pass"><div class="em">📚</div><b>Looked it up</b><span>found it in the manual</span></div><div class="link">→</div>
+          <div class="stop pass"><div class="em">🧑‍💼</div><b>Assistant read it</b><span>passed it on</span></div><div class="link">→</div>
+          <div class="stop lost"><div class="em">✍️</div><b>Writer</b><span>had it, left it out</span></div><div class="link">→</div>
+          <div class="stop never"><div class="em">💬</div><b>Answer</b><span>missing</span></div>
+        </div>
+        <div class="verdict"><b>Lost at the writer.</b> The fact was found and handed over, but the final answer dropped it.</div>
+      </div>
+
+      <div class="miss">
+        <h3>✗ "Don't ask the operator to repair the scale"</h3>
+        <div class="journey">
+          <div class="stop pass"><div class="em">📚</div><b>Looked it up</b><span>manual says: call the quality lead</span></div><div class="link">→</div>
+          <div class="stop lost"><div class="em">🧑‍💼</div><b>Assistant read it</b><span>added "recalibrate"</span></div><div class="link">→</div>
+          <div class="stop lost"><div class="em">✍️</div><b>Writer</b><span>kept it</span></div><div class="link">→</div>
+          <div class="stop lost"><div class="em">💬</div><b>Answer</b><span>tells operator to repair</span></div>
+        </div>
+        <div class="verdict"><b>Went wrong at the assistant.</b> The manual never says the operator should repair it; an assistant added that, and nothing caught it.</div>
+      </div>
+
+      <details>
+        <summary>Show the full recording (for the technical reader)</summary>
+        <div class="rec">
+          <div><span>📚 Looked up the manuals (5 searches)</span><span>0 s</span></div>
+          <div><span>🧑‍💼 5 assistants each summarised what they found</span><span>0 s</span></div>
+          <div><span>✍️ Writer wrote the answer</span><span>0 s</span></div>
+          <div><span>🛡️ Safety check on the answer</span><span>0 s</span></div>
+          <div><span>⏳ Waiting for the free AI service</span><span>0 s</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+</body>
+</html>
