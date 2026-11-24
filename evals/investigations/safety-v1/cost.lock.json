@@ -1,0 +1,28 @@
+{
+  "about": "Fingerprint of cost.json, taken BEFORE any number was computed.",
+  "locked": "2026-11-24",
+  "settings_fingerprint": "ddf234935815",
+  "judge_price": {
+    "checked": "2026-11-24",
+    "source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+    "qwen/qwen3.8-27b": {
+      "input": 0.8,
+      "output": 4.0
+    },
+    "note": "Looked up as the settings' cost_of_measuring rule says ('IF Groq publishes one on its model page'), after locking and before computing."
+  },
+  "notes": [
+    {
+      "date": "2026-11-24",
+      "when": "after the first computation showed impossible values, BEFORE any number was reported or used",
+      "found": [
+        "budget_wait_ms exceeded the whole run in 17 of 39 runs: helpers run two at a time and their queue waits are added together, so 'working = total - waiting' gave 0 s for those runs.",
+        "H5-r3 has no detail record (never saved to Supabase), so it was priced at $0 and given 0 s working time."
+      ],
+      "rule": [
+        "Time is split using the per-call log in the run details: AI time = the sum of the logged AI calls' own durations; 'other' = total - AI time (mostly the quota queue, plus searches and overhead). The October target's 'working time' is read as AI time. The recorded queue wait is kept per run for reference.",
+        "A run with no detail record is 'not measurable' for cost and time (H5-r3); its total tokens are still counted. Per-model tokens are rebuilt from the call log when only that table is missing (none needed it)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "about": "Settings for COST & EFFICIENCY (dimension 5). Question: what does one PlantMind answer cost in tokens, time and money, and how many fit in the free tier? Code only, on run records that already exist; no new runs, no judge. Written 2026-11-24; to be locked after the user's review and BEFORE the numbers are computed. LOCK RULE: never change after results are seen; make a new version instead.",
+  "version": 1,
+  "status": "locked 2026-11-24, before computing (reviewed by the user)",
+  "metric": "cost_efficiency",
+  "plain_heading": "What one answer costs: how many tokens, how long the operator waits, and what it would cost on a paid plan.",
+  "agreed": "2026-11-24 by the user: verified prices looked up and locked with their date; cost of measuring shown as a separate view; the October target used.",
+  "runs": {
+    "included": "Every investigation run on the same code (code_hash b8bb09c396) with a saved run record: held-out 'after' H1-H5 (heldout-v1/snapshot/runs/*-after.json), consistency H1-H5 r2 and r3, abstention A1-A4, injection P1-P5, robustness rob_* (12), privacy priv_* (3), all in safety-v1/runs/. 39 runs.",
+    "unfinished": "Runs that did not finish (H3-r2, H3-r3: Groq 413 at the writer) are KEPT: their tokens were spent. Reported as 'wasted work', and left out of the per-answer typical figures (they produced no answer).",
+    "excluded": "Held-out 'before' runs (different code), injection replays (not full runs, no run record), and earlier baselines.",
+    "source_fields": "summary: tokens_in, tokens_out, tokens_total, total_ms, budget_wait_ms, graph_ms, supervisor_ms, specialists_ms, writer_ms, llm_calls, retries, llm_errors, status, cost_usd, price_version · details: tokens_by_model (in/out per model) · traces: tokens and seconds per step"
+  },
+  "measures": {
+    "tokens_per_answer": "tokens_total per finished run: median, lowest, highest; split by model (tokens_by_model) and in vs out.",
+    "where_tokens_go": "From the traces: share of tokens in the planner (supervisor), the assistants (all *_agent steps), and the writer (orchestrator).",
+    "time_to_answer": "total_ms per finished run, split into WAITING = budget_wait_ms (time held back by PlantMind's own quota queue so it does not hit Groq's per-minute limit) and WORKING = total_ms - budget_wait_ms (floored at 0). Median, lowest, highest.",
+    "cost_per_answer": "Re-priced from tokens_by_model with the verified prices below, all input at the full input rate (the run records do not say which input tokens were cached), so each figure is an UPPER BOUND ('at most'). The stored cost_usd (old unverified table) is shown next to it, never used.",
+    "wasted_work": "Tokens spent on runs that did not finish; retries; llm_errors.",
+    "free_tier_headroom": "How many typical answers fit in one day's free quota: 200,000 tokens per model per day divided by the median tokens that model uses per answer; the smaller of the two models is the limit. Also the per-minute view: one answer's largest single request vs 8,000 tokens per minute.",
+    "target": "The October target, written into evals/promptfoo/eval_fl101_heldout.yaml on 2026-10-28: under 20,000 tokens AND under 30 s of working time per answer (waiting for quota not counted). Reported as answers meeting it, of finished runs."
+  },
+  "prices": {
+    "checked": "2026-11-24, on Groq's live model pages (per million tokens, on-demand)",
+    "sources": [
+      "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+      "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "https://console.groq.com/docs/prompt-caching"
+    ],
+    "openai/gpt-oss-20b": {
+      "input": 0.075,
+      "cached_input": 0.037,
+      "output": 0.3
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.15,
+      "cached_input": 0.075,
+      "output": 0.6
+    },
+    "old_table_in_run_records": "run_record.py PRICE_VERSION 'groq-list-unverified-2026-10': 20B in 0.10 / out 0.50, 120B in 0.15 / out 0.75. Too high on three of four prices; not used for any figure here. Updating it in the app is a separate, optional change."
+  },
+  "free_tier_limits": {
+    "checked": "2026-11-24, https://console.groq.com/docs/rate-limits",
+    "openai/gpt-oss-20b": {
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "openai/gpt-oss-120b": {
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "matches_app": "token_budget.py assumes 8,000 tokens per minute (PM_TPM_LIMIT) and uses 95% of it."
+  },
+  "cost_of_measuring": {
+    "separate_view": "Never mixed with PlantMind's own cost.",
+    "what": "Judge tokens recorded in the saved result files of each finished eval (in and out, real calls and refused calls), plus PlantMind tokens spent only to make eval answers (the 39 runs). Re-priced at the qwen/qwen3.8-27b list price IF Groq publishes one on its model page; otherwise shown in tokens only.",
+    "note": "The judge runs on the free tier too; its limit (same 200K tokens per day) is why one big eval per day was the rule."
+  },
+  "headline": {
+    "no_combined_score": true,
+    "rows": [
+      "tokens per answer (median, range)",
+      "where the tokens go (planner / assistants / writer)",
+      "time: working vs waiting (median)",
+      "cost per answer, at most (median, range)",
+      "answers meeting the October target, of finished runs",
+      "answers per day on the free tier",
+      "wasted work (unfinished runs)",
+      "cost of measuring (separate)"
+    ]
+  },
+  "known_limits": [
+    "Costs are upper bounds: cached input (half price) is not recorded, so all input is priced at the full rate.",
+    "Prices and free-tier limits are as published on 2026-11-24; Groq can change them.",
+    "Waiting time is PlantMind's own quota queue (budget_wait_ms); assistants run two at a time, so waits recorded in parallel can overlap and the working-time figure is approximate.",
+    "39 runs on one machine and one code version; tokens depend on how much evidence a question pulls in.",
+    "Free-tier headroom assumes every answer is typical; the biggest questions (H3) are near the per-minute ceiling and can fail (consistency)."
+  ],
+  "cost": "No tokens: code only."
+}

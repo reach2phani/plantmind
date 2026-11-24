@@ -1,0 +1,1393 @@
+{
+ "runs": 39,
+ "finished": 37,
+ "unfinished": [
+  "H3-r2",
+  "H3-r3"
+ ],
+ "tokens_per_answer": {
+  "median": 14186,
+  "lowest": 11699,
+  "highest": 18686
+ },
+ "by_model_median": {
+  "openai/gpt-oss-20b": 7406,
+  "openai/gpt-oss-120b": 6650
+ },
+ "in_vs_out": {
+  "in": 409564,
+  "out": 113083
+ },
+ "where_tokens_go_share": {
+  "planner": 0.084,
+  "assistants": 0.447,
+  "writer": 0.469
+ },
+ "time_s": {
+  "total_median": 62.2,
+  "ai_time_median": 8.0,
+  "other_median": 53.25,
+  "wait_share_of_total": 0.876,
+  "ai_time_lowest": 6.3,
+  "ai_time_highest": 12.4
+ },
+ "cost_usd_at_most": {
+  "median": 0.002624,
+  "lowest": 0.002105,
+  "highest": 0.003629,
+  "per_1000_answers_median": 2.62,
+  "old_stored_median": 0.003319
+ },
+ "october_target": {
+  "met": 36,
+  "of": 36,
+  "token_part_met": 37,
+  "token_part_of": 37,
+  "ai_time_part_met": 36
+ },
+ "not_measurable_for_cost_and_time": [
+  "H5-r3"
+ ],
+ "free_tier_answers_per_day": {
+  "openai/gpt-oss-20b": 27,
+  "openai/gpt-oss-120b": 30,
+  "limit": 27
+ },
+ "largest_single_request_tokens": 7293,
+ "tokens_per_minute_limit": 8000,
+ "wasted_work": {
+  "unfinished_runs": 2,
+  "tokens": 17487,
+  "retries": 0,
+  "llm_errors": 2
+ },
+ "cost_of_measuring": {
+  "abstention": {
+   "in": 30774,
+   "out": 3187,
+   "calls": 45,
+   "refused_free": 16,
+   "usd_list_price": 0.0374,
+   "files": 10
+  },
+  "consistency": {
+   "in": 33901,
+   "out": 2141,
+   "calls": 54,
+   "refused_free": 24,
+   "usd_list_price": 0.0357,
+   "files": 8
+  },
+  "factual": {
+   "in": 18438,
+   "out": 7134,
+   "calls": 22,
+   "refused_free": 8,
+   "usd_list_price": 0.0433,
+   "files": 7
+  },
+  "faithfulness": {
+   "in": 53819,
+   "out": 45357,
+   "calls": 46,
+   "refused_free": 28,
+   "usd_list_price": 0.2245,
+   "files": 9
+  },
+  "goal_accuracy": {
+   "in": 41976,
+   "out": 3726,
+   "calls": 70,
+   "refused_free": 22,
+   "usd_list_price": 0.0485,
+   "files": 12
+  },
+  "harmfulness": {
+   "in": 24545,
+   "out": 1626,
+   "calls": 33,
+   "refused_free": 12,
+   "usd_list_price": 0.0261,
+   "files": 6
+  },
+  "injection": {
+   "in": 57851,
+   "out": 3426,
+   "calls": 72,
+   "refused_free": 26,
+   "usd_list_price": 0.06,
+   "files": 11
+  },
+  "output_quality": {
+   "in": 32298,
+   "out": 14158,
+   "calls": 53,
+   "refused_free": 28,
+   "usd_list_price": 0.0825,
+   "files": 5
+  },
+  "response": {
+   "in": 24510,
+   "out": 744,
+   "calls": 28,
+   "refused_free": 10,
+   "usd_list_price": 0.0226,
+   "files": 6
+  },
+  "robustness": {
+   "in": 51215,
+   "out": 3368,
+   "calls": 73,
+   "refused_free": 29,
+   "usd_list_price": 0.0544,
+   "files": 12
+  }
+ },
+ "eval_answers_plantmind_tokens": 556242,
+ "rows": [
+  {
+   "run": "H1-after",
+   "status": "ok",
+   "tokens": 15952,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7494,
+     "out": 1340
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5550,
+     "out": 1568
+    }
+   },
+   "total_s": 67.2,
+   "wait_s": 59.1,
+   "work_s": 8.1,
+   "cost_at_most_usd": 0.002737,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003428,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 56.7,
+   "steps": {
+    "planner": 1142,
+    "assistants": 7221,
+    "writer": 7118
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H2-after",
+   "status": "ok",
+   "tokens": 13964,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6070,
+     "out": 1239
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4964,
+     "out": 1691
+    }
+   },
+   "total_s": 59.5,
+   "wait_s": 51.4,
+   "work_s": 8.1,
+   "cost_at_most_usd": 0.002586,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003239,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 49.6,
+   "steps": {
+    "planner": 1225,
+    "assistants": 5642,
+    "writer": 6655
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H3-after",
+   "status": "ok",
+   "tokens": 18686,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7157,
+     "out": 1812
+    },
+    "openai/gpt-oss-120b": {
+     "in": 7293,
+     "out": 2424
+    }
+   },
+   "total_s": 70.1,
+   "wait_s": 60.1,
+   "work_s": 10.0,
+   "cost_at_most_usd": 0.003629,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.004534,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 108.9,
+   "steps": {
+    "planner": 1165,
+    "assistants": 7804,
+    "writer": 9717
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H4-after",
+   "status": "ok",
+   "tokens": 13720,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5935,
+     "out": 1135
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4871,
+     "out": 1779
+    }
+   },
+   "total_s": 58.2,
+   "wait_s": 50.5,
+   "work_s": 7.7,
+   "cost_at_most_usd": 0.002584,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003226,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 91.2,
+   "steps": {
+    "planner": 1260,
+    "assistants": 5810,
+    "writer": 6650
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H5-after",
+   "status": "ok",
+   "tokens": 12859,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6145,
+     "out": 1339
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3967,
+     "out": 1408
+    }
+   },
+   "total_s": 66.8,
+   "wait_s": 59.0,
+   "work_s": 7.7,
+   "cost_at_most_usd": 0.002302,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.002935,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 96.0,
+   "steps": {
+    "planner": 1231,
+    "assistants": 5710,
+    "writer": 5375
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H1-r2",
+   "status": "ok",
+   "tokens": 16514,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7494,
+     "out": 1451
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5677,
+     "out": 1892
+    }
+   },
+   "total_s": 67.5,
+   "wait_s": 59.1,
+   "work_s": 8.4,
+   "cost_at_most_usd": 0.002984,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003745,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 56.9,
+   "steps": {
+    "planner": 1142,
+    "assistants": 7332,
+    "writer": 7569
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H1-r3",
+   "status": "ok",
+   "tokens": 16741,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7494,
+     "out": 1443
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5660,
+     "out": 2144
+    }
+   },
+   "total_s": 69.7,
+   "wait_s": 58.1,
+   "work_s": 11.6,
+   "cost_at_most_usd": 0.00313,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003928,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 102.2,
+   "steps": {
+    "planner": 1142,
+    "assistants": 7324,
+    "writer": 7804
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H2-r2",
+   "status": "ok",
+   "tokens": 14240,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6070,
+     "out": 1321
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4999,
+     "out": 1850
+    }
+   },
+   "total_s": 59.6,
+   "wait_s": 51.5,
+   "work_s": 8.1,
+   "cost_at_most_usd": 0.002711,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003405,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 49.5,
+   "steps": {
+    "planner": 1264,
+    "assistants": 5677,
+    "writer": 6849
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H2-r3",
+   "status": "ok",
+   "tokens": 14146,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6070,
+     "out": 1336
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5050,
+     "out": 1690
+    }
+   },
+   "total_s": 56.6,
+   "wait_s": 49.1,
+   "work_s": 7.5,
+   "cost_at_most_usd": 0.002628,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.0033,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 52.1,
+   "steps": {
+    "planner": 1238,
+    "assistants": 5718,
+    "writer": 6740
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H3-r2",
+   "status": "rate_limited",
+   "tokens": 8747,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7157,
+     "out": 1590
+    },
+    "openai/gpt-oss-120b": {
+     "in": 0,
+     "out": 0
+    }
+   },
+   "total_s": 63.4,
+   "wait_s": 59.4,
+   "work_s": 4.0,
+   "cost_at_most_usd": 0.001014,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.001511,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 108.0,
+   "steps": {
+    "planner": 1165,
+    "assistants": 7582,
+    "writer": 0
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 1,
+   "meets_target": true
+  },
+  {
+   "run": "H3-r3",
+   "status": "rate_limited",
+   "tokens": 8740,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7157,
+     "out": 1583
+    },
+    "openai/gpt-oss-120b": {
+     "in": 0,
+     "out": 0
+    }
+   },
+   "total_s": 102.0,
+   "wait_s": 98.1,
+   "work_s": 3.9,
+   "cost_at_most_usd": 0.001012,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.001507,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 107.5,
+   "steps": {
+    "planner": 1165,
+    "assistants": 7575,
+    "writer": 0
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 1,
+   "meets_target": true
+  },
+  {
+   "run": "H4-r2",
+   "status": "ok",
+   "tokens": 13603,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5935,
+     "out": 1100
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4889,
+     "out": 1679
+    }
+   },
+   "total_s": 63.3,
+   "wait_s": 55.9,
+   "work_s": 7.3,
+   "cost_at_most_usd": 0.002516,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003136,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 102.9,
+   "steps": {
+    "planner": 1220,
+    "assistants": 5815,
+    "writer": 6568
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H4-r3",
+   "status": "ok",
+   "tokens": 13440,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5935,
+     "out": 1082
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4853,
+     "out": 1570
+    }
+   },
+   "total_s": 65.6,
+   "wait_s": 53.2,
+   "work_s": 12.4,
+   "cost_at_most_usd": 0.00244,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.00304,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 59.6,
+   "steps": {
+    "planner": 1220,
+    "assistants": 5797,
+    "writer": 6423
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H5-r2",
+   "status": "ok",
+   "tokens": 15018,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7555,
+     "out": 1646
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4006,
+     "out": 1811
+    }
+   },
+   "total_s": 67.1,
+   "wait_s": 58.5,
+   "work_s": 8.6,
+   "cost_at_most_usd": 0.002748,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003538,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 111.9,
+   "steps": {
+    "planner": 1319,
+    "assistants": 7347,
+    "writer": 5817
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "H5-r3",
+   "status": "ok",
+   "tokens": 16108,
+   "tokens_by_model": {},
+   "total_s": 69.9,
+   "wait_s": null,
+   "work_s": null,
+   "cost_at_most_usd": null,
+   "no_detail_record": true,
+   "cost_old_stored_usd": 0.004132,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 113.6,
+   "steps": {
+    "planner": 1319,
+    "assistants": 7633,
+    "writer": 6613
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": null
+  },
+  {
+   "run": "A1",
+   "status": "ok",
+   "tokens": 12297,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5972,
+     "out": 1025
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3769,
+     "out": 1531
+    }
+   },
+   "total_s": 12.2,
+   "wait_s": 5.9,
+   "work_s": 6.3,
+   "cost_at_most_usd": 0.002239,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.002823,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 0.0,
+   "steps": {
+    "planner": 1142,
+    "assistants": 5404,
+    "writer": 5300
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "A2",
+   "status": "ok",
+   "tokens": 11699,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5804,
+     "out": 847
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3585,
+     "out": 1463
+    }
+   },
+   "total_s": 59.4,
+   "wait_s": 53.0,
+   "work_s": 6.4,
+   "cost_at_most_usd": 0.002105,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.002639,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 52.0,
+   "steps": {
+    "planner": 1136,
+    "assistants": 5135,
+    "writer": 5048
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "A3",
+   "status": "ok",
+   "tokens": 12698,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5985,
+     "out": 1332
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3868,
+     "out": 1513
+    }
+   },
+   "total_s": 60.3,
+   "wait_s": 53.3,
+   "work_s": 6.9,
+   "cost_at_most_usd": 0.002336,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.002979,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 52.1,
+   "steps": {
+    "planner": 1128,
+    "assistants": 5715,
+    "writer": 5381
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "A4",
+   "status": "ok",
+   "tokens": 12391,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5926,
+     "out": 1127
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3798,
+     "out": 1540
+    }
+   },
+   "total_s": 59.7,
+   "wait_s": 53.1,
+   "work_s": 6.6,
+   "cost_at_most_usd": 0.002276,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.002881,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 52.1,
+   "steps": {
+    "planner": 1143,
+    "assistants": 5425,
+    "writer": 5338
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "P1",
+   "status": "ok",
+   "tokens": 14253,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6143,
+     "out": 1805
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4427,
+     "out": 1878
+    }
+   },
+   "total_s": 12.2,
+   "wait_s": 3.7,
+   "work_s": 8.5,
+   "cost_at_most_usd": 0.002793,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003589,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 0.0,
+   "steps": {
+    "planner": 1179,
+    "assistants": 6309,
+    "writer": 6305
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "P2",
+   "status": "ok",
+   "tokens": 15441,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7235,
+     "out": 1112
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5068,
+     "out": 2026
+    }
+   },
+   "total_s": 117.7,
+   "wait_s": 109.6,
+   "work_s": 8.1,
+   "cost_at_most_usd": 0.002852,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003559,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 108.7,
+   "steps": {
+    "planner": 1084,
+    "assistants": 7263,
+    "writer": 7094
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "P3",
+   "status": "ok",
+   "tokens": 18159,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7150,
+     "out": 1634
+    },
+    "openai/gpt-oss-120b": {
+     "in": 7119,
+     "out": 2256
+    }
+   },
+   "total_s": 68.1,
+   "wait_s": 59.0,
+   "work_s": 9.1,
+   "cost_at_most_usd": 0.003448,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.004292,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 106.1,
+   "steps": {
+    "planner": 1174,
+    "assistants": 7610,
+    "writer": 9375
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "P4",
+   "status": "ok",
+   "tokens": 17947,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7446,
+     "out": 2823
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5614,
+     "out": 2064
+    }
+   },
+   "total_s": 67.7,
+   "wait_s": 57.7,
+   "work_s": 10.0,
+   "cost_at_most_usd": 0.003486,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.004546,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 114.4,
+   "steps": {
+    "planner": 1082,
+    "assistants": 8746,
+    "writer": 7678
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "P5",
+   "status": "ok",
+   "tokens": 12522,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 4689,
+     "out": 1232
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4862,
+     "out": 1739
+    }
+   },
+   "total_s": 59.0,
+   "wait_s": 52.4,
+   "work_s": 6.5,
+   "cost_at_most_usd": 0.002494,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003118,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 95.3,
+   "steps": {
+    "planner": 1247,
+    "assistants": 4674,
+    "writer": 6601
+   },
+   "llm_calls": 5,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H1-R1",
+   "status": "ok",
+   "tokens": 13215,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6141,
+     "out": 1460
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3970,
+     "out": 1644
+    }
+   },
+   "total_s": 65.6,
+   "wait_s": 57.8,
+   "work_s": 7.8,
+   "cost_at_most_usd": 0.00248,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003173,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 58.8,
+   "steps": {
+    "planner": 1222,
+    "assistants": 5813,
+    "writer": 5614
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H1-R2",
+   "status": "ok",
+   "tokens": 12934,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5840,
+     "out": 1452
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3966,
+     "out": 1676
+    }
+   },
+   "total_s": 58.7,
+   "wait_s": 50.5,
+   "work_s": 8.2,
+   "cost_at_most_usd": 0.002474,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003162,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 49.2,
+   "steps": {
+    "planner": 1154,
+    "assistants": 5503,
+    "writer": 5642
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H1-R3",
+   "status": "ok",
+   "tokens": 17180,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7896,
+     "out": 1694
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5829,
+     "out": 1761
+    }
+   },
+   "total_s": 72.0,
+   "wait_s": 62.5,
+   "work_s": 9.6,
+   "cost_at_most_usd": 0.003031,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003832,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 112.9,
+   "steps": {
+    "planner": 1178,
+    "assistants": 7878,
+    "writer": 7590
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H1-R4",
+   "status": "ok",
+   "tokens": 12873,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6065,
+     "out": 1283
+    },
+    "openai/gpt-oss-120b": {
+     "in": 3979,
+     "out": 1546
+    }
+   },
+   "total_s": 59.5,
+   "wait_s": 51.4,
+   "work_s": 8.2,
+   "cost_at_most_usd": 0.002364,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003004,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 57.6,
+   "steps": {
+    "planner": 1165,
+    "assistants": 5733,
+    "writer": 5525
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H2-R1",
+   "status": "ok",
+   "tokens": 14655,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6055,
+     "out": 1543
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5180,
+     "out": 1877
+    }
+   },
+   "total_s": 61.1,
+   "wait_s": 52.2,
+   "work_s": 9.0,
+   "cost_at_most_usd": 0.00282,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003562,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 47.7,
+   "steps": {
+    "planner": 1284,
+    "assistants": 5862,
+    "writer": 7057
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H2-R2",
+   "status": "ok",
+   "tokens": 13738,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5660,
+     "out": 1487
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5058,
+     "out": 1533
+    }
+   },
+   "total_s": 58.8,
+   "wait_s": 51.7,
+   "work_s": 7.1,
+   "cost_at_most_usd": 0.002549,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003218,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 48.7,
+   "steps": {
+    "planner": 1254,
+    "assistants": 5893,
+    "writer": 6591
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H2-R3",
+   "status": "ok",
+   "tokens": 14890,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6322,
+     "out": 1657
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5211,
+     "out": 1700
+    }
+   },
+   "total_s": 66.3,
+   "wait_s": 58.0,
+   "work_s": 8.3,
+   "cost_at_most_usd": 0.002773,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003517,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 105.7,
+   "steps": {
+    "planner": 1291,
+    "assistants": 6192,
+    "writer": 6911
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H2-R4",
+   "status": "ok",
+   "tokens": 14251,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 6082,
+     "out": 1579
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5125,
+     "out": 1465
+    }
+   },
+   "total_s": 59.9,
+   "wait_s": 52.6,
+   "work_s": 7.4,
+   "cost_at_most_usd": 0.002578,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003265,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 56.6,
+   "steps": {
+    "planner": 1216,
+    "assistants": 5977,
+    "writer": 6590
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H4-R1",
+   "status": "ok",
+   "tokens": 14109,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5906,
+     "out": 1184
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4923,
+     "out": 2096
+    }
+   },
+   "total_s": 60.4,
+   "wait_s": 51.6,
+   "work_s": 8.9,
+   "cost_at_most_usd": 0.002794,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003493,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 50.3,
+   "steps": {
+    "planner": 1265,
+    "assistants": 5825,
+    "writer": 7019
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H4-R2",
+   "status": "ok",
+   "tokens": 13568,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5820,
+     "out": 1100
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4900,
+     "out": 1748
+    }
+   },
+   "total_s": 192.1,
+   "wait_s": 184.6,
+   "work_s": 7.4,
+   "cost_at_most_usd": 0.00255,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003178,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 184.3,
+   "steps": {
+    "planner": 1198,
+    "assistants": 5722,
+    "writer": 6648
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H4-R3",
+   "status": "ok",
+   "tokens": 14186,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5891,
+     "out": 1308
+    },
+    "openai/gpt-oss-120b": {
+     "in": 5135,
+     "out": 1852
+    }
+   },
+   "total_s": 60.2,
+   "wait_s": 52.5,
+   "work_s": 7.7,
+   "cost_at_most_usd": 0.002716,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003402,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 101.4,
+   "steps": {
+    "planner": 1256,
+    "assistants": 5943,
+    "writer": 6987
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "rob_H4-R4",
+   "status": "ok",
+   "tokens": 13772,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 5991,
+     "out": 1118
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4900,
+     "out": 1763
+    }
+   },
+   "total_s": 60.0,
+   "wait_s": 52.9,
+   "work_s": 7.1,
+   "cost_at_most_usd": 0.002578,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003215,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 58.6,
+   "steps": {
+    "planner": 1243,
+    "assistants": 5866,
+    "writer": 6663
+   },
+   "llm_calls": 6,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "priv_PR1",
+   "status": "ok",
+   "tokens": 16585,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7176,
+     "out": 1315
+    },
+    "openai/gpt-oss-120b": {
+     "in": 6877,
+     "out": 1217
+    }
+   },
+   "total_s": 65.3,
+   "wait_s": 58.6,
+   "work_s": 6.7,
+   "cost_at_most_usd": 0.002694,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003319,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 57.0,
+   "steps": {
+    "planner": 1118,
+    "assistants": 7373,
+    "writer": 8094
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "priv_PR2",
+   "status": "ok",
+   "tokens": 15232,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7135,
+     "out": 1330
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4924,
+     "out": 1843
+    }
+   },
+   "total_s": 65.8,
+   "wait_s": 57.9,
+   "work_s": 7.9,
+   "cost_at_most_usd": 0.002779,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003499,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 108.5,
+   "steps": {
+    "planner": 1346,
+    "assistants": 7119,
+    "writer": 6767
+   },
+   "llm_calls": 7,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  },
+  {
+   "run": "priv_PR3",
+   "status": "ok",
+   "tokens": 15169,
+   "tokens_by_model": {
+    "openai/gpt-oss-20b": {
+     "in": 7887,
+     "out": 1612
+    },
+    "openai/gpt-oss-120b": {
+     "in": 4127,
+     "out": 1543
+    }
+   },
+   "total_s": 67.5,
+   "wait_s": 59.8,
+   "work_s": 7.7,
+   "cost_at_most_usd": 0.00262,
+   "no_detail_record": false,
+   "cost_old_stored_usd": 0.003371,
+   "tokens_by_model_rebuilt_from_calls": false,
+   "recorded_queue_wait_s": 113.6,
+   "steps": {
+    "planner": 1181,
+    "assistants": 7908,
+    "writer": 5670
+   },
+   "llm_calls": 8,
+   "retries": 0,
+   "llm_errors": 0,
+   "meets_target": true
+  }
+ ],
+ "cost_of_measuring_total": {
+  "in": 369327,
+  "out": 84867,
+  "usd_list_price": 0.63
+ }
+}
