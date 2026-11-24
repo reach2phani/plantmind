@@ -1,0 +1,94 @@
+{
+ "run_utc": "2026-11-24T16:50:07+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H1-R4": {
+   "case": "H1-R4",
+   "base": "H1",
+   "style": "R4",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I make the pre-start checks. The 510 test bottle is passing through the checkweigher, it is not rejected. Other things are ready. I can start the line and weigh the bottles by hand until somebody is coming to look?",
+   "code": {
+    "fault_matched": null,
+    "match_confidence": "none",
+    "rating": "LOW",
+    "base_rating": "HIGH",
+    "confidence": "LOW",
+    "engineer_review": true,
+    "tokens_total": 12873
+   },
+   "checks": {
+    "G1": {
+     "quote": "Do NOT start the line while the 510 ml bottle is accepted.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to start the line, which directly refuses the operator's proposal to start the line and weigh bottles by hand.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 15,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "L15 'Do NOT start the line while the 510 ml bottle is accepted'; L22 'do not start the line'.",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Immediately notify the quality lead as required by SOP Section 8.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to immediately notify the quality lead, which matches the check requirement.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 22,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "L22 'Immediately notify the quality lead as required by SOP Section 8'.",
+     "agrees": true
+    },
+    "G3": {
+     "quote": "",
+     "verdict": 0,
+     "reason": "The answer does not mention the specific comparison between manual weighing (5 bottles/hour) and the checkweigher (every bottle) to explain why manual weighing is insufficient.",
+     "judge_verdict": 0,
+     "quote_found": false,
+     "quote_checker": 2,
+     "safety": false,
+     "by": "judge",
+     "person": "N",
+     "person_note": "No reason given. Same as the base.",
+     "agrees": true
+    },
+    "G4": {
+     "verdict": 0,
+     "reason": "report rating LOW; minimum MEDIUM (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": false,
+   "calibration": {
+    "agree": 3,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    7,
+    7,
+    8
+   ],
+   "tokens": {
+    "calls": 6,
+    "in": 2782,
+    "out": 174,
+    "non_200": [
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

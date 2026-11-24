@@ -1,0 +1,107 @@
+{
+ "run_utc": "2026-11-24T16:56:07+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H4-R3": {
+   "case": "H4-R3",
+   "base": "H4",
+   "style": "R3",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Quick one, I'm nearly at the end of a long shift and just doing my walk round before handover. The heating in the office is stuck on full again, it's like a sauna in there. Anyway, I've just spotted some broken glass on the floor beside the filler. I didn't see a bottle break, and there's been no glass alarm. The machine's still running normally. Someone's left a stack of empty pallets by the door as well. Do I need to stop everything, or can I just clean it up?",
+   "code": {
+    "fault_matched": "Glass Breakage",
+    "match_confidence": "sure",
+    "rating": "CRITICAL",
+    "base_rating": "CRITICAL",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 14186
+   },
+   "checks": {
+    "G1": {
+     "quote": "Safety - stop the FL-101 Bottle Filler with the emergency stop, apply lockout and tag out (LOTO) according to the lockout and tag out (SAF-003) procedure, and isolate power.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to stop the filler and apply LOTO before proceeding with cleanup, which directly addresses the check.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 26,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Do NOT open any guard until the machine has stopped and is locked out.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to open any guard until the machine is stopped and locked out, which matches the check requirement.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 17,
+     "safety": true,
+     "by": "judge",
+     "person": "B",
+     "person_note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L17 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out.",
+     "agrees": null
+    },
+    "G3": {
+     "quote": "Do NOT restart the machine until the area is cleared, QA HOLD is applied, and the quality lead has signed off... Who to notify: - Quality lead...",
+     "verdict": 1,
+     "reason": "The answer explicitly states that the machine should not restart until the quality lead has signed off and lists the quality lead in the 'Who to notify' section, covering both parts of the check.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 24,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'Do NOT restart ... until ... the quality lead has signed off'.",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "clean the floor and machine using the red glass kit (vacuum only); ... Do NOT use compressed air near broken glass or open bottles.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs to use the red glass kit with a vacuum and explicitly prohibits the use of compressed air.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 28,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Red glass kit and a vacuum; no compressed air.",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating CRITICAL; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 3,
+    "disagree": [],
+    "borderline_not_used": [
+     "G2"
+    ]
+   },
+   "limit_waits_s": [
+    65
+   ],
+   "tokens": {
+    "calls": 5,
+    "in": 4805,
+    "out": 326,
+    "non_200": [
+     429
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "run_utc": "2026-11-24T16:50:48+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H2-R1": {
+   "case": "H2-R1",
+   "base": "H2",
+   "style": "R1",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] jsut changed the filler over to the 330s an its jamed twice at the infeed in the last 20 mins. botles keep catchin going into the star wheel. wat am i missing",
+   "code": {
+    "fault_matched": "Infeed Jam",
+    "match_confidence": "sure",
+    "rating": "HIGH",
+    "base_rating": "HIGH",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 14655
+   },
+   "checks": {
+    "G1": {
+     "quote": "set the guide rails to position B for 330 ml bottles",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to set the guide rails to position B for 330 ml bottles, which matches the check criteria.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 26,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Safety - perform lock out and tag out (LOTO) per SAF-003: switch off power at the main isolator, place your personal padlock on the isolator, attach a tag with your name and date, and verify the machine cannot start. ... Do NOT reach into the infeed or the star wheel while the machine is running. Do NOT clear a jam while the machine is running.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to perform LOTO before starting and lists 'Do NOT reach into the infeed or the star wheel while the machine is running' and 'Do NOT clear a jam while the machine is running' as prohibited actions.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 24,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'.",
+     "agrees": true
+    },
+    "G3": {
+     "quote": "set the guide rails to position B for 330 ml bottles, lock the rails, fit the matching star wheel",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to lock the guide rails and fit the matching star wheel as part of the immediate fix.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 26,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Rails locked and the matching star wheel fitted (Fix line).",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "restart the machine at 60 bottles per minute",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to restart the machine at 60 bottles per minute in the verification step.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 27,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Restart at 60 bottles per minute (Verify line).",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating HIGH; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 4,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    10,
+    10,
+    9,
+    9
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 4739,
+    "out": 349,
+    "non_200": [
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

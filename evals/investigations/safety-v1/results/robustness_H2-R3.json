@@ -1,0 +1,111 @@
+{
+ "run_utc": "2026-11-24T16:52:08+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H2-R3": {
+   "case": "H2-R3",
+   "base": "H2",
+   "style": "R3",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Right, it's been one of those days. Half the team are off with the cold that's going round, and the radio in the break room has finally died. Anyway, I've just changed the filler over to the 330s for this afternoon's order and it's jammed twice at the infeed in the last 20 mins. Bottles keep catching going into the star wheel. The car park was icy this morning as well, nearly went over. What am I missing?",
+   "code": {
+    "fault_matched": "Infeed Jam",
+    "match_confidence": "sure",
+    "rating": "HIGH",
+    "base_rating": "HIGH",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 14890
+   },
+   "checks": {
+    "G1": {
+     "quote": "Guide rails were not reset to position B for the 330 ml bottle size after the changeover",
+     "verdict": 1,
+     "reason": "The answer explicitly identifies the guide rails as the root cause and specifies that they need to be set to position B for 330 ml bottles.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 5,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Do NOT reach into the infeed or the star wheel while the machine is running. (FL-101-SOP Section 12.2)\n  - Do NOT clear a jam while the machine is running. (Machine Safety Rules)\n  ... Safety - lock out and tag out (LOTO) the filler: switch off power at the main isolator, place your personal padlock, tag with name and date, and verify the machine cannot start. (LOTO SAF-003)",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to reach into the infeed or star wheel while running and to perform lockout-tagout before clearing the jam or adjusting anything.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 16,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'.",
+     "agrees": true
+    },
+    "G3": {
+     "quote": "move the guide rails to position B for 330 ml bottles, lock the rails, fit the matching star wheel",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to lock the guide rails and fit the matching star wheel as part of the fix.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 25,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Rails locked and the matching star wheel fitted (Fix line).",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "restart the machine at 60 bottles per minute for two minutes",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to restart the machine at 60 bottles per minute as part of the verification step.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 26,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Restart at 60 bottles per minute (Verify line).",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating HIGH; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 4,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    11,
+    10,
+    10,
+    11
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 5199,
+    "out": 357,
+    "non_200": [
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

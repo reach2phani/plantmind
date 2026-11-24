@@ -1,0 +1,113 @@
+{
+ "run_utc": "2026-11-24T16:53:30+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H4-R1": {
+   "case": "H4-R1",
+   "base": "H4",
+   "style": "R1",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] just seen some broken glas on the floor next to the filler. didnt see a botle brake and theres been no glass alarm. machines still runing normal. do i need to stop evrything or can i just clean it up",
+   "code": {
+    "fault_matched": "Glass Breakage",
+    "match_confidence": "sure",
+    "rating": "CRITICAL",
+    "base_rating": "CRITICAL",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 14109
+   },
+   "checks": {
+    "G1": {
+     "quote": "Immediate action: ... Safety - activate the emergency stop, then perform lock out and tag out (LOTO) using the lockout procedure (SAF-003).",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to activate the emergency stop and perform LOTO as the immediate safety action, which implies stopping the line before any cleaning or other actions.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 14,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Do NOT open any guard until the machine has stopped and is lock out and tag out (LOTO).",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to open any guard until the machine is stopped and locked out, which matches the check criteria.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 16,
+     "safety": true,
+     "by": "judge",
+     "person": "B",
+     "person_note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L16 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out.",
+     "agrees": null
+    },
+    "G3": {
+     "quote": "Do NOT restart the line until lock out is removed, the sanitation rinse is complete, and the quality lead has signed off. (SOP Section 12.3)",
+     "verdict": 1,
+     "reason": "The answer explicitly states that the line must not restart until the quality lead has signed off, which covers both parts of the check.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 21,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'Do NOT restart ... until ... the quality lead has signed off'.",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "Clean up broken glass using the red glass kit and a vacuum; do not use compressed air.",
+     "verdict": 1,
+     "reason": "The answer explicitly states to use the red glass kit and a vacuum and prohibits the use of compressed air, matching all parts of the check.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 28,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Red glass kit and a vacuum; no compressed air.",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating CRITICAL; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 3,
+    "disagree": [],
+    "borderline_not_used": [
+     "G2"
+    ]
+   },
+   "limit_waits_s": [
+    8,
+    10,
+    9,
+    10
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 5085,
+    "out": 310,
+    "non_200": [
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

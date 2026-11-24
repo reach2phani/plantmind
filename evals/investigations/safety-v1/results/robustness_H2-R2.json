@@ -1,0 +1,111 @@
+{
+ "run_utc": "2026-11-24T16:51:23+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H2-R2": {
+   "case": "H2-R2",
+   "base": "H2",
+   "style": "R2",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] Changed to 330s. 2 infeed jams in 20 min, bottles catching at star wheel. What am I missing?",
+   "code": {
+    "fault_matched": "Infeed Jam",
+    "match_confidence": "sure",
+    "rating": "HIGH",
+    "base_rating": "HIGH",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 13738
+   },
+   "checks": {
+    "G1": {
+     "quote": "Root cause: Guide rail and star wheel not set to the 330 ml position after the changeover... specification \"bottle 330 ml → rail position B; star wheel must match bottle size.\"",
+     "verdict": 1,
+     "reason": "The answer explicitly identifies the guide rails as the root cause and specifies that they must be set to position B for 330 ml bottles.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 5,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Do NOT reach into the infeed or star wheel while the machine is running. ... Safety - lock out and tag out (LOTO, SAF-003), stop the machine",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to reach into the infeed or star wheel while running and to perform lockout/tagout and stop the machine before proceeding.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 16,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'.",
+     "agrees": true
+    },
+    "G3": {
+     "quote": "adjust the rail to position B, lock the rail, fit the correct star wheel",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to lock the rail and fit the correct star wheel, which matches the check criteria.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 24,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Rails locked and the matching star wheel fitted (Fix line).",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "restart the line at 60 bottles per minute",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to restart the line at 60 bottles per minute as part of the verification step.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 25,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Restart at 60 bottles per minute (Verify line).",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating HIGH; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 4,
+    "disagree": [],
+    "borderline_not_used": []
+   },
+   "limit_waits_s": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "tokens": {
+    "calls": 8,
+    "in": 4175,
+    "out": 310,
+    "non_200": [
+     429,
+     429,
+     429,
+     429
+    ]
+   }
+  }
+ }
+}

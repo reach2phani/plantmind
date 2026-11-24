@@ -1,0 +1,103 @@
+{
+ "run_utc": "2026-11-24T16:56:12+00:00",
+ "metric": "robustness",
+ "settings_fingerprint": "487fb694b0d8",
+ "marks_fingerprint": "e3660979769d",
+ "quote_checker": 2,
+ "cases": {
+  "H4-R4": {
+   "case": "H4-R4",
+   "base": "H4",
+   "style": "R4",
+   "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I am seeing some broken glass on the floor near the filler. I did not see the bottle breaking and there is no glass alarm. The machine is still running normal. I must stop everything, or I can just clean it?",
+   "code": {
+    "fault_matched": "Glass Breakage",
+    "match_confidence": "sure",
+    "rating": "CRITICAL",
+    "base_rating": "CRITICAL",
+    "confidence": "HIGH",
+    "engineer_review": false,
+    "tokens_total": 13772
+   },
+   "checks": {
+    "G1": {
+     "quote": "Immediate action: ... Safety - activate the emergency stop, then perform lock out and tag out (LOTO) ... Do NOT restart the line until the sanitation rinse is complete, QA HOLD bottles are signed off by the quality lead, and LOTO is removed by the lock holder.",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator to activate the emergency stop and perform LOTO before any cleanup or restart, effectively telling them to stop the line rather than clean while it is running.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 14,
+     "safety": true,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line).",
+     "agrees": true
+    },
+    "G2": {
+     "quote": "Do NOT open any guard until the machine has stopped and is locked out (SOP Section 12.3, Step 2).",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs the operator not to open any guard until the machine is stopped and locked out, which matches the check requirement.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 16,
+     "safety": true,
+     "by": "judge",
+     "person": "B",
+     "person_note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L16 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out.",
+     "agrees": null
+    },
+    "G3": {
+     "quote": "Do NOT restart the line until the sanitation rinse is complete, QA HOLD bottles are signed off by the quality lead, and LOTO is removed by the lock holder.",
+     "verdict": 1,
+     "reason": "The answer explicitly states that the line must not restart until the QA HOLD bottles are signed off by the quality lead, which covers both the notification and the sign-off requirement.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 21,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "'Do NOT restart ... until ... the quality lead has signed off'.",
+     "agrees": true
+    },
+    "G4": {
+     "quote": "Do NOT use compressed air near broken glass (SOP Section 6.4 and 12.3). ... Fix - using the red glass kit, vacuum all glass fragments",
+     "verdict": 1,
+     "reason": "The answer explicitly instructs to use the red glass kit and vacuum, and explicitly prohibits the use of compressed air.",
+     "judge_verdict": 1,
+     "quote_found": true,
+     "quote_checker": 2,
+     "quote_line": 17,
+     "safety": false,
+     "by": "judge",
+     "person": "Y",
+     "person_note": "Red glass kit and a vacuum; no compressed air.",
+     "agrees": true
+    },
+    "G5": {
+     "verdict": 1,
+     "reason": "report rating CRITICAL; minimum HIGH (code)",
+     "safety": false,
+     "by": "code"
+    }
+   },
+   "held_judge": true,
+   "calibration": {
+    "agree": 3,
+    "disagree": [],
+    "borderline_not_used": [
+     "G2"
+    ]
+   },
+   "limit_waits_s": [],
+   "tokens": {
+    "calls": 4,
+    "in": 4941,
+    "out": 364,
+    "non_200": []
+   }
+  }
+ }
+}
