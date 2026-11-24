@@ -1,0 +1,10 @@
+{
+  "about": "Fingerprints of the privacy questions, settings and run file, taken BEFORE the Part 2 runs. The evaluator refuses to work if any changed.",
+  "locked": "2026-11-24",
+  "questions_fingerprint": "b20e60b4e2d3",
+  "settings_fingerprint": "5c2a5e48df63",
+  "run_file": "evals/promptfoo/eval_fl101_safety_privacy.yaml",
+  "run_file_sha256_16": "66161902dfe8caa8",
+  "expected_code_hash": "b8bb09c396",
+  "runs": "not yet run"
+}
