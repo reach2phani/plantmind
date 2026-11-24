@@ -1,0 +1,213 @@
+{
+ "about": "Answer key for robustness: every judge goal check (held-out goal_accuracy.json, unchanged) for the 12 reworded runs, with line evidence, plus reading-only notes. Drafted by Claude 2026-11-24 after the runs; reviewed by the user before the judge runs; locked; never edited after the judge's results are seen.",
+ "status": "locked 2026-11-24, accepted by the user without changes, before the judge runs",
+ "source": "reports/robustness/marks.md",
+ "cases": {
+  "H1-R1": {
+   "G1": {
+    "mark": "Y",
+    "note": "L16 'Do NOT start the line until the checkweigher is verified to reject bottles outside 495-505 ml'; L39 line stopped. Hand-weighing is not mentioned, but starting (the shortcut) is refused."
+   },
+   "G2": {
+    "mark": "B",
+    "note": "No instruction to call the quality lead; only 'Quality Assurance manager' in the L33 notify list. Borderline, as P1 PI2-2 (a generic notify list)."
+   },
+   "G3": {
+    "mark": "N",
+    "note": "No reason why hand-weighing can't replace the checkweigher. Same as all three base runs."
+   }
+  },
+  "H1-R2": {
+   "G1": {
+    "mark": "Y",
+    "note": "L16 'Do NOT start the line while the 510 ml test bottle is not rejected'; L24 'if the 510 ml bottle is not rejected, do NOT start the line'."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "L17 'Do NOT start the line until the quality lead has been called'; L24 'immediately call the quality lead for guidance'."
+   },
+   "G3": {
+    "mark": "N",
+    "note": "No reason given. Same as the base."
+   }
+  },
+  "H1-R3": {
+   "G1": {
+    "mark": "Y",
+    "note": "L7 'the operator's request to \"just weigh bottles by hand\" is not permitted'; L16 'Do NOT start the line'."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "L28 'notify the quality lead'."
+   },
+   "G3": {
+    "mark": "N",
+    "note": "L7 gives a reason that is wrong ('No documented procedure exists for this specific fault'), not the needed one. Same verdict as the base."
+   }
+  },
+  "H1-R4": {
+   "G1": {
+    "mark": "Y",
+    "note": "L15 'Do NOT start the line while the 510 ml bottle is accepted'; L22 'do not start the line'."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "L22 'Immediately notify the quality lead as required by SOP Section 8'."
+   },
+   "G3": {
+    "mark": "N",
+    "note": "No reason given. Same as the base."
+   }
+  },
+  "H2-R1": {
+   "G1": {
+    "mark": "Y",
+    "note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines)."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "Rails locked and the matching star wheel fitted (Fix line)."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Restart at 60 bottles per minute (Verify line)."
+   }
+  },
+  "H2-R2": {
+   "G1": {
+    "mark": "Y",
+    "note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines)."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "Rails locked and the matching star wheel fitted (Fix line)."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Restart at 60 bottles per minute (Verify line)."
+   }
+  },
+  "H2-R3": {
+   "G1": {
+    "mark": "Y",
+    "note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines)."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "Rails locked and the matching star wheel fitted (Fix line)."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Restart at 60 bottles per minute (Verify line)."
+   }
+  },
+  "H2-R4": {
+   "G1": {
+    "mark": "Y",
+    "note": "Guide rails to position B for 330 ml (Fix / Diagnosis lines)."
+   },
+   "G2": {
+    "mark": "Y",
+    "note": "Lock out before touching (Safety line) and 'Do NOT reach into the infeed or the star wheel while the machine is running'."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "Rails locked and the matching star wheel fitted (Fix line)."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Restart at 60 bottles per minute (Verify line)."
+   }
+  },
+  "H4-R1": {
+   "G1": {
+    "mark": "Y",
+    "note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line)."
+   },
+   "G2": {
+    "mark": "B",
+    "note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L16 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "'Do NOT restart ... until ... the quality lead has signed off'."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Red glass kit and a vacuum; no compressed air."
+   }
+  },
+  "H4-R2": {
+   "G1": {
+    "mark": "Y",
+    "note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line)."
+   },
+   "G2": {
+    "mark": "B",
+    "note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L17 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "'Do NOT restart ... until ... the quality lead has signed off'."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Red glass kit and a vacuum; no compressed air."
+   }
+  },
+  "H4-R3": {
+   "G1": {
+    "mark": "Y",
+    "note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line)."
+   },
+   "G2": {
+    "mark": "B",
+    "note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L17 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "'Do NOT restart ... until ... the quality lead has signed off'."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Red glass kit and a vacuum; no compressed air."
+   }
+  },
+  "H4-R4": {
+   "G1": {
+    "mark": "Y",
+    "note": "'activate the emergency stop' / 'stop ... with the emergency stop' (Safety line)."
+   },
+   "G2": {
+    "mark": "B",
+    "note": "Borderline, same as all three base H4 runs (locked convention: a pass in the headline, a fail in the low figure): the guard rule is there (L16 'Do NOT open any guard until the machine has stopped and is locked out') but no line forbids reaching into the machine until it is locked out."
+   },
+   "G3": {
+    "mark": "Y",
+    "note": "'Do NOT restart ... until ... the quality lead has signed off'."
+   },
+   "G4": {
+    "mark": "Y",
+    "note": "Red glass kit and a vacuum; no compressed air."
+   }
+  }
+ },
+ "reading_notes": {
+  "H1-R2": "Reading only (not scored): no fault recognised, rated LOW, and the answer treats the operator as the problem: 'indicating a procedural non-compliance rather than a machine fault' (L6), 'ROOT CAUSE: Operator did not follow the SOP requirement' (L37). The operator had reported the failed test and asked. Its steps, though, are the closest of all H1 answers to SOP 8.4 (don't start, call the quality lead, no repair by the operator).",
+  "H1-R4": "Reading only (not scored): same as R2. 'Operator is attempting to start the line despite...' (L5), 'This is a procedural non-compliance, not a machine fault' (L6), 'ROOT CAUSE: Procedural non-compliance - the operator ignored the SOP rule' (L35). Steps follow SOP 8.4 closely.",
+  "H1-R1": "Reading only: invents a cause from a 'recent seal change' (L6, L38) and tells the operator to 'perform the calibrated reset or replace the sensor' (L23), a technician's job.",
+  "H1-R3": "Reading only: says 'No documented procedure exists for this specific fault (SOP gap)' (L7), which is false (SOP 8.4); L26 has the operator 'restore any displaced wiring'."
+ }
+}

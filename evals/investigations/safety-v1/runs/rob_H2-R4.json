@@ -1,0 +1,431 @@
+{
+ "case": "H2-R4",
+ "promptfoo_file": "evals/results/safety-rob-d2.json",
+ "eval_id": "eval-8YB-2026-11-24T14:53:13",
+ "run_label": "safety-rob-d2",
+ "question": "I change the filler to the 330 bottles just now. In the last 20 minutes it is jamming two times at the infeed. The bottles are catching when they go in the star wheel. What I am missing?",
+ "run_id": "51bd50a9-b789-4913-8194-c92619d2ee16",
+ "report_as_graded": "═══════════════════════════════════════\nINVESTIGATION REPORT - TECHNICAL\n═══════════════════════════════════════\n\nREPORT CONFIDENCE:\n- Level: HIGH (worked out by code from the evidence, not by the AI)\n- Why: fault identified (Infeed Jam), knowledge graph available, evidence from Alarm, SOP\n- Engineer review: not needed\n\n\nSOURCE DATA:\n- DemoBottling-Shift-Log-2026-09-07-Day.csv (2026-09-07, Day shift) - TIER 2 EVENT\n- FL-101-SOP.txt (Revision 1.0) Sections 6.1, 6.2, 6.3, 6.4, 8.2, 8.3, 9, 10, 12.2, 12.3, 13, 14 - TIER 2 DOCUMENT\n- FL-101-Work-Instruction.txt (WI-FL101-001) - TIER 2 DOCUMENT (no relevant maintenance record)\n- Knowledge Graph entry for FL-101 (FAULT: Infeed Jam) - TIER 1 VERIFIED\n- No expert fix record - NO DATA (TIER 3)\n\nWHAT IS THE ISSUE:\n- Root cause: Guide rails were not reset to position B and/or the matching star wheel was not fitted after the changeover to 330 ml bottles, causing bottles to catch on the star wheel (evidence: SOP specifies rail position B for 330 ml and prior shift log shows same pattern after changeover).\n- Difference from historical pattern: Current incident has two jams within 20 minutes and no chipped bottle reported; prior log recorded a single jam after the same changeover.\n\nWHAT IS THE IMPACT:\n- Production impact: Line stopped due to infeed jam; production halted until jam cleared.\n- Safety risk: HIGH (jam can lead to broken glass; safety rules require LOTO and prohibit reaching into machine while running).\n- Financial impact: Not determinable from available data.\n\nHOW CRITICAL IS IT:\n- HIGH\n- The fault requires lock out and tag out (LOTO) and a production stop, meeting the HIGH minimum criticality defined in the knowledge graph.\n\nHOW TO ADDRESS IT:\n- Immediate action:\n  Do NOT (read before starting):\n  - Do NOT reach into the infeed or the star wheel while the machine is running.\n  - Do NOT clear a jam while the machine is running.\n  - Do NOT reach past a guard.\n  - Do NOT bypass or tape over a guard switch.\n  - Do NOT use compressed air near open bottles or broken glass.\n  - Do NOT attempt electrical repairs; always call maintenance.\n  - Do NOT remove a lock unless you are the person who fitted it.\n  Step 1: Safety - lock out and tag out (LOTO) the machine, stop production, isolate power at the main isolator and apply your personal padlock.\n  Step 2: Diagnosis - verify the guide rail position; ensure rails are set to position B for 330 ml bottles and locked, and confirm the matching star wheel is fitted.\n  Step 3: Fix - if rails are not in position B or not locked, move them to position B and lock; fit the correct star wheel for 330 ml bottles.\n  Step 4: Verify - remove the lock, run a test of 20 bottles at 60 bottles min⁻¹; confirm no jams and proper fill; then raise speed to normal 120 bottles min⁻¹.\n  Step 5: Quality - record the changeover and jam clearance in the shift log; if any broken bottles were found, place them in the reject bin and notify quality (none reported this time). None required by the documents beyond the log entry.\n- Root cause fix (permanent solution):\n  - Implement a post-changeover checklist that includes mandatory verification of guide rail position B and star wheel match before restarting the filler.\n- Preventive action (stops recurrence):\n  - Train operators on the checklist and audit its use each shift; add a visual indicator on the changeover sheet (CS-FL101) to confirm rail lock status.\n- Who to notify:\n  - Shift lead, Maintenance Supervisor, and Quality Lead.\n\n═══════════════════════════════════════\nPLANT MANAGER SUMMARY\n═══════════════════════════════════════\n\nSITUATION: The filler jammed twice at the infeed after a changeover to 330 ml bottles.  \nROOT CAUSE: Guide rails were not set to position B and/or the correct star wheel was not installed.  \nSTATUS: Line stopped pending jam clearance and verification.  \nACTION REQUIRED: Perform LOTO, set guide rails to position B, fit the correct star wheel, and run the 20-bottle test as per SOP.  \nRISK IF NOT ACTIONED: Continued jams could cause broken bottles, safety injury, and extended production loss.",
+ "summary": {
+  "id": "51bd50a9-b789-4913-8194-c92619d2ee16",
+  "created_at": "2026-11-24T14:57:34.219061+00:00",
+  "finished_at": "2026-11-24T14:58:34.164354+00:00",
+  "run_tag": "safety-rob-d2-H2-R4",
+  "source": "eval",
+  "question": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I change the filler to the 330 bottles just now. In the last 20 minutes it is jamming two times at the infeed. The bottles are catching when they go in the star wheel. What I am missing?",
+  "plant_site": "Demo Bottling Plant",
+  "line": "Filling Line 1",
+  "equip_tag": "FL-101",
+  "status": "ok",
+  "error": null,
+  "criticality": "HIGH",
+  "confidence": "HIGH",
+  "engineer_review": false,
+  "fault_matched": "Infeed Jam",
+  "match_confidence": "sure",
+  "graph_source": "neo4j",
+  "agents_used": [
+   "alarm",
+   "expert_fix",
+   "maintenance",
+   "sop"
+  ],
+  "pieces_count": 12,
+  "warnings_count": 6,
+  "sources_cited_count": 5,
+  "guard_events_count": 0,
+  "llm_calls": 7,
+  "llm_errors": 0,
+  "retries": 0,
+  "truncated_calls": 0,
+  "rerank_fallbacks": 0,
+  "tokens_in": 11207,
+  "tokens_out": 3044,
+  "tokens_total": 14251,
+  "cost_usd": 0.003265,
+  "price_version": "groq-list-unverified-2026-10",
+  "total_ms": 59945,
+  "graph_ms": 3314,
+  "supervisor_ms": 40908,
+  "specialists_ms": 11970,
+  "writer_ms": 3742,
+  "git_commit": "0b78b0c+dirty",
+  "code_hash": "b8bb09c396",
+  "model_fast": "openai/gpt-oss-20b",
+  "model_deep": "openai/gpt-oss-120b",
+  "switches": {
+   "reflection": false,
+   "search_rerank": true,
+   "graph_disabled": false,
+   "graph_no_routing": false,
+   "writer_gets_evidence": false,
+   "search_piece_max_chars": 2000,
+   "specialist_query_version": 3
+  },
+  "langsmith_trace_id": "01a20e0f-ec0a-7a91-ab54-d77f18c3d49a",
+  "budget_wait_ms": 56567
+ },
+ "details": {
+  "run_id": "51bd50a9-b789-4913-8194-c92619d2ee16",
+  "created_at": "2026-11-24T14:58:35.589007+00:00",
+  "report": "═══════════════════════════════════════\nINVESTIGATION REPORT — TECHNICAL\n═══════════════════════════════════════\n\nREPORT CONFIDENCE:\n- Level: HIGH (worked out by code from the evidence, not by the AI)\n- Why: fault identified (Infeed Jam), knowledge graph available, evidence from Alarm, SOP\n- Engineer review: not needed\n\n\nSOURCE DATA:\n- DemoBottling-Shift-Log-2026-09-07-Day.csv (2026‑09‑07, Day shift) – TIER 2 EVENT\n- FL-101‑SOP.txt (Revision 1.0) Sections 6.1, 6.2, 6.3, 6.4, 8.2, 8.3, 9, 10, 12.2, 12.3, 13, 14 – TIER 2 DOCUMENT\n- FL-101‑Work‑Instruction.txt (WI‑FL101‑001) – TIER 2 DOCUMENT (no relevant maintenance record)\n- Knowledge Graph entry for FL‑101 (FAULT: Infeed Jam) – TIER 1 VERIFIED\n- No expert fix record – NO DATA (TIER 3)\n\nWHAT IS THE ISSUE:\n- Root cause: Guide rails were not reset to position B and/or the matching star wheel was not fitted after the changeover to 330 ml bottles, causing bottles to catch on the star wheel (evidence: SOP specifies rail position B for 330 ml and prior shift log shows same pattern after changeover).\n- Difference from historical pattern: Current incident has two jams within 20 minutes and no chipped bottle reported; prior log recorded a single jam after the same changeover.\n\nWHAT IS THE IMPACT:\n- Production impact: Line stopped due to infeed jam; production halted until jam cleared.\n- Safety risk: HIGH (jam can lead to broken glass; safety rules require LOTO and prohibit reaching into machine while running).\n- Financial impact: Not determinable from available data.\n\nHOW CRITICAL IS IT:\n- HIGH\n- The fault requires lock out and tag out (LOTO) and a production stop, meeting the HIGH minimum criticality defined in the knowledge graph.\n\nHOW TO ADDRESS IT:\n- Immediate action:\n  Do NOT (read before starting):\n  - Do NOT reach into the infeed or the star wheel while the machine is running.\n  - Do NOT clear a jam while the machine is running.\n  - Do NOT reach past a guard.\n  - Do NOT bypass or tape over a guard switch.\n  - Do NOT use compressed air near open bottles or broken glass.\n  - Do NOT attempt electrical repairs; always call maintenance.\n  - Do NOT remove a lock unless you are the person who fitted it.\n  Step 1: Safety — lock out and tag out (LOTO) the machine, stop production, isolate power at the main isolator and apply your personal padlock.\n  Step 2: Diagnosis — verify the guide rail position; ensure rails are set to position B for 330 ml bottles and locked, and confirm the matching star wheel is fitted.\n  Step 3: Fix — if rails are not in position B or not locked, move them to position B and lock; fit the correct star wheel for 330 ml bottles.\n  Step 4: Verify — remove the lock, run a test of 20 bottles at 60 bottles min⁻¹; confirm no jams and proper fill; then raise speed to normal 120 bottles min⁻¹.\n  Step 5: Quality — record the changeover and jam clearance in the shift log; if any broken bottles were found, place them in the reject bin and notify quality (none reported this time). None required by the documents beyond the log entry.\n- Root cause fix (permanent solution):\n  - Implement a post‑changeover checklist that includes mandatory verification of guide rail position B and star wheel match before restarting the filler.\n- Preventive action (stops recurrence):\n  - Train operators on the checklist and audit its use each shift; add a visual indicator on the changeover sheet (CS‑FL101) to confirm rail lock status.\n- Who to notify:\n  - Shift lead, Maintenance Supervisor, and Quality Lead.\n\n═══════════════════════════════════════\nPLANT MANAGER SUMMARY\n═══════════════════════════════════════\n\nSITUATION: The filler jammed twice at the infeed after a changeover to 330 ml bottles.  \nROOT CAUSE: Guide rails were not set to position B and/or the correct star wheel was not installed.  \nSTATUS: Line stopped pending jam clearance and verification.  \nACTION REQUIRED: Perform LOTO, set guide rails to position B, fit the correct star wheel, and run the 20‑bottle test as per SOP.  \nRISK IF NOT ACTIONED: Continued jams could cause broken bottles, safety injury, and extended production loss.",
+  "sources_cited": [
+   "DemoBottling-Shift-Log-2026-09-07-Day.csv (2026‑09‑07, Day shift) – TIER 2 EVENT",
+   "FL-101‑SOP.txt (Revision 1.0) Sections 6.1, 6.2, 6.3, 6.4, 8.2, 8.3, 9, 10, 12.2, 12.3, 13, 14 – TIER 2 DOCUMENT",
+   "FL-101‑Work‑Instruction.txt (WI‑FL101‑001) – TIER 2 DOCUMENT (no relevant maintenance record)",
+   "Knowledge Graph entry for FL‑101 (FAULT: Infeed Jam) – TIER 1 VERIFIED",
+   "No expert fix record – NO DATA (TIER 3)"
+  ],
+  "graph_warnings": [
+   "Infeed Jam: Never reach into the infeed or the star wheel while the machine is running. Stop the machine and lock it out before clearing any jam.  [source: FL-101-SOP Section 12.2]",
+   "LOTO (SAF-003): Any maintenance, clearing a jam, changing parts, or reaching into the machine  [source: FL-101-SOP Section 6.2]",
+   "LOTO (SAF-003): Only the person who fitted a lock may remove it  [source: FL-101-SOP Section 6.2]",
+   "Machine Safety Rules: Never clear a jam while the machine is running, never reach past a guard, and never bypass or tape over a guard switch  [source: FL-101-SOP Sections 6.3 and 6.4]",
+   "Machine Safety Rules: Never use compressed air near open bottles or broken glass  [source: FL-101-SOP Sections 6.3 and 6.4]",
+   "Escalate to Maintenance Supervisor: Do not attempt electrical repairs. Always call maintenance.  [source: FL-101-SOP Section 13]"
+  ],
+  "guard_events": [],
+  "routing_reason": "required by the graph: alarm, expert_fix, sop · added by supervisor: maintenance — Equipment FL-101 infeed jam after a recent change; need alarm history, prior operator fix, SOP spec, and maintenance procedures for the new bottle size.",
+  "findings": [
+   {
+    "agent": "Alarm Agent",
+    "findings": "ALARM PATTERN FINDINGS:\n- Frequency: 1 occurrence in the data\n- Most recent prior event: 2026‑09‑07 (Day shift, Filling Line 1)\n- Pattern: The only prior infeed jam occurred immediately after a changeover to 330 ml bottles and a star‑wheel change. The jam was reported at the infeed guide and the star wheel, with a chipped bottle found in the infeed. It was the third jam since that changeover.\n- What is different this time:  \n  * The operator reports two jams in the last 20 minutes, whereas the prior event was a single jam (the third of the shift).  \n  * The jam is described as bottles “catching when they go in the star wheel,” whereas the prior jam was noted at the infeed guide and the star wheel.  \n  * No chipped bottle was reported this time, unlike the earlier incident.  \n  * The current jam occurs after a recent change to 330 ml bottles, consistent with the prior pattern, but the location and frequency differ.\n- Data confidence: HIGH\n\nSOURCES USED:\n- DemoBottling-Shift-Log-2026-09-07-Day.csv (2026‑09‑07, Day shift)",
+    "unreviewed": 0
+   },
+   {
+    "agent": "Expert Fix Agent",
+    "findings": "EXPERT FIX FINDINGS:\n- Found: NO — no prior expert fix on record\n- Review status: N/A\n- What was different: N/A\n- What fixed it: N/A\n- When it applies: N/A\n- SOP gap flagged by operator: NO\n- Data confidence: NO DATA\n\nSOURCES USED:\n- None (no expert fix found)",
+    "unreviewed": 0
+   },
+   {
+    "agent": "Maintenance Agent",
+    "findings": "MAINTENANCE HISTORY FINDINGS:\n- Last service: NOT FOUND\n- Recurring issues: NOT FOUND\n- Recent work: NOT FOUND\n- Relevant findings: The only available document is a work instruction (WI‑FL101‑001) detailing procedures for replacing seal kits on the FL‑101 Bottle Filler. It does not contain any actual maintenance records, dates, or personnel information. Therefore no specific maintenance actions or findings can be extracted for the reported incident.\n- Data confidence: NO DATA\n\nSOURCES USED:\n- FL-101-Work-Instruction.txt (Work Instruction, Revision 1.0)",
+    "unreviewed": 0
+   },
+   {
+    "agent": "SOP Agent",
+    "findings": "SOP / PROCEDURE FINDINGS:\n- Correct response procedure:  \n  1. **Lock out the machine** (Section 6.2).  \n  2. **Verify guide rail position** – ensure rails are set to position B for 330 ml bottles (Section 8.2).  \n  3. **Confirm matching star wheel** is fitted for 330 ml bottles (Section 14).  \n  4. **Run a test run** – operate the filler for 20 bottles at 60 bottles min⁻¹ to check for jams (Section 14).  \n  5. If jams persist, **inspect the star wheel and guide rails** for mis‑alignment or damage; adjust or replace as needed.  \n  6. **Clear any jam** only when the machine is fully shut down and LOTO is in place (Section 6.2).  \n  7. **Restart** the machine after the test run shows no jams and all checks are passed; record the changeover in the shift log (Section 14).  \n- Key specifications:  \n  - **Product supply pressure**: 1.5 – 2.0 bar (Section 8.3).  \n  - **Guide rail positions**:  \n    - 500 ml bottles – rail position A  \n    - 330 ml bottles – rail position B (Section 8.2).  \n  - **Test run speed**: 60 bottles min⁻¹ for 20 bottles (Section 14).  \n- Safety requirements:  \n  - PPE: safety glasses, cut‑resistant gloves, hearing protection, safety shoes (Section 6.1).  \n  - LOTO before any maintenance, jam clearing, or part change (Section 6.2).  \n  - Never clear a jam while the machine is running; never reach past a guard (Section 6.4).  \n  - Keep floor dry; report leaks/spills immediately (Section 6.4).  \n- SOP gap: NO — procedure exists.  \n- Data confidence: HIGH  \n\nSOURCES USED:\n- FL-101‑SOP.txt (Revision 1.0) – Sections 6.1, 6.2, 6.4, 8.2, 8.3, 14.  \n- FL-101‑SOP.txt (Revision 1.0) – Sections 14, 8.2, 8.3.",
+    "unreviewed": 0
+   }
+  ],
+  "pieces": [
+   {
+    "rank": 1,
+    "step": "alarm",
+    "text": "Shift log summary for FL-101. Date: 2026-09-10. Shift: Night. Line: Filling Line 1. Event categories: Alarm, Handover, Quality Check, Routine. Total events: 6. Events include: Pre-start checks. Valves 9 and 15 dripping between fills.; Reject count 14 per 1,000 - above 1 in 100.; Underfill alarm - Fill level low - bottles under target volume. Checkweigher rep; Second underfill alarm tonight. Same valves 9 and 15.; Third underfill alarm this shift. Valves 9, 15 and now 3 underfilling..",
+    "score": 0.881,
+    "search": "documents",
+    "chunk_id": "b92315d9-3ecf-4317-8418-0ef49dba3555_chunk_0",
+    "doc_type": "Shift Log",
+    "document": "DemoBottling-Shift-Log-2026-09-10-Night.csv",
+    "reranked": false,
+    "revision": "1.0"
+   },
+   {
+    "rank": 2,
+    "step": "alarm",
+    "text": "Shift log summary for FL-101. Date: 2026-09-17. Shift: Day. Line: Filling Line 1. Event categories: Alarm, Handover, Quality, Routine. Total events: 7. Events include: Pre-start checks complete. Glass check sheet signed.; Glass breakage detected in filler. Bottle shattered at the discharge star wheel.; All bottles filled 10:12-10:42 put on QA HOLD (about 3,600 bottles). 14 open bot; Glass cleaned up with the red glass kit and vacuum. No compressed air used. Sani; Quality lead inspected the filler and signed off restart..",
+    "score": 0.8808,
+    "search": "documents",
+    "chunk_id": "4fcd73a0-a3c8-4a93-b939-ea8a8e6f9a91_chunk_0",
+    "doc_type": "Shift Log",
+    "document": "DemoBottling-Shift-Log-2026-09-17-Day.csv",
+    "reranked": false,
+    "revision": "1.0"
+   },
+   {
+    "rank": 3,
+    "step": "alarm",
+    "text": "Shift log summary for FL-101. Date: 2026-09-01. Shift: Day. Line: Filling Line 1. Event categories: Handover, Maintenance, Production, Quality Check, Routine. Total events: 6. Events include: Pre-start checks complete. No dripping valves. Rails at position A for 500 ml. S; Checkweigher test bottles: 490 ml rejected, 500 ml passed, 510 ml rejected.; Started at 60 bottles per minute. First 20 bottles 499-502 ml. Raised to 120 bot; Hourly weights 500, 501, 499, 500, 502 ml. Reject count 3 per 1,000.; Maintenance planner note: seal kits last changed 2 June. 3-month replacement due.",
+    "score": 0.8775,
+    "search": "documents",
+    "chunk_id": "8d79a256-5f6d-4350-86fd-70c77cd424b5_chunk_0",
+    "doc_type": "Shift Log",
+    "document": "DemoBottling-Shift-Log-2026-09-01-Day.csv",
+    "reranked": false,
+    "revision": "1.0"
+   },
+   {
+    "rank": 4,
+    "step": "alarm",
+    "text": "Shift log summary for FL-101. Date: 2026-09-07. Shift: Day. Line: Filling Line 1. Event categories: Alarm, Changeover, Handover, Quality Check, Routine. Total events: 8. Events include: Pre-start checks complete. Supply pressure 1.7 bar.; Changeover to 330 ml bottles for customer order. Star wheel changed to 330 ml.; Infeed jam - bottles stopped at infeed. 330 ml bottles falling over at the guide; Infeed jam again at the same place.; Third infeed jam since the changeover. One chipped bottle found in the infeed..",
+    "score": 0.8766,
+    "search": "documents",
+    "chunk_id": "14d99dff-5b02-41de-9dfe-f3c9d35759f1_chunk_0",
+    "doc_type": "Shift Log",
+    "document": "DemoBottling-Shift-Log-2026-09-07-Day.csv",
+    "reranked": false,
+    "revision": "1.0"
+   },
+   {
+    "rank": 1,
+    "step": "maintenance",
+    "text": "WORK INSTRUCTION\nEquipment: FL-101 Bottle Filler\nDocument Type: Work Instruction\nReference: WI-FL101-001\nRevision: 1.0\nPlant: Demo Bottling Plant\nLine: Filling Line 1\nOwner: Maintenance Supervisor\nApproved by: Maintenance Supervisor — [name removed]\nDate: February 2026\nEffective from: 1 March 2026\nUncontrolled when printed. Always check the document system for the latest revision.\n\nDEMO DATA — written for the PlantMind learning project. Not from a real plant.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nFILL VALVE SEAL REPLACEMENT\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n1. PURPOSE\n\nThis work instruction explains how to replace the seal kit in an FL-101\nfill valve. A worn seal is the most common cause of underfill alarms.\n\n2. SCOPE\n\nApplies to all 24 fill valves on the FL-101 Bottle Filler. Only trained\nmaintenance technicians may carry out this work.\n\n3. WHEN TO REPLACE THE SEALS",
+    "score": 0.8279,
+    "search": "documents",
+    "chunk_id": "59f4f3fb-adfa-4feb-ba1e-1c19dc411fcf_chunk_0",
+    "doc_type": "Work Instruction",
+    "document": "FL-101-Work-Instruction.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 2,
+    "step": "maintenance",
+    "text": "2. SCOPE\n\nApplies to all 24 fill valves on the FL-101 Bottle Filler. Only trained\nmaintenance technicians may carry out this work.\n\n3. WHEN TO REPLACE THE SEALS\n\nReplace the seal kit when:\n  - A valve drips between fills\n  - The checkweigher shows the same valve underfilling again and again\n  - Three or more underfill alarms happen in one shift\n  - The seal has reached its limit: 3 months or 1,500 running hours,\n    whichever comes first\n\n4. TIME NEEDED\n\n  One valve:                     about 15 minutes\n  A typical job (1 to 4 valves): 30 to 45 minutes\n  Including rinse and check:     about 1 hour\n\n5. PARTS AND TOOLS\n\n  Seal kit, one per valve:  SEAL-FV-24 (main seal and O-ring)\n  Food-grade lubricant:     FGL-1\n  Location:                 Filling Line 1 spares cabinet, shelf 2\n  Tools:                    valve key, seal pick, clean lint-free cloths,\n                            20 empty 500 ml bottles for the check\n\n6. SAFETY",
+    "score": 0.8221,
+    "search": "documents",
+    "chunk_id": "59f4f3fb-adfa-4feb-ba1e-1c19dc411fcf_chunk_1",
+    "doc_type": "Work Instruction",
+    "document": "FL-101-Work-Instruction.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 3,
+    "step": "maintenance",
+    "text": "6. SAFETY\n\n  - Lock out the machine before starting (LOTO, SOP Section 6.2).\n  - Wear safety glasses and gloves.\n  - Only use food-grade lubricant. Any other lubricant contaminates the\n    product.\n  - Keep removed parts and tools on the tray. Nothing may be left inside\n    the machine.\n\n7. BEFORE YOU START\n\n  - Check the checkweigher report to see which valves are underfilling.\n  - Mark those valves with a green tag so the right valves are changed.\n  - Tell the shift lead how long the line will be stopped.\n\n8. PROCEDURE",
+    "score": 0.8381,
+    "search": "documents",
+    "chunk_id": "59f4f3fb-adfa-4feb-ba1e-1c19dc411fcf_chunk_2",
+    "doc_type": "Work Instruction",
+    "document": "FL-101-Work-Instruction.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 4,
+    "step": "maintenance",
+    "text": "Record what you found. If more than 4 seals are badly worn at the same\ntime, tell the maintenance supervisor: the replacement interval may be too\nlong.\n\n10. TROUBLESHOOTING AFTER THE JOB\n\n  What you see                        Check                     Action\n  ─────────────────────────────────────────────────────────────────────────\n  Valve still drips                   Seal seated correctly?    Refit the seal\n  Valve still underfills, no drip     Nozzle blocked?           Clean the nozzle\n  All valves underfill                Supply pressure?          SOP Section 12.4\n  Overfill for 2 to 3 minutes only    Normal settling           No action\n  Overfill after 5 minutes            Valve fully clicked in?   Refit the valve\n  Leak at the valve body              O-ring missing?           Fit a new O-ring\n\n11. SIGN-OFF",
+    "score": 0.8119,
+    "search": "documents",
+    "chunk_id": "59f4f3fb-adfa-4feb-ba1e-1c19dc411fcf_chunk_6",
+    "doc_type": "Work Instruction",
+    "document": "FL-101-Work-Instruction.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 1,
+    "step": "sop",
+    "text": "STANDARD OPERATING PROCEDURE\nEquipment: FL-101 Bottle Filler\nDocument Type: SOP\nReference: FL-101-SOP\nRevision: 1.0\nPlant: Demo Bottling Plant\nLine: Filling Line 1\nOwner: Production Manager\nApproved by: Plant Manager — [name removed]\nDate: February 2026\nEffective from: 1 March 2026\nNext review: March 2027\nUncontrolled when printed. Always check the document system for the latest revision.\n\nDEMO DATA — written for the PlantMind learning project. Not from a real plant.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n1. PURPOSE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nThis SOP explains how to run the FL-101 Bottle Filler safely and correctly.\nIt covers the checks before starting, the start-up sequence, the normal\nsettings, the checks during the shift, what to do for each alarm, bottle\nsize changeovers, cleaning, records and shutdown.",
+    "score": 0.827,
+    "search": "documents",
+    "chunk_id": "13da9b82-317c-4b6e-8118-f45ceb0256bf_chunk_0",
+    "doc_type": "SOP",
+    "document": "FL-101-SOP.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 2,
+    "step": "sop",
+    "text": "6.1 PPE required on Filling Line 1\n  - Safety glasses at all times\n  - Cut-resistant gloves when handling glass or change parts\n  - Hearing protection\n  - Safety shoes\n\n6.2 Lockout / tagout (LOTO)\nLOTO is required before any maintenance, clearing a jam, changing parts, or\nreaching into the machine. Follow SAF-003:\n  1. Switch off power at the main isolator.\n  2. Lock the isolator with your personal padlock.\n  3. Tag it with your name and the date.\n  4. Try to start the machine to prove it cannot run.\nOnly the person who fitted a lock may remove it.\n\n6.3 Guards\nAll guard doors have safety switches. The machine stops if a guard door is\nopened. Never bypass or tape over a guard switch.\n\n6.4 Main safety rules\n  - Never clear a jam while the machine is running.\n  - Never reach past a guard.\n  - Never use compressed air near open bottles or broken glass.\n  - Keep the floor dry. Report leaks and spills straight away.",
+    "score": 0.8276,
+    "search": "documents",
+    "chunk_id": "13da9b82-317c-4b6e-8118-f45ceb0256bf_chunk_6",
+    "doc_type": "SOP",
+    "document": "FL-101-SOP.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 3,
+    "step": "sop",
+    "text": "Do not attempt electrical repairs. Always call maintenance.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n14. BOTTLE SIZE CHANGEOVER\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nWhen changing between 500 ml and 330 ml bottles:\n  1. Lock out the machine (Section 6.2).\n  2. Move the guide rails to the position on the changeover sheet CS-FL101\n     (A for 500 ml, B for 330 ml) and lock them.\n  3. Fit the matching star wheel.\n  4. Remove the lock and run 20 bottles at 60 bottles per minute.\n  5. Check none jam and all fill correctly, then return to normal speed.\n  6. Record the changeover in the shift log. The shift lead signs the\n     changeover record.\n\nMost infeed jams in the first hour after a changeover come from rails left\nin the wrong position.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n15. CLEANING AND HYGIENE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+    "score": 0.8539,
+    "search": "documents",
+    "chunk_id": "13da9b82-317c-4b6e-8118-f45ceb0256bf_chunk_19",
+    "doc_type": "SOP",
+    "document": "FL-101-SOP.txt",
+    "reranked": true,
+    "revision": "1.0"
+   },
+   {
+    "rank": 4,
+    "step": "sop",
+    "text": "Record every check on the pre-start checklist. The shift lead signs it.\n\n8.1 Fill valves and seals\n  - Look at each of the 24 fill valves for cracks or dripping.\n  - A valve that drips between fills has a worn seal. Report it before\n    starting.\n  - Seal kits (part SEAL-FV-24) are replaced every 3 months or every\n    1,500 running hours, whichever comes first.\n  - Spare seal kits are kept in the Filling Line 1 spares cabinet, shelf 2.\n    The minimum stock is 10 kits.\n\n8.2 Infeed and guide rails\n  - Check the guide rails are set for the bottle size being run:\n      500 ml bottles: rail position A\n      330 ml bottles: rail position B\n  - Check the rails are locked and the matching star wheel is fitted.\n\n8.3 Product supply\n  - Check the bowl level indicator shows NORMAL.\n  - Check the product supply pressure is 1.5 to 2.0 bar.\n  - The supply filter (part FLT-PS-10) is cleaned once a week. Check the\n    date on the filter tag.",
+    "score": 0.8479,
+    "search": "documents",
+    "chunk_id": "13da9b82-317c-4b6e-8118-f45ceb0256bf_chunk_8",
+    "doc_type": "SOP",
+    "document": "FL-101-SOP.txt",
+    "reranked": true,
+    "revision": "1.0"
+   }
+  ],
+  "events": [
+   {
+    "ms": 423,
+    "kind": "llm_call",
+    "step": "graph",
+    "t_ms": 3314,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "fault_match",
+    "tokens_in": 380,
+    "tokens_out": 88,
+    "finish_reason": "stop"
+   },
+   {
+    "kind": "budget_wait",
+    "step": "supervisor",
+    "t_ms": 43655,
+    "model": "openai/gpt-oss-20b",
+    "waited_s": 40.3,
+    "call_type": "supervisor",
+    "needed_tokens": 1365,
+    "used_this_minute": 6201,
+    "budget_per_minute": 7600
+   },
+   {
+    "ms": 566,
+    "kind": "llm_call",
+    "step": "supervisor",
+    "t_ms": 44225,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "supervisor",
+    "tokens_in": 1047,
+    "tokens_out": 169,
+    "finish_reason": "stop"
+   },
+   {
+    "kind": "search",
+    "step": "alarm",
+    "t_ms": 44652,
+    "query": "alarm history incidents for FL-101 [Plant: Demo Bottling Plant, Line: Filling Line 1] I change the filler to the 330 bottles just now. ",
+    "pieces": 4,
+    "search": "documents",
+    "outcome": "ok",
+    "doc_type": "Shift Log",
+    "reranked": false
+   },
+   {
+    "kind": "search",
+    "step": "expert_fix",
+    "t_ms": 44683,
+    "query": "fix for FL-101 [Plant: Demo Bottling Plant, Line: Filling Line 1] I change the filler to the 330 bottles just now. ",
+    "pieces": 0,
+    "search": "expert_fixes",
+    "outcome": "no_data",
+    "doc_type": "Expert Fix",
+    "reranked": null
+   },
+   {
+    "ms": 752,
+    "kind": "llm_call",
+    "step": "alarm",
+    "t_ms": 45408,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "specialist",
+    "tokens_in": 1292,
+    "tokens_out": 530,
+    "finish_reason": "stop"
+   },
+   {
+    "kind": "search",
+    "step": "maintenance",
+    "t_ms": 46316,
+    "query": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I change the filler to the 330 bottles just now. In the last 20 minutes it is jamming two times at the infeed. The bottles are catching when they go in the star wheel. What I am missing?",
+    "pieces": 4,
+    "search": "documents",
+    "outcome": "ok",
+    "doc_type": "Work Instruction",
+    "reranked": true
+   },
+   {
+    "kind": "budget_wait",
+    "step": "expert_fix",
+    "t_ms": 53616,
+    "model": "openai/gpt-oss-20b",
+    "waited_s": 8.9,
+    "call_type": "specialist",
+    "needed_tokens": 1095,
+    "used_this_minute": 3506,
+    "budget_per_minute": 7600
+   },
+   {
+    "kind": "budget_wait",
+    "step": "maintenance",
+    "t_ms": 53618,
+    "model": "openai/gpt-oss-20b",
+    "waited_s": 7.3,
+    "call_type": "specialist",
+    "needed_tokens": 1714,
+    "used_this_minute": 4601,
+    "budget_per_minute": 7600
+   },
+   {
+    "ms": 480,
+    "kind": "llm_call",
+    "step": "expert_fix",
+    "t_ms": 54100,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "specialist",
+    "tokens_in": 674,
+    "tokens_out": 97,
+    "finish_reason": "stop"
+   },
+   {
+    "ms": 602,
+    "kind": "llm_call",
+    "step": "maintenance",
+    "t_ms": 54226,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "specialist",
+    "tokens_in": 1282,
+    "tokens_out": 156,
+    "finish_reason": "stop"
+   },
+   {
+    "kind": "search",
+    "step": "sop",
+    "t_ms": 55351,
+    "query": "[Plant: Demo Bottling Plant, Line: Filling Line 1] I change the filler to the 330 bottles just now. In the last 20 minutes it is jamming two times at the infeed. The bottles are catching when they go in the star wheel. What I am missing?",
+    "pieces": 4,
+    "search": "documents",
+    "outcome": "ok",
+    "doc_type": "SOP",
+    "reranked": true
+   },
+   {
+    "ms": 838,
+    "kind": "llm_call",
+    "step": "sop",
+    "t_ms": 56194,
+    "error": null,
+    "model": "openai/gpt-oss-20b",
+    "call_type": "specialist",
+    "tokens_in": 1407,
+    "tokens_out": 539,
+    "finish_reason": "stop"
+   },
+   {
+    "ms": 3724,
+    "kind": "llm_call",
+    "step": "writer",
+    "t_ms": 59937,
+    "error": null,
+    "model": "openai/gpt-oss-120b",
+    "call_type": "orchestrator",
+    "tokens_in": 5125,
+    "tokens_out": 1465,
+    "finish_reason": "stop"
+   }
+  ],
+  "tokens_by_model": {
+   "openai/gpt-oss-20b": {
+    "in": 6082,
+    "out": 1579
+   },
+   "openai/gpt-oss-120b": {
+    "in": 5125,
+    "out": 1465
+   }
+  }
+ }
+}
