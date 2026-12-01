@@ -20,7 +20,7 @@ Agents:
 
 from groq import Groq
 from pinecone import Pinecone
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait, FIRST_COMPLETED
 from models import MODEL_FAST, MODEL_DEEP, extract_json, completion_kwargs
 from token_budget import acquire, settle, estimate_tokens, usage_from_response
 from token_budget import _budget as _tpm_budget   # tokens one model may use per minute
@@ -1816,6 +1816,14 @@ def _run_switches():
     }
 
 
+# Keep-alive while an investigation waits (2026-12-01): a line every
+# KEEPALIVE_S seconds stops the page's connection from dropping during a long
+# free-tier wait (it dropped at ~30 s on Render). Progress text only, never
+# part of the report.
+KEEPALIVE_S  = 10
+WAITING_LINE = "   ⏳ Waiting for token limit... Report will be generated shortly\n"
+
+
 def _is_rate_limit(err):
     t = str(err).lower()
     return "rate_limit" in t or "429" in t or "413" in t or "too large" in t
@@ -1976,60 +1984,89 @@ def _investigate_steps(incident, equipment_id, rec):
 
     specialist_results = []
     completed_names    = []
-    progress_lines     = []  # collect progress — yield AFTER executor closes
 
     # Run all routed specialists in parallel (now up to 5 with expert_fix).
-    # IMPORTANT: do NOT yield inside the with-block — collect results first,
-    # yield progress after the executor has cleanly closed.
+    # Before 2026-12-01 progress was held back until a `with` executor closed
+    # (a page that left mid-run would block there); the executor is now shut
+    # down in `finally` without waiting, so lines can be sent as they happen.
     # Run specialists with max_workers=2 (waves of two), NOT all at once.
     # Simultaneous calls stack their tokens into the same 60s window and
     # trip the TPM limit (the 429 we saw). Two-at-a-time halves the burst while
     # staying nearly as fast. Matters more on GPT-OSS, which adds reasoning tokens.
+    #
+    # Keep-alive (2026-12-01): a 5-search question (e.g. an infeed jam) goes
+    # over the small model's per-minute allowance, and the 5th search waits
+    # ~60 s in token_budget. Before, nothing was sent during that wait, the
+    # connection to the page dropped (Render and local), and the operator saw
+    # only the progress lines, never the report. Now: each search's "complete"
+    # line is sent as soon as it finishes, and a waiting line every
+    # KEEPALIVE_S seconds when nothing finished. The executor is shut down in
+    # `finally`, so a page that goes away mid-wait never blocks on the threads.
     _t = _time.time()
-    with ThreadPoolExecutor(max_workers=2) as executor:
+    executor = ThreadPoolExecutor(max_workers=2)
+    try:
         future_to_name = {
             executor.submit(contextvars.copy_context().run, fn, incident, equipment_id): label
             for label, fn in specialist_functions
         }
-        for future in as_completed(future_to_name):
-            label = future_to_name[future]
-            try:
-                result = future.result()
-                specialist_results.append(result)
-                completed_names.append(label)
-                progress_lines.append(f"   ✅ {label} complete\n")
-            except Exception as e:
-                agent_name = label.split(" ", 1)[1]
-                specialist_results.append({
-                    "agent":    agent_name,
-                    "icon":     "⚠️",
-                    "findings": f"Agent failed — error: {str(e)}",
-                    "raw_data": ""
-                })
-                progress_lines.append(f"   ⚠️ {label} encountered an error — continuing\n")
+        pending = set(future_to_name)
+        while pending:
+            done, pending = wait(pending, timeout=KEEPALIVE_S, return_when=FIRST_COMPLETED)
+            if not done:
+                yield WAITING_LINE
+                continue
+            for future in done:
+                label = future_to_name[future]
+                try:
+                    result = future.result()
+                    specialist_results.append(result)
+                    completed_names.append(label)
+                    yield f"   ✅ {label} complete\n"
+                except Exception as e:
+                    agent_name = label.split(" ", 1)[1]
+                    specialist_results.append({
+                        "agent":    agent_name,
+                        "icon":     "⚠️",
+                        "findings": f"Agent failed — error: {str(e)}",
+                        "raw_data": ""
+                    })
+                    yield f"   ⚠️ {label} encountered an error — continuing\n"
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
 
     rec.set(specialists_ms=int((_time.time() - _t) * 1000))
     rec.set_detail(findings=[{"agent": r.get("agent"), "findings": r.get("findings"),
                               "unreviewed": len(r.get("unreviewed") or [])}
                              for r in specialist_results])
 
-    # Executor is fully closed — now safe to yield
-    for line in progress_lines:
-        yield line
-
     yield "\n📝 All specialists complete. Orchestrator synthesizing report...\n\n"
 
     # ── Run orchestrator ───────────────────────────────────────────────────────
-    _t = _time.time()
-    try:
+    # The writer can also wait for the big model's per-minute allowance, so it
+    # runs in a thread and the page gets the same waiting line every
+    # KEEPALIVE_S seconds (see the keep-alive note above the searches).
+    def _write():
         with run_record.use(rec, "writer"):
-            final_report = run_orchestrator(incident, specialist_results,
-                                            graph_context=graph_context, equipment_id=equipment_id)
+            return run_orchestrator(incident, specialist_results,
+                                    graph_context=graph_context, equipment_id=equipment_id)
+
+    _t = _time.time()
+    writer_pool = ThreadPoolExecutor(max_workers=1)
+    try:
+        writer_future = writer_pool.submit(contextvars.copy_context().run, _write)
+        while True:
+            done, _ = wait([writer_future], timeout=KEEPALIVE_S)
+            if done:
+                final_report = writer_future.result()   # re-raises a writer error
+                break
+            yield WAITING_LINE
     except Exception as e:
         rec.set(writer_ms=int((_time.time() - _t) * 1000))
         yield f"\n❌ Orchestrator error: {str(e)}\n"
         yield "\nNote: Rate limit hit. Please wait a minute and try again.\n"
         return ("rate_limited" if _is_rate_limit(e) else "error"), e
+    finally:
+        writer_pool.shutdown(wait=False, cancel_futures=True)
     rec.set(writer_ms=int((_time.time() - _t) * 1000))
 
     # Phase 2a guardrails: code checks the finished report (see check_report).

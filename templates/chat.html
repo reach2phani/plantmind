@@ -1613,6 +1613,16 @@ function buildFaultChainPanel(data, equipTag) {
   var equip = nodes.find(function(n) { return n.type === 'Equipment'; });
   if (!equip) return null;
 
+  // Follow the fault PlantMind MATCHED, not the machine's first fault
+  // (2026-12-01). chain_nodes holds the WHOLE machine graph, so the walk used
+  // to take whichever HAS_FAULT edge came first: an FL-101 infeed-jam report
+  // was drawn with the Underfill -> seal replacement chain under it. Now:
+  //   - no matched fault -> no diagram (a random fault's chain is misleading)
+  //   - each hop prefers notes on the matched fault's path (relevant_node_ids)
+  var matchedLabels = data.matched_faults || [];
+  if (!matchedLabels.length) return null;
+  var relevantIds = new Set(data.relevant_node_ids || []);
+
   // Build main chain by following FIXED_BY and REQUIRES edges
   var chain   = [equip];
   var visited = new Set([equip.id]);
@@ -1632,11 +1642,17 @@ function buildFaultChainPanel(data, equipTag) {
       // entire real SOP fault chain. Pattern nodes are NEVER part of
       // this primary linear walk; they're appended separately below,
       // after the real chain is built in full.
-      var edge = edges.find(function(e) {
+      var candidates = edges.filter(function(e) {
         if (e.from !== fromId || e.type !== rel || visited.has(e.to)) return false;
         var target = nodes.find(function(n) { return n.id === e.to; });
-        return !target || target.type !== 'Pattern';
+        if (target && target.type === 'Pattern') return false;
+        // A Fault is only ever the one PlantMind matched.
+        if (target && target.type === 'Fault') return matchedLabels.indexOf(target.label) > -1;
+        return true;
       });
+      // Prefer the matched fault's own path; else the first, as before.
+      var edge = candidates.find(function(e) { return relevantIds.has(e.to); })
+                 || candidates[0];
       if (edge) {
         var target = nodes.find(function(n) { return n.id === edge.to; });
         if (target) return {node: target, edge: edge};
