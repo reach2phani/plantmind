@@ -21,6 +21,14 @@ from llm_logger import log_streaming_call, get_today_stats, log_llm_call, log_no
 from token_budget import acquire, settle, estimate_tokens, usage_from_response, snapshot as token_budget_snapshot
 from models import MODEL_FAST, MODEL_DEEP, completion_kwargs, extract_json
 
+# Load the graph code fully HERE, in the main thread, before gunicorn copies
+# the app into a worker (see _start_graph_check_once). Loading the code does not
+# connect to Neo4j. If it can't load, the app still starts, without the graph.
+try:
+    import knowledge_graph  # noqa: F401
+except Exception as e:
+    print(f"[app] Knowledge graph code could not be loaded: {e}")
+
 app = Flask(__name__)
 
 
@@ -110,9 +118,29 @@ def _load_knowledge_graph():
         print(f"[app] Knowledge graph error: {e}")
         print(traceback.format_exc())
 
-# Load graph in background thread so startup is not blocked
-import threading
-threading.Thread(target=_load_knowledge_graph, daemon=True).start()
+# Check the graph once, in the background, when the first request arrives.
+#
+# NEVER start a thread while this file is being imported. Render runs gunicorn
+# with --preload: a master process imports app.py, then copies itself (fork) to
+# make the worker. This check used to start at import, so the copy could be made
+# while the thread was half-way through importing knowledge_graph. The thread is
+# not copied, but its import lock is, so the worker's first investigation waited
+# for it until the timeout (run records 2026-12-02 and 2026-12-07: ~180 s,
+# 0 AI calls). The first request always runs inside the worker, after the copy.
+_graph_check_lock = threading.Lock()
+_graph_check_started = False
+
+
+@app.before_request
+def _start_graph_check_once():
+    global _graph_check_started
+    if _graph_check_started:
+        return
+    with _graph_check_lock:
+        if _graph_check_started:
+            return
+        _graph_check_started = True
+    threading.Thread(target=_load_knowledge_graph, daemon=True).start()
 
 # ── Equipment ID auto-detection ──────────────────────────────────────
 # Extracts equipment tags from natural language operator input.
