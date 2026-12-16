@@ -1,6 +1,7 @@
 # PlantMind
+<sub>Learning project</sub>
 
-An AI assistant that helps factory operators troubleshoot machines, with sources for every answer.
+An AI assistant that helps plant operators and managers troubleshoot machines, with sources for every answer.
 
 A hands-on learning project exploring how AI agents, RAG, and knowledge graphs can combine answers from procedures, work instructions, shift logs, quality reports, and operator knowledge.
 
@@ -8,7 +9,7 @@ A hands-on learning project exploring how AI agents, RAG, and knowledge graphs c
 
 An operator describes a problem in natural language:
 
-> "Just changed the filler over to the 330s and it's jammed twice at the infeed. What am I missing?"
+> "Just ran the changeover to the 330s on the filler, and cans keep jamming at the infeed. What should I check?"
 
 PlantMind searches relevant factory documents, shift logs, and known machine faults, then generates a structured investigation report with findings, recommended next steps, and supporting sources.
 
@@ -50,3 +51,7 @@ Building PlantMind gave me hands-on experience with:
 - Tracing AI workflows and investigating failure cases.
 
 I also built an evaluation suite to understand where the system succeeds and where it fails. The results and detailed findings are available in [`evals/`](./evals/).
+
+---
+
+> **Note:** PlantMind is a learning project. All machines, documents, and incidents are synthetic, and machine data is simulated.
