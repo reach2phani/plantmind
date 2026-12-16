@@ -22,6 +22,12 @@ PlantMind searches relevant factory documents, shift logs, and known machine fau
 - **Capture Knowledge:** Converts spoken operator experiences into searchable knowledge.
 - **Work Orders:** Drafts work orders from investigation findings for human approval.
 
+## Product Thinking
+
+- **The problem:** The knowledge needed to fix machines is scattered across multiple documents and senior operators expertise, and operators won't rely on AI they can't trust.
+- **Key choices:** Every agent answer shows its sources.
+- **Where it's going:** Every operator troubleshooting like the expert is standing next to them.
+
 ## How It's Built
 
 PlantMind combines multiple AI and software engineering techniques:
