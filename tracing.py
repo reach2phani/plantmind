@@ -34,9 +34,14 @@ except ImportError:  # tracing must never be able to break the app
 
 
 def llm_inputs(inputs):
-    """Show which call this was, not the lambda that makes it."""
-    return {"call_type": inputs.get("call_type"), "model": inputs.get("model"),
-            "equip_tag": inputs.get("equip_tag")}
+    """Show which call this was and the exact prompt sent, not the lambda that
+    makes it. "messages" (the system and user text) was added 2026-12-10;
+    traces from before that date have only the three labels."""
+    shown = {"call_type": inputs.get("call_type"), "model": inputs.get("model"),
+             "equip_tag": inputs.get("equip_tag")}
+    if inputs.get("messages"):
+        shown["messages"] = inputs["messages"]
+    return shown
 
 
 def llm_outputs(response):

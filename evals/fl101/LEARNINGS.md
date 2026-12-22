@@ -361,3 +361,7 @@ Still wrong in these reports:
 - **Symptom:** "This is the first recorded infeed jam after a changeover", with the 7 Sept shift log (3 jams, same cause) listed in the sources.
 - **Likely cause:** the history comparison doesn't separate "past events in the logs" from "the incident being reported now", and a similar past event gets read as the current one.
 - **Plan:** investigate with the trace (LangSmith) before fixing. Candidate: hand the orchestrator past events as a dated list and ask "has this happened before?" explicitly.
+
+## Trace changes (dated, so old and new traces can be compared fairly)
+
+- **10 Dec 2026: LangSmith traces include the prompt.** Each `groq_call` step now records `messages`: the exact system and user text sent to the model. Traces from before this date show only `call_type`, `model` and `equip_tag`, so "did the writer receive this fact?" can only be proved on newer traces; on older ones it has to be rebuilt by hand from the parent steps. What PlantMind sends and answers did not change: checked offline on all 8 call sites (prompts identical before and after, traced prompt identical to sent prompt).

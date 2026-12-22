@@ -61,8 +61,13 @@ def _completion_cap(model, call_type, content_tokens):
 def _groq_call_with_retry(fn, max_retries=3, call_type="specialist",
                           model=MODEL_FAST,
                           plant_site="", equip_tag="",
-                          estimate=1500, graph_source=None):
+                          estimate=1500, graph_source=None, messages=None):
     """
+    messages: the exact list `fn` sends to the model. Not used to make the
+    call; it is here only so the LangSmith trace records the prompt
+    (tracing.llm_inputs). Added 2026-12-10: before that, traces showed only
+    call_type, model and equip_tag.
+
     Every investigation LLM call goes through here, and gets three behaviours:
       1. TOKEN BUDGET (Batch C2): wait for room in this model's per-minute
          budget BEFORE calling, instead of failing with a 429 and retrying.
@@ -532,14 +537,16 @@ Shift log search results (past events, each with its own date):
 
 Analyse the alarm pattern from this data."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_FAST,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_FAST, "specialist", 400)),
+        messages=messages,
         call_type="specialist", model=MODEL_FAST,
         equip_tag=equipment_id,
         estimate=estimate_tokens([SYSTEM_PROMPT, user_prompt],
@@ -616,14 +623,16 @@ Expert fix search results:
 
 Analyse whether a prior expert fix applies to this incident."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_FAST,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_FAST, "specialist", 400)),
+        messages=messages,
         call_type="specialist", model=MODEL_FAST,
         equip_tag=equipment_id,
         estimate=estimate_tokens([SYSTEM_PROMPT, user_prompt],
@@ -682,14 +691,16 @@ Maintenance record search results:
 
 Analyse the maintenance history from this data."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_FAST,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_FAST, "specialist", 400)),
+        messages=messages,
         call_type="specialist", model=MODEL_FAST,
         equip_tag=equipment_id,
         estimate=estimate_tokens([SYSTEM_PROMPT, user_prompt],
@@ -744,14 +755,16 @@ SOP search results:
 
 Extract the relevant procedures and specifications from this data."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_FAST,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_FAST, "specialist", 400)),
+        messages=messages,
         call_type="specialist", model=MODEL_FAST,
         equip_tag=equipment_id,
         estimate=estimate_tokens([SYSTEM_PROMPT, user_prompt],
@@ -806,14 +819,16 @@ NCR search results:
 
 Analyse the quality and non-conformance history from this data."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_FAST,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_FAST, "specialist", 400)),
+        messages=messages,
         call_type="specialist", model=MODEL_FAST,
         equip_tag=equipment_id,
         estimate=estimate_tokens([SYSTEM_PROMPT, user_prompt],
@@ -1526,14 +1541,16 @@ Synthesize the final investigation report from these findings."""
     # ── First pass — initial report ─────────────────────────────────
     # Teaching note: This is the same as before — one LLM call to
     # synthesise the specialist findings into a structured report.
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user",   "content": user_prompt}
+    ]
     response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_DEEP,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user",   "content": user_prompt}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_DEEP, "orchestrator", 1400)),
+        messages=messages,
         call_type="orchestrator", model=MODEL_DEEP,
         equip_tag=equipment_id or "",
         graph_source=(graph_context or {}).get("source", "none"),
@@ -1582,14 +1599,16 @@ Check for these specific failure patterns:
 Rewrite the full report with gaps corrected.
 Keep the exact same format (INVESTIGATION REPORT — TECHNICAL + PLANT MANAGER SUMMARY)."""
 
+    messages = [   # built once: the same list goes to the model and to the trace
+        {"role": "system", "content": REFLECTION_PROMPT},
+        {"role": "user",   "content": f"Original report to critique and improve:\n\n{initial_report}\n\nNote: The report above was synthesised from shift logs, maintenance records, SOPs, and NCR history for this equipment. Improve it using only what is already stated in the report."}
+    ]
     reflection_response = _groq_call_with_retry(
         lambda: groq_client.chat.completions.create(
             model=MODEL_DEEP,
-            messages=[
-                {"role": "system", "content": REFLECTION_PROMPT},
-                {"role": "user",   "content": f"Original report to critique and improve:\n\n{initial_report}\n\nNote: The report above was synthesised from shift logs, maintenance records, SOPs, and NCR history for this equipment. Improve it using only what is already stated in the report."}
-            ],
+            messages=messages,
             temperature=0.1, **completion_kwargs(MODEL_DEEP, "reflection", 600)),
+        messages=messages,
         call_type="reflection", model=MODEL_DEEP,
         estimate=estimate_tokens([REFLECTION_PROMPT, initial_report],
                                  _completion_cap(MODEL_DEEP, "reflection", 600)))
@@ -1751,16 +1770,18 @@ def supervisor_route(incident, equipment_id=None, graph_context=None):
         return agents, (" · ".join(why) + (f" — {ai_reason}" if ai_reason else ""))
 
     try:
+        messages = [   # built once: the same list goes to the model and to the trace
+            {"role": "system", "content": SUPERVISOR_PROMPT},
+            {"role": "user",   "content": user_msg}
+        ]
         response = _groq_call_with_retry(
             lambda: groq_client.chat.completions.create(
                 model=MODEL_FAST,   # fast tier is fine for classification
-                messages=[
-                    {"role": "system", "content": SUPERVISOR_PROMPT},
-                    {"role": "user",   "content": user_msg}
-                ],
+                messages=messages,
                 temperature=0.0,   # deterministic routing
                 **completion_kwargs(MODEL_FAST, "supervisor", 100)
             ),
+            messages=messages,
             call_type="supervisor",
             model=MODEL_FAST,
             equip_tag=equipment_id or "",
