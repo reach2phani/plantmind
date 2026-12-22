@@ -96,7 +96,7 @@ The journey colours need, for each question and each checklist point, the status
 
 - **Route:** `/admin/traces`, a page in `templates/`, with JSON routes that read only the repo files above. Whitelist the folders and file names (follow `_eval_folder` / `_EVAL_NAME_OK` in `app.py`, around line 1690).
 - **Menu:** add `{ label: 'Traces', icon: '🔍', href: '/admin/traces' }` to `ITEMS` in `static/user_menu.js`.
-- **OPEN DECISION, ask the user:** PlantMind is deployed publicly on Render, and the traces include PlantMind's own prompts (P4) and eval findings. The proposal is **local only by default**: show the page and menu item only when `.env` has `PM_SHOW_TRACES=true`. The existing `/admin/evals` has no such switch; ask whether to add it there too. The user's notes say nothing should be published until their H-4 EAD arrives.
+- **OPEN DECISION, ask the user:** PlantMind is deployed publicly on Render, and the traces include PlantMind's own prompts (P4) and eval findings. The proposal is **local only by default**: show the page and menu item only when `.env` has `PM_SHOW_TRACES=true`. The existing `/admin/evals` has no such switch; ask whether to add it there too. The user prefers not to publish this page for now.
 - **Safe-edit rule:** the user's Flask auto-reloads, and it crashed twice on half-written edits before. Edit a temp copy, import-test it, then `os.replace`.
 
 ## 6. Working rules (from the user's memory and this project)

@@ -17,6 +17,7 @@ from pinecone import Pinecone
 from groq import Groq
 from multi_agent import investigate_incident
 from work_order_agent import draft_work_order, price_and_cost
+from trace_review_api import make_blueprint as make_trace_review_blueprint
 from llm_logger import log_streaming_call, get_today_stats, log_llm_call, log_non_token_call
 from token_budget import acquire, settle, estimate_tokens, usage_from_response, snapshot as token_budget_snapshot
 from models import MODEL_FAST, MODEL_DEEP, completion_kwargs, extract_json
@@ -324,6 +325,7 @@ def get_embedding(text, input_type="query"):
 SUPABASE_BUCKET = "plantmind-docs"
 
 supabase    = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
+app.register_blueprint(make_trace_review_blueprint(supabase))   # Eval Insights storage
 pc          = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
 pine_index  = pc.Index(os.getenv("PINECONE_INDEX"))
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
@@ -637,6 +639,13 @@ def chat():
 @app.route("/library")
 def library():
     return render_template("library.html")
+
+@app.route("/eval-insights")
+def eval_insights_page():
+    """Trace review page (static/trace_review.html) inside PlantMind's header.
+    Traces, reviews, notes and highlights are shared: see trace_review_api.py."""
+    return render_template("eval_insights.html")
+
 
 @app.route("/expert-capture")
 def expert_capture_page():
