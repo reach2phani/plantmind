@@ -535,7 +535,7 @@ function buildTraces(runs){
     roots.forEach(r=>visit(r,0));
     traces.push({id:tid,root,flat,kids,question:questionOf(root),start:root?.start_time||''});
   }
-  traces.sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+  traces.sort((a,b)=>a.start<b.start?1:a.start>b.start?-1:0);
   return traces;
 }
 function allStrings(o,out=[]){if(out.length>12)return out;if(typeof o==='string'){if(o.trim())out.push(o)}else if(o&&typeof o==='object')for(const v of Object.values(o))allStrings(v,out);return out}
