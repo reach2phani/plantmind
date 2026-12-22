@@ -12,14 +12,17 @@ There is no sign-in yet: anyone who can open the page can add and change reviews
 """
 import gzip
 import json
+import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from flask import Blueprint, Response, jsonify, request
 
 PAGE = 1000                                   # Supabase returns at most 1,000 rows a call
 OK_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")  # ids end up in page selectors: keep them plain
 OK_ANCHOR = re.compile(r"^[A-Za-z0-9_:.-]{1,200}$")
+FETCH_DAYS = 14                               # LangSmith's free tier deletes traces after about this long
+FETCH_MAX = 10                                # traces copied per click; the page says when there are more
 CLEAR_KEY = 5111120674456974                  # same check the page has always used; not the password
 
 
@@ -102,6 +105,50 @@ def make_blueprint(supabase):
                                          "source": text(b.get("source"), 300), "loaded_at": at},
                                         on_conflict="trace_id").execute()
         return jsonify({"loaded_at": at})
+
+    @bp.post("/traces/fetch-new")
+    def fetch_new():
+        """The "Get new runs" button: copy investigations asked in the app from
+        LangSmith into `traces`. Eval runs are left out, and a trace already
+        here is never touched, so its highlights keep pointing at the same text.
+
+        Note: list_runs() uses LangSmith's POST /runs/query, which stops working
+        on 2027-02-15 (replacement: client.runs.query())."""
+        if not os.getenv("LANGSMITH_API_KEY"):
+            return bad("LangSmith isn't set up here: LANGSMITH_API_KEY is missing.", 503)
+        have = {r["trace_id"] for r in rows("traces", "trace_id", "trace_id")}
+        try:
+            from langsmith import Client
+            client = Client()
+            project = os.getenv("LANGSMITH_PROJECT") or "plantmind"
+            roots = client.list_runs(
+                project_name=project, is_root=True, filter='eq(name, "investigation")',
+                start_time=datetime.now(timezone.utc) - timedelta(days=FETCH_DAYS))
+            new = [r for r in roots if str(r.id) not in have
+                   and (r.inputs or {}).get("source", "ui") == "ui"]
+            new.sort(key=lambda r: r.start_time, reverse=True)
+            ready = [r for r in new if r.end_time]
+            running = len(new) - len(ready)
+            found = []
+            for root in ready[:FETCH_MAX]:
+                steps = sorted(client.list_runs(project_name=project, trace_id=root.id),
+                               key=lambda s: s.dotted_order or "")
+                if any(s.end_time is None for s in steps):
+                    running += 1          # some steps haven't reached LangSmith yet
+                    continue
+                found.append((root, [json.loads(s.model_dump_json()) for s in steps]))
+        except Exception as e:
+            print(f"  [trace-review] LangSmith: {type(e).__name__}: {str(e)[:200]}")
+            return bad("PlantMind couldn't get runs from LangSmith. Try again in a minute.", 502)
+        added = []
+        for root, data in found:          # newest first
+            at = datetime.now(timezone.utc).isoformat()
+            supabase.table("traces").upsert(
+                {"trace_id": str(root.id), "data": data, "loaded_at": at,
+                 "source": f"LangSmith, {root.start_time:%Y-%m-%d %H:%M} UTC"},
+                on_conflict="trace_id", ignore_duplicates=True).execute()
+            added.append(str(root.id))
+        return jsonify({"added": added, "running": running, "more": max(0, len(ready) - FETCH_MAX)})
 
     @bp.post("/traces/clear")
     def clear_traces():

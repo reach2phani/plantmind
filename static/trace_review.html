@@ -380,7 +380,8 @@ th{background:var(--panel)}
       <button id="tabGroup" aria-pressed="false">Group failures</button>
     </nav>
     <div class="prog"><span id="progTxt">0 of 0 reviewed</span><span class="bar" aria-hidden="true"><i id="barP" style="background:var(--pass)"></i><i id="barF" style="background:var(--fail)"></i></span></div>
-    <button id="loadBtn" class="pri">Load new trace</button>
+    <button id="getBtn" class="pri" title="Copies the questions you asked in Investigate mode from LangSmith">Get new runs</button>
+    <button id="loadBtn">Load file</button>
     <button id="pasteBtn">Paste</button>
     <button id="clearBtn" disabled>Clear loaded traces</button>
     <div class="menu">
@@ -417,8 +418,9 @@ th{background:var(--panel)}
       <div class="empty" id="empty">
         <div class="drop">
           <h2>Load LangSmith traces</h2>
-          <p>Drop one or more exported JSON files here, or paste the JSON. Runs are grouped into traces by trace id, and everyone who opens this page sees them.</p>
+          <p>Get the questions you asked in Investigate mode, or drop exported JSON files here, or paste the JSON. Runs are grouped into traces by trace id, and everyone who opens this page sees them.</p>
           <div class="row">
+            <button id="emGet" class="pri">Get new runs</button>
             <button id="emLoad">Choose files</button>
             <button id="emPaste">Paste JSON</button>
           </div>
@@ -750,6 +752,20 @@ async function loadFiles(list){
   const uniq=[...new Set(ids)];
   toast((bad.length?bad.join(' ')+' ':'')+(uniq.length?loadedMsg(uniq.filter(id=>!before.has(id)),uniq.filter(id=>before.has(id))):''));
 }
+/* "Get new runs": the server copies traces from LangSmith into PlantMind; the page then reads them like any saved trace */
+async function getNew(){
+  if(storeMode!=='db'){toast(storeMode==null?'Still loading. Try again in a moment.':storeErr);return}
+  const bs=[$('getBtn'),$('emGet')];for(const b of bs){b.disabled=true;b.textContent='Getting runs…'}
+  try{
+    const r=await api('/traces/fetch-new','POST',{});const ids=[];let missed=0;
+    for(const id of r.added){try{const raw=await api('/traces/'+encodeURIComponent(id));kept.set(id,{traceId:id,runs:flattenInput(raw),source:'LangSmith'});ids.push(id)}catch(e){missed++}}
+    const wait=r.running?` ${r.running} still finishing: try again in a minute.`:'';
+    if(ids.length){rebuild(traces[cur]?.id);const i=traces.findIndex(t=>t.id===ids[0]);if(i>=0)cur=i;listPick=null;if(view!=='review')setView('review');else{render();$('main').scrollTop=0}}
+    toast((ids.length?`Added ${ids.length} new run${ids.length===1?'':'s'}.`:missed?'':'No new runs.')+(missed?` ${missed} could not be shown. Reload the page.`:'')+(r.more?` ${r.more} more: click again.`:'')+wait);
+  }catch(e){toast(e.message)}
+  finally{for(const b of bs){b.disabled=false;b.textContent='Get new runs'}}
+}
+$('getBtn').onclick=getNew;$('emGet').onclick=getNew;
 $('fileIn').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)loadFiles(fs)};
 const pick=()=>$('fileIn').click();
 $('loadBtn').onclick=pick;$('emLoad').onclick=pick;
