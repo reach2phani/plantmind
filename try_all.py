@@ -1,7 +1,11 @@
+import os
+from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
+load_dotenv()
+
 URI = "ef937a24.databases.neo4j.io"
-PWD = "CErfWgjYLe-YTTQW2YBjPgS-44WGhy24H2wfPOkOcoo"
+PWD = os.environ["NEO4J_PASSWORD"]  # from .env, never in code
 
 combos = [
     (f"neo4j+s://{URI}",   "neo4j",     PWD),
